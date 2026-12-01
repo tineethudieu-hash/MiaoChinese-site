@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cô điều khiển · Ôn nhanh Bài 23</title>
+<link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
+</head><body>
+<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b>Ôn nhanh Bài 23 · Cô điều khiển</b><span class="sp"></span><span class="pill hide" id="info"></span></div>
+<main>
+<section id="start" class="card center" style="max-width:560px;margin:30px auto">
+  <h2 style="margin-top:0">Tạo phòng chơi mới</h2>
+  <p id="pinrow" class="hide"><input type="password" id="pin" placeholder="PIN của cô"></p>
+  <p><button class="btn big" id="create">Tạo phòng</button></p>
+  <p class="bad" id="err"></p>
+</section>
+<section id="lobby" class="hide">
+  <div class="grid2">
+    <div class="center"><div id="qr" style="max-width:420px;margin:auto"></div><div class="muted">Quét mã QR bằng điện thoại / iPad</div></div>
+    <div class="center">
+      <div class="muted">Mã phòng</div><div class="big-code" id="code"></div>
+      <div id="url" class="muted" style="word-break:break-all;font-size:1.1rem"></div>
+      <p style="font-size:1.4rem"><b id="cnt">0</b> bạn đã vào</p>
+      <div class="names" id="names"></div>
+      <p><button class="btn big" id="begin" disabled>Bắt đầu</button></p>
+    </div>
+  </div>
+</section>
+<section id="play" class="hide">
+  <div class="center muted" style="font-size:1.3rem"><span id="qno"></span> · đã trả lời <b id="ans">0</b>/<b id="tot">0</b></div>
+  <div class="timer" id="tbar"><i></i></div>
+  <div class="q han" id="qtxt"></div>
+  <div class="opts" id="opts"></div>
+  <p class="center"><button class="btn dark" id="lockq">Chốt câu hỏi</button></p>
+</section>
+<section id="reveal" class="hide">
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div class="q han" id="rq" style="margin-top:0;font-size:clamp(1.6rem,3.5vw,2.6rem)"></div>
+      <div class="opts" id="ropts"></div>
+      <div class="why"><div class="han" style="font-size:2rem" id="rzh"></div><div id="rpy" style="font-size:1.3rem"></div><div id="rwhy"></div></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Bảng xếp hạng</h3><table class="rank" id="rtop"></table></div>
+  </div>
+  <p class="center"><button class="btn big" id="next">Câu tiếp theo</button></p>
+</section>
+<section id="final" class="hide">
+  <div class="card center"><div class="res">Kết quả cuối cùng 🏆</div></div>
+  <div class="card" style="margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto"><table class="rank" id="ftop"></table></div>
+  <p class="center"><button class="btn" id="again">Tạo phòng mới</button></p>
+</section>
+</main>
+<script src="qr.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},L='ABCD';
+var H=null,room=null,last=null,t0=0,timer=null,pin='';
+try{H=JSON.parse(localStorage.getItem('quiz_host')||'null')}catch(e){}
+function show(id){['start','lobby','play','reveal','final'].forEach(function(s){$(s).classList.toggle('hide',s!==id)})}
+function api(a,params,body){var u='/api/quiz?a='+a+'&'+new URLSearchParams(params||{});
+  return fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+api('config').then(function(c){
+  if(!c.configured){$('err').textContent='Game chưa được cấu hình lưu phòng (thiếu Redis). Xem hướng dẫn cài đặt.';$('create').disabled=true}
+  if(c.pin)$('pinrow').classList.remove('hide')
+});
+$('create').onclick=function(){
+  $('err').textContent='';
+  api('create',{},{a:'create',pin:$('pin').value}).then(function(j){
+    if(j.error){$('err').textContent=j.error==='bad_pin'?'PIN chưa đúng':'Không tạo được phòng ('+j.error+')';return}
+    H={room:j.room,host:j.host};try{localStorage.setItem('quiz_host',JSON.stringify(H))}catch(e){}openRoom()
+  }).catch(function(){$('err').textContent='Mất kết nối'});
+};
+$('again').onclick=function(){try{localStorage.removeItem('quiz_host')}catch(e){};H=null;location.reload()};
+function openRoom(){room=H.room;var u=location.origin+location.pathname.replace(/host\.html$/,'')+'?r='+room;
+  $('qr').innerHTML=MiaoQR.svg(u,{px:420});$('qr').firstChild.style.cssText='width:100%;height:auto;border:4px solid #111;border-radius:16px';
+  $('code').textContent=room;$('url').textContent=u.replace(/^https?:\/\//,'');poll()}
+function act(a){return api(a,{},{a:a,room:room,host:H.host}).then(function(){pollNow()})}
+$('begin').onclick=function(){act('start')};$('lockq').onclick=function(){act('lock')};$('next').onclick=function(){act('next')};
+var pt=null;function pollNow(){clearTimeout(pt);poll()}
+function poll(){
+  api('state',{room:room,host:H.host}).then(function(s){
+    if(s.error==='no_room'){try{localStorage.removeItem('quiz_host')}catch(e){};H=null;show('start');return}
+    last=s;t0=performance.now();render(s);pt=setTimeout(poll,s.phase==='question'?1000:1500);
+  }).catch(function(){pt=setTimeout(poll,2500)});
+}
+function isVi(p){return /[a-zA-Zà-ỹĐđ]{3,}/.test(p)}
+var curQ=-9;
+function render(s){
+  $('info').textContent='Phòng '+s.room;$('info').classList.remove('hide');
+  if(s.phase==='lobby'){show('lobby');$('cnt').textContent=s.players;$('begin').disabled=!s.players;
+    $('names').innerHTML=(s.names||[]).map(function(n){return '<span>'+esc(n)+'</span>'}).join('');return}
+  if(s.phase==='question'){
+    if(curQ!==s.q){curQ=s.q;$('qtxt').textContent=s.question.p;$('qtxt').className='q '+(isVi(s.question.p)?'vi':'han');
+      $('opts').innerHTML=s.question.o.map(function(o,i){return '<div class="opt'+(/[一-鿿]/.test(o)?'':' vi')+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span></div>'}).join('')}
+    show('play');$('qno').textContent='Câu '+(s.q+1)+'/'+s.total;$('ans').textContent=s.answered;$('tot').textContent=s.players;tick();return}
+  if(s.phase==='reveal'){
+    show('reveal');$('rq').textContent=s.question.p;$('rq').className='q '+(isVi(s.question.p)?'vi':'han');
+    $('ropts').innerHTML=s.question.o.map(function(o,i){return '<div class="opt'+(/[一-鿿]/.test(o)?'':' vi')+(i===s.reveal.correct?' right':' dim')+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span><span class="n">'+s.reveal.counts[i]+'</span></div>'}).join('');
+    $('rzh').textContent=s.reveal.zh;$('rpy').textContent=s.reveal.py;$('rwhy').textContent=s.reveal.why;
+    $('rtop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'}).join('');
+    $('next').textContent=s.q+1>=s.total?'Xem kết quả cuối':'Câu tiếp theo';curQ=-9;return}
+  if(s.phase==='final'){show('final');$('ftop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+' · đúng '+r.correct+'/'+s.total+'</td></tr>'}).join('')}
+}
+function tick(){clearTimeout(timer);if(!last||last.phase!=='question')return;
+  var rem=Math.max(0,last.remaining-(performance.now()-t0));$('tbar').firstChild.style.width=(rem/last.dur*100)+'%';$('tbar').classList.toggle('low',rem<5000);timer=setTimeout(tick,100)}
+if(H&&H.room)openRoom();else show('start');
+})();
+</script></body></html>
