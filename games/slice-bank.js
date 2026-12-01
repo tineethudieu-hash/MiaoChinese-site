@@ -7358,6 +7358,1440 @@ window.SLICE_BANK = [
 "source": "lessons/bai6.html TRANSLATE_SELFCHECK #17"
 },
 {
+"id": "b7-q01",
+"lesson": 7,
+"level": 1,
+"type": "dienkhuyet",
+"prompt": "今天我在学校____。",
+"correctAnswer": "吃饭",
+"distractors": [
+"要",
+"喝"
+],
+"completedText": "今天我在学校吃饭。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #1"
+},
+{
+"id": "b7-q02",
+"lesson": 7,
+"level": 1,
+"type": "dienkhuyet",
+"prompt": "____你去哪儿吃饭？",
+"correctAnswer": "中午",
+"distractors": [
+"食堂",
+"米饭"
+],
+"completedText": "中午你去哪儿吃饭？",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #2"
+},
+{
+"id": "b7-q03",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我去____。",
+"correctAnswer": "食堂",
+"distractors": [
+"中午",
+"米饭"
+],
+"completedText": "我去食堂。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #3"
+},
+{
+"id": "b7-q04",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我____茶。",
+"correctAnswer": "要",
+"distractors": [
+"个",
+"碗"
+],
+"completedText": "我要茶。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #4"
+},
+{
+"id": "b7-q05",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我____馒头。",
+"correctAnswer": "吃",
+"distractors": [
+"碗",
+"这些"
+],
+"completedText": "我吃馒头。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #5"
+},
+{
+"id": "b7-q06",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "你要几____馒头？",
+"correctAnswer": "个",
+"distractors": [
+"这些",
+"米饭"
+],
+"completedText": "你要几个馒头？",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #6"
+},
+{
+"id": "b7-q07",
+"lesson": 7,
+"level": 1,
+"type": "dienkhuyet",
+"prompt": "我要一____鸡蛋汤。",
+"correctAnswer": "碗",
+"distractors": [
+"这些",
+"米饭"
+],
+"completedText": "我要一碗鸡蛋汤。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #7"
+},
+{
+"id": "b7-q08",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我要____个包子。",
+"correctAnswer": "两",
+"distractors": [
+"二",
+"这些"
+],
+"completedText": "我要两个包子。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #8"
+},
+{
+"id": "b7-q09",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "这是____。",
+"correctAnswer": "鸡蛋",
+"distractors": [
+"鸡肉",
+"牛肉"
+],
+"completedText": "这是鸡蛋。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #9"
+},
+{
+"id": "b7-q10",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "那是____。",
+"correctAnswer": "面条",
+"distractors": [
+"米饭",
+"饺子"
+],
+"completedText": "那是面条。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #10"
+},
+{
+"id": "b7-q11",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "____是什么？",
+"correctAnswer": "这些",
+"distractors": [
+"那",
+"个"
+],
+"completedText": "这些是什么？",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #11"
+},
+{
+"id": "b7-q12",
+"lesson": 7,
+"level": 1,
+"type": "dienkhuyet",
+"prompt": "我不要馒头，我要____。",
+"correctAnswer": "包子",
+"distractors": [
+"馒头",
+"啤酒"
+],
+"completedText": "我不要馒头，我要包子。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #12"
+},
+{
+"id": "b7-q13",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "不喝，我喝____。",
+"correctAnswer": "啤酒",
+"distractors": [
+"米饭",
+"馒头"
+],
+"completedText": "不喝，我喝啤酒。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #13"
+},
+{
+"id": "b7-q14",
+"lesson": 7,
+"level": 1,
+"type": "dienkhuyet",
+"prompt": "我爸爸不吃____。",
+"correctAnswer": "猪肉",
+"distractors": [
+"啤酒",
+"茶"
+],
+"completedText": "我爸爸不吃猪肉。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #14"
+},
+{
+"id": "b7-q15",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "今天我吃____。",
+"correctAnswer": "鱼",
+"distractors": [
+"啤酒",
+"茶"
+],
+"completedText": "今天我吃鱼。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #15"
+},
+{
+"id": "b7-q16",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我要一些____。",
+"correctAnswer": "蔬菜",
+"distractors": [
+"碗",
+"个"
+],
+"completedText": "我要一些蔬菜。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #16"
+},
+{
+"id": "b7-q17",
+"lesson": 7,
+"level": 1,
+"type": "ghepcum",
+"prompt": "我妈妈吃____。",
+"correctAnswer": "鸡肉",
+"distractors": [
+"啤酒",
+"茶"
+],
+"completedText": "我妈妈吃鸡肉。",
+"optLang": "han",
+"source": "lessons/bai7.html FILL_BLANK #17"
+},
+{
+"id": "b7-w01-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "吃饭",
+"correctAnswer": "ăn cơm, dùng bữa",
+"distractors": [
+"căng tin, nhà ăn",
+"trứng gà"
+],
+"optLang": "vi",
+"completedText": "吃饭 = ăn cơm, dùng bữa",
+"source": "lessons/bai7.html WORDS #1"
+},
+{
+"id": "b7-w01-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/chifan.jpg",
+"prompt": "",
+"correctAnswer": "吃饭",
+"distractors": [
+"包子",
+"碗"
+],
+"optLang": "han",
+"completedText": "吃饭 (chīfàn) = ăn cơm, dùng bữa",
+"source": "lessons/bai7.html WORDS #1"
+},
+{
+"id": "b7-w01-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "吃饭",
+"prompt": "",
+"correctAnswer": "吃饭",
+"distractors": [
+"包子",
+"碗"
+],
+"optLang": "han",
+"completedText": "吃饭 (chīfàn) = ăn cơm, dùng bữa",
+"source": "lessons/bai7.html WORDS #1"
+},
+{
+"id": "b7-w02-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "中午",
+"correctAnswer": "buổi trưa",
+"distractors": [
+"canh trứng",
+"thịt heo"
+],
+"optLang": "vi",
+"completedText": "中午 = buổi trưa",
+"source": "lessons/bai7.html WORDS #2"
+},
+{
+"id": "b7-w02-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/zhongwu.jpg",
+"prompt": "",
+"correctAnswer": "中午",
+"distractors": [
+"食堂",
+"碗"
+],
+"optLang": "han",
+"completedText": "中午 (zhōngwǔ) = buổi trưa",
+"source": "lessons/bai7.html WORDS #2"
+},
+{
+"id": "b7-w02-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "中午",
+"prompt": "",
+"correctAnswer": "中午",
+"distractors": [
+"食堂",
+"碗"
+],
+"optLang": "han",
+"completedText": "中午 (zhōngwǔ) = buổi trưa",
+"source": "lessons/bai7.html WORDS #2"
+},
+{
+"id": "b7-w03-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "食堂",
+"correctAnswer": "căng tin, nhà ăn",
+"distractors": [
+"rau củ",
+"buổi trưa"
+],
+"optLang": "vi",
+"completedText": "食堂 = căng tin, nhà ăn",
+"source": "lessons/bai7.html WORDS #3"
+},
+{
+"id": "b7-w03-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/shitang.jpg",
+"prompt": "",
+"correctAnswer": "食堂",
+"distractors": [
+"牛肉",
+"面条"
+],
+"optLang": "han",
+"completedText": "食堂 (shítáng) = căng tin, nhà ăn",
+"source": "lessons/bai7.html WORDS #3"
+},
+{
+"id": "b7-w03-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "食堂",
+"prompt": "",
+"correctAnswer": "食堂",
+"distractors": [
+"牛肉",
+"面条"
+],
+"optLang": "han",
+"completedText": "食堂 (shítáng) = căng tin, nhà ăn",
+"source": "lessons/bai7.html WORDS #3"
+},
+{
+"id": "b7-w04-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "要",
+"correctAnswer": "muốn, dùng khi gọi món",
+"distractors": [
+"buổi trưa",
+"cá"
+],
+"optLang": "vi",
+"completedText": "要 = muốn, dùng khi gọi món",
+"source": "lessons/bai7.html WORDS #4"
+},
+{
+"id": "b7-w04-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/yao.jpg",
+"prompt": "",
+"correctAnswer": "要",
+"distractors": [
+"个",
+"碗"
+],
+"optLang": "han",
+"completedText": "要 (yào) = muốn, dùng khi gọi món",
+"source": "lessons/bai7.html WORDS #4"
+},
+{
+"id": "b7-w04-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "要",
+"prompt": "",
+"correctAnswer": "要",
+"distractors": [
+"个",
+"碗"
+],
+"optLang": "han",
+"completedText": "要 (yào) = muốn, dùng khi gọi món",
+"source": "lessons/bai7.html WORDS #4"
+},
+{
+"id": "b7-w05-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "馒头",
+"correctAnswer": "màn thầu",
+"distractors": [
+"canh trứng",
+"căng tin, nhà ăn"
+],
+"optLang": "vi",
+"completedText": "馒头 = màn thầu",
+"source": "lessons/bai7.html WORDS #5"
+},
+{
+"id": "b7-w05-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/mantou.jpg",
+"prompt": "",
+"correctAnswer": "馒头",
+"distractors": [
+"要",
+"中午"
+],
+"optLang": "han",
+"completedText": "馒头 (mántou) = màn thầu",
+"source": "lessons/bai7.html WORDS #5"
+},
+{
+"id": "b7-w05-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "馒头",
+"prompt": "",
+"correctAnswer": "馒头",
+"distractors": [
+"要",
+"中午"
+],
+"optLang": "han",
+"completedText": "馒头 (mántou) = màn thầu",
+"source": "lessons/bai7.html WORDS #5"
+},
+{
+"id": "b7-w06-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "米饭",
+"correctAnswer": "cơm đã nấu",
+"distractors": [
+"sủi cảo",
+"cái, chiếc"
+],
+"optLang": "vi",
+"completedText": "米饭 = cơm đã nấu",
+"source": "lessons/bai7.html WORDS #6"
+},
+{
+"id": "b7-w06-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/mifan.jpg",
+"prompt": "",
+"correctAnswer": "米饭",
+"distractors": [
+"包子",
+"鱼"
+],
+"optLang": "han",
+"completedText": "米饭 (mǐfàn) = cơm đã nấu",
+"source": "lessons/bai7.html WORDS #6"
+},
+{
+"id": "b7-w06-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "米饭",
+"prompt": "",
+"correctAnswer": "米饭",
+"distractors": [
+"包子",
+"鱼"
+],
+"optLang": "han",
+"completedText": "米饭 (mǐfàn) = cơm đã nấu",
+"source": "lessons/bai7.html WORDS #6"
+},
+{
+"id": "b7-w07-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "鸡蛋",
+"correctAnswer": "trứng gà",
+"distractors": [
+"canh trứng",
+"ăn cơm, dùng bữa"
+],
+"optLang": "vi",
+"completedText": "鸡蛋 = trứng gà",
+"source": "lessons/bai7.html WORDS #7"
+},
+{
+"id": "b7-w07-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/jidan.jpg",
+"prompt": "",
+"correctAnswer": "鸡蛋",
+"distractors": [
+"啤酒",
+"鱼"
+],
+"optLang": "han",
+"completedText": "鸡蛋 (jīdàn) = trứng gà",
+"source": "lessons/bai7.html WORDS #7"
+},
+{
+"id": "b7-w07-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "鸡蛋",
+"prompt": "",
+"correctAnswer": "鸡蛋",
+"distractors": [
+"啤酒",
+"鱼"
+],
+"optLang": "han",
+"completedText": "鸡蛋 (jīdàn) = trứng gà",
+"source": "lessons/bai7.html WORDS #7"
+},
+{
+"id": "b7-w08-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "碗",
+"correctAnswer": "cái bát, lượng từ",
+"distractors": [
+"căng tin, nhà ăn",
+"canh trứng"
+],
+"optLang": "vi",
+"completedText": "碗 = cái bát, lượng từ",
+"source": "lessons/bai7.html WORDS #8"
+},
+{
+"id": "b7-w08-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/wan.jpg",
+"prompt": "",
+"correctAnswer": "碗",
+"distractors": [
+"吃饭",
+"中午"
+],
+"optLang": "han",
+"completedText": "碗 (wǎn) = cái bát, lượng từ",
+"source": "lessons/bai7.html WORDS #8"
+},
+{
+"id": "b7-w08-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "碗",
+"prompt": "",
+"correctAnswer": "碗",
+"distractors": [
+"吃饭",
+"中午"
+],
+"optLang": "han",
+"completedText": "碗 (wǎn) = cái bát, lượng từ",
+"source": "lessons/bai7.html WORDS #8"
+},
+{
+"id": "b7-w09-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "鸡蛋汤",
+"correctAnswer": "canh trứng",
+"distractors": [
+"cá",
+"thịt bò"
+],
+"optLang": "vi",
+"completedText": "鸡蛋汤 = canh trứng",
+"source": "lessons/bai7.html WORDS #9"
+},
+{
+"id": "b7-w09-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/jidantang.jpg",
+"prompt": "",
+"correctAnswer": "鸡蛋汤",
+"distractors": [
+"要",
+"猪肉"
+],
+"optLang": "han",
+"completedText": "鸡蛋汤 (jīdàn tāng) = canh trứng",
+"source": "lessons/bai7.html WORDS #9"
+},
+{
+"id": "b7-w09-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "鸡蛋汤",
+"prompt": "",
+"correctAnswer": "鸡蛋汤",
+"distractors": [
+"要",
+"猪肉"
+],
+"optLang": "han",
+"completedText": "鸡蛋汤 (jīdàn tāng) = canh trứng",
+"source": "lessons/bai7.html WORDS #9"
+},
+{
+"id": "b7-w10-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "饺子",
+"correctAnswer": "sủi cảo",
+"distractors": [
+"những cái này",
+"mì sợi"
+],
+"optLang": "vi",
+"completedText": "饺子 = sủi cảo",
+"source": "lessons/bai7.html WORDS #10"
+},
+{
+"id": "b7-w10-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/jiaozi.jpg",
+"prompt": "",
+"correctAnswer": "饺子",
+"distractors": [
+"牛肉",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "饺子 (jiǎozi) = sủi cảo",
+"source": "lessons/bai7.html WORDS #10"
+},
+{
+"id": "b7-w10-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "饺子",
+"prompt": "",
+"correctAnswer": "饺子",
+"distractors": [
+"牛肉",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "饺子 (jiǎozi) = sủi cảo",
+"source": "lessons/bai7.html WORDS #10"
+},
+{
+"id": "b7-w11-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "面条",
+"correctAnswer": "mì sợi",
+"distractors": [
+"buổi trưa",
+"những cái này"
+],
+"optLang": "vi",
+"completedText": "面条 = mì sợi",
+"source": "lessons/bai7.html WORDS #11"
+},
+{
+"id": "b7-w11-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/miantiao.jpg",
+"prompt": "",
+"correctAnswer": "面条",
+"distractors": [
+"鸡蛋汤",
+"个"
+],
+"optLang": "han",
+"completedText": "面条 (miàntiáo) = mì sợi",
+"source": "lessons/bai7.html WORDS #11"
+},
+{
+"id": "b7-w11-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "面条",
+"prompt": "",
+"correctAnswer": "面条",
+"distractors": [
+"鸡蛋汤",
+"个"
+],
+"optLang": "han",
+"completedText": "面条 (miàntiáo) = mì sợi",
+"source": "lessons/bai7.html WORDS #11"
+},
+{
+"id": "b7-w12-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "包子",
+"correctAnswer": "bánh bao có nhân",
+"distractors": [
+"cơm đã nấu",
+"trứng gà"
+],
+"optLang": "vi",
+"completedText": "包子 = bánh bao có nhân",
+"source": "lessons/bai7.html WORDS #12"
+},
+{
+"id": "b7-w12-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/baozi.jpg",
+"prompt": "",
+"correctAnswer": "包子",
+"distractors": [
+"吃饭",
+"蔬菜"
+],
+"optLang": "han",
+"completedText": "包子 (bāozi) = bánh bao có nhân",
+"source": "lessons/bai7.html WORDS #12"
+},
+{
+"id": "b7-w12-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "包子",
+"prompt": "",
+"correctAnswer": "包子",
+"distractors": [
+"吃饭",
+"蔬菜"
+],
+"optLang": "han",
+"completedText": "包子 (bāozi) = bánh bao có nhân",
+"source": "lessons/bai7.html WORDS #12"
+},
+{
+"id": "b7-w13-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "啤酒",
+"correctAnswer": "bia",
+"distractors": [
+"thịt gà",
+"thịt bò"
+],
+"optLang": "vi",
+"completedText": "啤酒 = bia",
+"source": "lessons/bai7.html WORDS #13"
+},
+{
+"id": "b7-w13-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/pijiu7.jpg",
+"prompt": "",
+"correctAnswer": "啤酒",
+"distractors": [
+"米饭",
+"鸡肉"
+],
+"optLang": "han",
+"completedText": "啤酒 (píjiǔ) = bia",
+"source": "lessons/bai7.html WORDS #13"
+},
+{
+"id": "b7-w13-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "啤酒",
+"prompt": "",
+"correctAnswer": "啤酒",
+"distractors": [
+"米饭",
+"鸡肉"
+],
+"optLang": "han",
+"completedText": "啤酒 (píjiǔ) = bia",
+"source": "lessons/bai7.html WORDS #13"
+},
+{
+"id": "b7-w14-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "这些",
+"correctAnswer": "những cái này",
+"distractors": [
+"trứng gà",
+"muốn, dùng khi gọi món"
+],
+"optLang": "vi",
+"completedText": "这些 = những cái này",
+"source": "lessons/bai7.html WORDS #14"
+},
+{
+"id": "b7-w14-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/zhexie.jpg",
+"prompt": "",
+"correctAnswer": "这些",
+"distractors": [
+"碗",
+"食堂"
+],
+"optLang": "han",
+"completedText": "这些 (zhèxiē) = những cái này",
+"source": "lessons/bai7.html WORDS #14"
+},
+{
+"id": "b7-w14-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "这些",
+"prompt": "",
+"correctAnswer": "这些",
+"distractors": [
+"碗",
+"食堂"
+],
+"optLang": "han",
+"completedText": "这些 (zhèxiē) = những cái này",
+"source": "lessons/bai7.html WORDS #14"
+},
+{
+"id": "b7-w15-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "个",
+"correctAnswer": "cái, chiếc",
+"distractors": [
+"bánh bao có nhân",
+"mì sợi"
+],
+"optLang": "vi",
+"completedText": "个 = cái, chiếc",
+"source": "lessons/bai7.html WORDS #15"
+},
+{
+"id": "b7-w15-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "个",
+"prompt": "",
+"correctAnswer": "个",
+"distractors": [
+"包子",
+"吃饭"
+],
+"optLang": "han",
+"completedText": "个 (gè) = cái, chiếc",
+"source": "lessons/bai7.html WORDS #15"
+},
+{
+"id": "b7-w16-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "牛肉",
+"correctAnswer": "thịt bò",
+"distractors": [
+"cơm đã nấu",
+"thịt heo"
+],
+"optLang": "vi",
+"completedText": "牛肉 = thịt bò",
+"source": "lessons/bai7.html WORDS #16"
+},
+{
+"id": "b7-w16-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/niurou.jpg",
+"prompt": "",
+"correctAnswer": "牛肉",
+"distractors": [
+"馒头",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "牛肉 (niúròu) = thịt bò",
+"source": "lessons/bai7.html WORDS #16"
+},
+{
+"id": "b7-w16-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "牛肉",
+"prompt": "",
+"correctAnswer": "牛肉",
+"distractors": [
+"馒头",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "牛肉 (niúròu) = thịt bò",
+"source": "lessons/bai7.html WORDS #16"
+},
+{
+"id": "b7-w17-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "鸡肉",
+"correctAnswer": "thịt gà",
+"distractors": [
+"bia",
+"trứng gà"
+],
+"optLang": "vi",
+"completedText": "鸡肉 = thịt gà",
+"source": "lessons/bai7.html WORDS #17"
+},
+{
+"id": "b7-w17-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/jirou.jpg",
+"prompt": "",
+"correctAnswer": "鸡肉",
+"distractors": [
+"鱼",
+"蔬菜"
+],
+"optLang": "han",
+"completedText": "鸡肉 (jīròu) = thịt gà",
+"source": "lessons/bai7.html WORDS #17"
+},
+{
+"id": "b7-w17-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "鸡肉",
+"prompt": "",
+"correctAnswer": "鸡肉",
+"distractors": [
+"鱼",
+"蔬菜"
+],
+"optLang": "han",
+"completedText": "鸡肉 (jīròu) = thịt gà",
+"source": "lessons/bai7.html WORDS #17"
+},
+{
+"id": "b7-w18-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "猪肉",
+"correctAnswer": "thịt heo",
+"distractors": [
+"rau củ",
+"sủi cảo"
+],
+"optLang": "vi",
+"completedText": "猪肉 = thịt heo",
+"source": "lessons/bai7.html WORDS #18"
+},
+{
+"id": "b7-w18-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/zhurou.jpg",
+"prompt": "",
+"correctAnswer": "猪肉",
+"distractors": [
+"要",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "猪肉 (zhūròu) = thịt heo",
+"source": "lessons/bai7.html WORDS #18"
+},
+{
+"id": "b7-w18-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "猪肉",
+"prompt": "",
+"correctAnswer": "猪肉",
+"distractors": [
+"要",
+"鸡蛋汤"
+],
+"optLang": "han",
+"completedText": "猪肉 (zhūròu) = thịt heo",
+"source": "lessons/bai7.html WORDS #18"
+},
+{
+"id": "b7-w19-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "蔬菜",
+"correctAnswer": "rau củ",
+"distractors": [
+"buổi trưa",
+"cái bát, lượng từ"
+],
+"optLang": "vi",
+"completedText": "蔬菜 = rau củ",
+"source": "lessons/bai7.html WORDS #19"
+},
+{
+"id": "b7-w19-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/shucai.jpg",
+"prompt": "",
+"correctAnswer": "蔬菜",
+"distractors": [
+"米饭",
+"面条"
+],
+"optLang": "han",
+"completedText": "蔬菜 (shūcài) = rau củ",
+"source": "lessons/bai7.html WORDS #19"
+},
+{
+"id": "b7-w19-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "蔬菜",
+"prompt": "",
+"correctAnswer": "蔬菜",
+"distractors": [
+"米饭",
+"面条"
+],
+"optLang": "han",
+"completedText": "蔬菜 (shūcài) = rau củ",
+"source": "lessons/bai7.html WORDS #19"
+},
+{
+"id": "b7-w20-m",
+"lesson": 7,
+"level": 1,
+"type": "chonnghia",
+"prompt": "鱼",
+"correctAnswer": "cá",
+"distractors": [
+"canh trứng",
+"cơm đã nấu"
+],
+"optLang": "vi",
+"completedText": "鱼 = cá",
+"source": "lessons/bai7.html WORDS #20"
+},
+{
+"id": "b7-w20-h",
+"lesson": 7,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai7/yu.jpg",
+"prompt": "",
+"correctAnswer": "鱼",
+"distractors": [
+"中午",
+"猪肉"
+],
+"optLang": "han",
+"completedText": "鱼 (yú) = cá",
+"source": "lessons/bai7.html WORDS #20"
+},
+{
+"id": "b7-w20-n",
+"lesson": 7,
+"level": 1,
+"type": "nghe",
+"audio": "鱼",
+"prompt": "",
+"correctAnswer": "鱼",
+"distractors": [
+"中午",
+"猪肉"
+],
+"optLang": "han",
+"completedText": "鱼 (yú) = cá",
+"source": "lessons/bai7.html WORDS #20"
+},
+{
+"id": "b7-s01",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Buổi trưa bạn đi đâu ăn cơm?",
+"correctAnswer": "中午你去哪儿吃饭？",
+"distractors": [
+"我要一碗鸡蛋汤。",
+"我不要馒头，我要包子。"
+],
+"optLang": "han",
+"completedText": "中午你去哪儿吃饭？ = Buổi trưa bạn đi đâu ăn cơm?",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #1"
+},
+{
+"id": "b7-s02",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi đi căng tin.",
+"correctAnswer": "我去食堂。",
+"distractors": [
+"今天我吃鱼。",
+"我要一些饺子。"
+],
+"optLang": "han",
+"completedText": "我去食堂。 = Tôi đi căng tin.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #2"
+},
+{
+"id": "b7-s03",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bạn muốn mấy cái màn thầu?",
+"correctAnswer": "你要几个馒头？",
+"distractors": [
+"我要一些饺子。",
+"这是饺子。"
+],
+"optLang": "han",
+"completedText": "你要几个馒头？ = Bạn muốn mấy cái màn thầu?",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #3"
+},
+{
+"id": "b7-s04",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi muốn một quả trứng gà.",
+"correctAnswer": "我要一个鸡蛋。",
+"distractors": [
+"今天我吃鱼。",
+"你吃什么？"
+],
+"optLang": "han",
+"completedText": "我要一个鸡蛋。 = Tôi muốn một quả trứng gà.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #4"
+},
+{
+"id": "b7-s05",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi muốn một bát canh trứng.",
+"correctAnswer": "我要一碗鸡蛋汤。",
+"distractors": [
+"那是面条。",
+"我爸爸不喝啤酒，他喝茶。"
+],
+"optLang": "han",
+"completedText": "我要一碗鸡蛋汤。 = Tôi muốn một bát canh trứng.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #5"
+},
+{
+"id": "b7-s06",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Thưa thầy/cô, thầy/cô có uống canh trứng không?",
+"correctAnswer": "老师，您喝鸡蛋汤吗？",
+"distractors": [
+"你要几个馒头？",
+"我要一碗鸡蛋汤。"
+],
+"optLang": "han",
+"completedText": "老师，您喝鸡蛋汤吗？ = Thưa thầy/cô, thầy/cô có uống canh trứng không?",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #6"
+},
+{
+"id": "b7-s07",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Đây là sủi cảo.",
+"correctAnswer": "这是饺子。",
+"distractors": [
+"那是面条。",
+"我爸爸不吃猪肉。"
+],
+"optLang": "han",
+"completedText": "这是饺子。 = Đây là sủi cảo.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #7"
+},
+{
+"id": "b7-s08",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Kia là mì sợi.",
+"correctAnswer": "那是面条。",
+"distractors": [
+"中午你去哪儿吃饭？",
+"我爸爸不吃猪肉。"
+],
+"optLang": "han",
+"completedText": "那是面条。 = Kia là mì sợi.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #8"
+},
+{
+"id": "b7-s09",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi không muốn màn thầu, tôi muốn bánh bao.",
+"correctAnswer": "我不要馒头，我要包子。",
+"distractors": [
+"你吃什么？",
+"我要一碗鸡蛋汤。"
+],
+"optLang": "han",
+"completedText": "我不要馒头，我要包子。 = Tôi không muốn màn thầu, tôi muốn bánh bao.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #9"
+},
+{
+"id": "b7-s10",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Không uống, tôi uống bia.",
+"correctAnswer": "不喝，我喝啤酒。",
+"distractors": [
+"今天我吃鱼。",
+"我爸爸不吃猪肉。"
+],
+"optLang": "han",
+"completedText": "不喝，我喝啤酒。 = Không uống, tôi uống bia.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #10"
+},
+{
+"id": "b7-s11",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bố tôi không uống bia, ông ấy uống trà.",
+"correctAnswer": "我爸爸不喝啤酒，他喝茶。",
+"distractors": [
+"我不要馒头，我要包子。",
+"老师，您喝鸡蛋汤吗？"
+],
+"optLang": "han",
+"completedText": "我爸爸不喝啤酒，他喝茶。 = Bố tôi không uống bia, ông ấy uống trà.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #11"
+},
+{
+"id": "b7-s12",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Những cái này là gì?",
+"correctAnswer": "这些是什么？",
+"distractors": [
+"你吃什么？",
+"我爸爸不喝啤酒，他喝茶。"
+],
+"optLang": "han",
+"completedText": "这些是什么？ = Những cái này là gì?",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #12"
+},
+{
+"id": "b7-s13",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi muốn hai cái bánh bao.",
+"correctAnswer": "我要两个包子。",
+"distractors": [
+"老师，您喝鸡蛋汤吗？",
+"你要几个馒头？"
+],
+"optLang": "han",
+"completedText": "我要两个包子。 = Tôi muốn hai cái bánh bao.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #13"
+},
+{
+"id": "b7-s14",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi muốn một ít sủi cảo.",
+"correctAnswer": "我要一些饺子。",
+"distractors": [
+"不喝，我喝啤酒。",
+"中午你去哪儿吃饭？"
+],
+"optLang": "han",
+"completedText": "我要一些饺子。 = Tôi muốn một ít sủi cảo.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #14"
+},
+{
+"id": "b7-s15",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bố tôi không ăn thịt heo.",
+"correctAnswer": "我爸爸不吃猪肉。",
+"distractors": [
+"那是面条。",
+"我要两个包子。"
+],
+"optLang": "han",
+"completedText": "我爸爸不吃猪肉。 = Bố tôi không ăn thịt heo.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #15"
+},
+{
+"id": "b7-s16",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Hôm nay tôi ăn cá.",
+"correctAnswer": "今天我吃鱼。",
+"distractors": [
+"不喝，我喝啤酒。",
+"我去食堂。"
+],
+"optLang": "han",
+"completedText": "今天我吃鱼。 = Hôm nay tôi ăn cá.",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #16"
+},
+{
+"id": "b7-s17",
+"lesson": 7,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bạn ăn gì?",
+"correctAnswer": "你吃什么？",
+"distractors": [
+"我爸爸不吃猪肉。",
+"那是面条。"
+],
+"optLang": "han",
+"completedText": "你吃什么？ = Bạn ăn gì?",
+"source": "lessons/bai7.html TRANSLATE_SELFCHECK #17"
+},
+{
 "id": "b9-q01",
 "lesson": 9,
 "level": 1,
