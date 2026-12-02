@@ -1,0 +1,22 @@
+/* MIAOCHINESE – quy chuẩn hiển thị ảnh minh hoạ từ vựng.
+   Luôn giữ tỉ lệ gốc (contain), không crop/kéo giãn; khung ôm theo ảnh, nền trắng, có đệm.
+   Dùng: MiaoImg.tag(src,'pic-img') hoặc <img class="miao-img pic-img" ...>.  */
+.miao-img,.pic-img{
+  display:block; width:auto; height:auto;
+  max-width:min(100%,var(--img-w,220px)); max-height:var(--img-h,200px);
+  object-fit:contain; object-position:center;
+  background:#fff; padding:6px; box-sizing:border-box;
+  border-radius:12px; border:1px solid var(--line); box-shadow:var(--shadow);
+  margin:0 auto 4px; aspect-ratio:auto;
+}
+/* Nhìn hình đoán chữ: ảnh là trọng tâm, to và đầy đủ */
+#pictureBox .pic-img{--img-w:520px; --img-h:min(44vh,400px); max-width:min(100%,var(--img-w));}
+#pictureBox .pic-img.land{--img-w:560px; --img-h:min(42vh,380px);}
+/* Chọn pinyin / chọn nghĩa / thẻ từ: vừa phải, không chèn chữ */
+.pic-img.small{--img-w:200px; --img-h:150px; max-width:var(--img-w); margin:0 12px 0 0; display:inline-block; vertical-align:middle;}
+.pic-img.small.port{--img-w:130px; --img-h:170px;}
+@media (max-width:640px){
+  #pictureBox .pic-img,#pictureBox .pic-img.land{--img-w:100%; --img-h:34vh;}
+  .pic-img.small{--img-w:140px; --img-h:110px;}
+  .pic-img.small.port{--img-w:100px; --img-h:130px;}
+}

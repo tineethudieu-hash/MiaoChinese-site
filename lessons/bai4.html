@@ -116,7 +116,6 @@ body.meaning-hidden .meaning{display:none !important;}
 .quiz-q .qtext .emoji{font-size:2rem; line-height:1;}
 .quiz-q .qtext .hz{font-size:1.4rem; font-weight:700;}
 .quiz-q .qtext .vihint{font-size:.82rem; font-weight:500; color:var(--gold-dark); background:var(--paper-alt); padding:2px 10px; border-radius:999px;}
-.pic-img{width:100%; max-width:220px; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid var(--line); box-shadow:var(--shadow); display:block; margin:0 auto 4px;}
 .quiz-opts{display:flex; flex-direction:column; gap:7px;}
 .quiz-opt{border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 13px; text-align:left; font-size:.92rem;}
 .quiz-opt:hover{background:var(--paper-alt);}
@@ -168,9 +167,7 @@ footer{max-width:1180px; margin:60px auto 0; padding:20px 22px; border-top:1px s
 #panel-match .mem-card.vi-face{font-family:'Nunito','SimSun','宋体','NSimSun','Noto Serif SC',serif; font-size:clamp(18px,2.1vw,40px);}
 #panel-match .mem-card.mem-free{background:var(--ink); color:var(--gold); cursor:default; font-size:clamp(28px,3vw,56px); display:flex; align-items:center; justify-content:center; font-weight:800;}
 #panel-match .mem-num{font-size:clamp(.62rem,1vw,1rem);}
-#pictureBox .pic-img{max-width:min(100%,380px);}
 #pictureBox .quiz-opt{font-size:clamp(28px,3vw,56px); line-height:1.25; padding:6px 16px;}
-.pic-img.small{max-width:150px; margin:0 12px 0 0; display:inline-block;}
 #pinyinBox .qtext .hz{font-size:clamp(40px,4vw,64px);}
 #pinyinBox .qtext .vihint{font-size:clamp(20px,2vw,36px); padding:4px 14px;}
 #pinyinBox .quiz-opt{font-size:clamp(22px,2.4vw,40px); padding:8px 16px;}
@@ -219,6 +216,8 @@ details.reveal summary{font-size:clamp(16px,1.6vw,24px);}
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/brand.css">
 <link rel="stylesheet" href="/assets/review-nav.css?v=2">
+<link rel="stylesheet" href="../assets/miao-img.css">
+<script src="../assets/miao-img.js"></script>
 </head>
 <body>
 
@@ -1213,7 +1212,7 @@ function resetPicture(){
     const others = shuffle(WORDS.filter(x=>x.cn!==it.word.cn)).slice(0,3).map(x=>x.cn);
     const opts = shuffle([it.word.cn, ...others]);
     const correctIdx = opts.indexOf(it.word.cn);
-    const qHTML = `<img class="pic-img" src="${it.word.img}" alt="">`;
+    const qHTML = `${MiaoImg.tag(it.word.img,'pic-img')}`;
     return buildMCQCard('pic-'+i, qHTML, opts, correctIdx);
   }).join('');
   box.querySelectorAll('.quiz-q').forEach((el,i)=>{
@@ -1237,7 +1236,7 @@ function resetPinyin(){
   const box = document.getElementById('pinyinBox');
   box.innerHTML = items.map((it,i)=>{
     const opts = shuffle([it.correct, ...it.distractors]);
-    const qHTML = `${it.word.img?`<img class="pic-img small" src="${it.word.img}" alt="">`:''}<span class="hz hanzi">${it.hanzi}</span><span class="vihint">${it.word.vi}</span>`;
+    const qHTML = `${it.word.img?`${MiaoImg.tag(it.word.img,'pic-img small')}`:''}<span class="hz hanzi">${it.hanzi}</span><span class="vihint">${it.word.vi}</span>`;
     return buildMCQCard('py-'+i, qHTML, opts.map(o=>`<span class="pinyin">${o}</span>`), -1);
   }).join('');
   box.querySelectorAll('.quiz-q').forEach((el,i)=>{
