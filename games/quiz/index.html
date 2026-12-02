@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Ôn nhanh Bài 23 · MiaoChinese</title>
+<title>Ôn nhanh · MiaoChinese</title>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
+<script src="render.js"></script>
 </head><body>
-<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b>Ôn nhanh Bài 23</b><span class="sp"></span><span class="pill hide" id="who"></span></div>
+<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b id="ttl">Ôn nhanh</b><span class="sp"></span><span class="pill hide" id="who"></span></div>
 <main>
 <section id="join" class="card center" style="max-width:520px;margin:30px auto">
   <h2 style="margin-top:0">Vào phòng chơi</h2>
@@ -16,12 +17,12 @@
 </section>
 <section id="lobby" class="card center hide" style="max-width:620px;margin:30px auto">
   <h2 style="margin:0">Đã vào phòng <span id="lcode"></span></h2>
-  <p class="res">Chờ cô bấm “Bắt đầu”…</p><p class="muted"><span id="lcount">0</span> bạn trong phòng</p>
+  <p class="res">Chờ cô bấm “Bắt đầu”…</p><p class="muted"><span id="lcount">0</span> bạn trong phòng · <span id="ltot"></span> câu</p>
 </section>
 <section id="play" class="hide">
   <div class="muted center" id="qno"></div>
   <div class="timer" id="tbar"><i></i></div>
-  <div class="q han" id="qtxt"></div>
+  <div class="q center" id="qtxt"></div>
   <div class="opts" id="opts"></div>
   <p class="center res" id="sent"></p>
 </section>
@@ -65,10 +66,11 @@ function poll(){
   }).catch(function(){setTimeout(poll,2500)});
 }
 function render(s){
+  if(s.lesson){$('ttl').textContent='Ôn nhanh Bài '+s.lesson.b+' · Level '+s.lesson.level;document.title='Ôn nhanh Bài '+s.lesson.b+' · MiaoChinese'}
   $('who').textContent=(s.me&&s.me.name)||S.name;$('who').classList.remove('hide');
   if(s.me===null){ // bị xoá phòng/không có tên → vào lại bằng tên đã lưu
     api('join',{},{a:'join',room:S.room,name:S.name}).catch(function(){});}
-  if(s.phase==='lobby'){show('lobby');$('lcode').textContent=s.room;$('lcount').textContent=s.players;return}
+  if(s.phase==='lobby'){show('lobby');$('lcode').textContent=s.room;$('lcount').textContent=s.players;$('ltot').textContent=s.total;return}
   if(s.phase==='question'){
     if(S.q!==s.q){S.q=s.q;S.sent=null;buildQ(s)}
     if(s.me&&s.me.choice!=null&&S.sent==null)lock(s.me.choice);
@@ -87,12 +89,11 @@ function render(s){
     $('ftop').innerHTML=rows(s.top,S.name)}
 }
 function rows(t,me){return (t||[]).map(function(r){return '<tr'+(r.name===me?' class="me"':'')+'><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'}).join('')}
-function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function isHan(t){return /[一-鿿]/.test(t)}
+function esc(x){return QR.esc(x)}
 function buildQ(s){
-  var q=s.question;$('qtxt').textContent=q.p;var vi=/[a-zA-Zà-ỹĐđ]{3,}/.test(q.p);$('qtxt').className='q '+(vi?'vi':'han');
-  $('sent').textContent='';
-  $('opts').innerHTML=q.o.map(function(o,i){return '<button class="opt'+(isHan(o)?'':' vi')+'" data-i="'+i+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span></button>'}).join('');
+  var q=s.question;S.curQ=q;$('qtxt').innerHTML=QR.qHtml(q);$('sent').textContent='';
+  $('opts').className='opts'+(QR.oneCol(q)?' one':'');
+  $('opts').innerHTML=q.o.map(function(o,i){return '<button class="'+QR.optClass(q,i)+'" data-i="'+i+'">'+QR.optBody(q,i)+'</button>'}).join('');
   [].forEach.call($('opts').children,function(b){b.onclick=function(){answer(+b.dataset.i)}});
 }
 function lock(c){S.sent=c;[].forEach.call($('opts').children,function(b,i){b.disabled=true;b.classList.toggle('dim',i!==c);b.classList.toggle('mine',i===c)});$('sent').textContent='Đã gửi đáp án '+L[c]+' ✓'}

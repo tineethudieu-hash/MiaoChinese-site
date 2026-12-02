@@ -4,8 +4,9 @@
 //   UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN
 // Tuỳ chọn: QUIZ_TEACHER_PIN (đặt thì giáo viên phải nhập PIN mới tạo được phòng), QUIZ_TIME_LIMIT_MS (mặc định 20000).
 // Chạy thử trên máy (không có Redis): dùng bộ nhớ tạm, chỉ để kiểm thử.
-const DATA = require('./_quizdata.js');
-const QS = DATA.questions;
+const BANK = require('./_quizbank.js');   // { "23": {level, title, qs:[{t,p,pp,o,op,a,zh,py,why,img?}]} } — tạo bởi tools/build_quiz_bank.py
+const MAXQ = 15;                           // mỗi lượt chơi tối đa 15 câu
+const GROUP = { chonnghia: 0, hinh: 0, chondungcau: 1, mautcau: 1, nguphap: 2, docthieu: 3 };
 const DUR = Math.max(1000, parseInt(process.env.QUIZ_TIME_LIMIT_MS || '20000', 10));
 const TTL = 6 * 3600;
 const MAX_PLAYERS = 120;
@@ -50,6 +51,28 @@ function getStore() {
   return { kind: 'memory', async pipe(cmds) { return cmds.map(memCmd); } };
 }
 
+function lessonList() {
+  return Object.keys(BANK).map(Number).sort((a, b) => a - b).map(b => ({ b, title: BANK[b].title, level: BANK[b].level, n: BANK[b].qs.length }));
+}
+function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = require('crypto').randomInt(i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+// Rút ngẫu nhiên tối đa 15 câu không trùng, xen kẽ nhiều dạng (từ vựng / mẫu câu / ngữ pháp / đọc hiểu), mỗi câu xáo thứ tự A–D
+function pickQuestions(b) {
+  const L = BANK[b], seen = new Set(), groups = [[], [], [], []];
+  shuffle(L.qs.map((q, i) => i)).forEach(i => {
+    const q = L.qs[i], key = q.zh + '|' + q.o[q.a];
+    if (seen.has(key)) return; seen.add(key);
+    groups[GROUP[q.t] != null ? GROUP[q.t] : 1].push(i);
+  });
+  const out = []; let g = 0;
+  while (out.length < MAXQ && groups.some(x => x.length)) { const x = groups[g % 4]; if (x.length) out.push(x.pop()); g++; }
+  return shuffle(out).map(i => { const q = L.qs[i], perm = shuffle([0, 1, 2, 3]); return { i, p: perm, c: perm.indexOf(q.a) }; });
+}
+function qView(meta, qi) {
+  const pk = meta.pick[qi], q = BANK[meta.b].qs[pk.i];
+  const v = { p: q.p, pp: q.pp || '', o: pk.p.map(k => q.o[k]), op: pk.p.map(k => (q.op || [])[k] || ''), ol: q.ol || 'han', t: q.t };
+  if (q.img) v.img = q.img;
+  return v;
+}
 const kMeta = c => 'quiz:' + c + ':meta', kP = c => 'quiz:' + c + ':p', kA = (c, q) => 'quiz:' + c + ':a:' + q;
 const kS = c => 'quiz:' + c + ':s', kC = c => 'quiz:' + c + ':c', kT = c => 'quiz:' + c + ':t';
 const rand = n => { let s = ''; const b = require('crypto').randomBytes(n); for (let i = 0; i < n; i++) s += CODE_CHARS[b[i] % CODE_CHARS.length]; return s; };
@@ -98,19 +121,18 @@ async function stateOf(st, room, pid, host) {
   const ans = r[4] ? toObj(r[4]) : {};
   const nP = Object.keys(players).length, nA = Object.keys(ans).length;
   const d = derive(meta, now, nA, nP);
-  const out = { room, phase: d.phase, q, total: QS.length, dur: DUR, remaining: d.remaining, now, players: nP, answered: nA, title: DATA.title };
-  if (d.phase !== 'lobby' && q >= 0 && q < QS.length) {
-    const Q = QS[q]; out.question = { p: Q.p, o: Q.o };
-  }
+  const out = { room, phase: d.phase, q, total: meta.pick.length, dur: DUR, remaining: d.remaining, now, players: nP, answered: nA,
+    lesson: { b: meta.b, level: meta.lv, title: BANK[meta.b].title } };
+  if (d.phase !== 'lobby' && q >= 0 && q < meta.pick.length) out.question = qView(meta, q);
   if (isHost) out.names = Object.keys(players).map(k => (pj(players[k]) || {}).name || k);
   const needBoard = d.phase === 'reveal' || d.phase === 'final';
   let rows = null;
   if (needBoard) rows = board(players, S, C, T);
   if (d.phase === 'reveal' || (d.phase === 'final' && q >= 0)) {
     if (d.phase === 'reveal') {
-      const Q = QS[q]; const counts = [0, 0, 0, 0];
+      const pk = meta.pick[q], Q = BANK[meta.b].qs[pk.i], counts = [0, 0, 0, 0];
       Object.values(ans).forEach(v => { const a = pj(v); if (a && a.c >= 0 && a.c < 4) counts[a.c]++; });
-      out.reveal = { correct: Q.ans, why: Q.why, zh: Q.zh, py: Q.py, counts };
+      out.reveal = { correct: pk.c, why: Q.why, zh: Q.zh, py: Q.py, counts };
     }
     out.top = rows.slice(0, isHost ? 10 : 5).map(x => ({ name: x.name, score: x.score, correct: x.correct, rank: x.rank }));
     if (d.phase === 'final' && isHost) out.top = rows.map(x => ({ name: x.name, score: x.score, correct: x.correct, rank: x.rank }));
@@ -145,17 +167,23 @@ module.exports = async (req, res) => {
     body = body || {};
     const a = String(body.a || q.a || '');
     const st = getStore();
-    if (a === 'config') return send(res, 200, { configured: !!st, kind: st && st.kind, pin: !!process.env.QUIZ_TEACHER_PIN, dur: DUR, total: QS.length });
+    if (a === 'config') return send(res, 200, { configured: !!st, kind: st && st.kind, pin: !!process.env.QUIZ_TEACHER_PIN, dur: DUR, max: MAXQ });
+    if (a === 'lessons') return send(res, 200, { lessons: lessonList(), max: MAXQ });
     if (!st) return send(res, 503, { error: 'not_configured' });
     const now = Date.now();
 
     if (a === 'create') {
       if (process.env.QUIZ_TEACHER_PIN && String(body.pin || '') !== String(process.env.QUIZ_TEACHER_PIN)) return send(res, 403, { error: 'bad_pin' });
+      const b = parseInt(body.b, 10), lv = parseInt(body.lv, 10);
+      if (!BANK[b]) return send(res, 404, { error: 'no_lesson' });
+      const avail = (lv === BANK[b].level) ? BANK[b].qs.length : 0;      // câu của đúng bài + đúng Level
+      if (!avail) return send(res, 409, { error: 'no_questions', level: BANK[b].level });
+      const pick = pickQuestions(b);
       for (let i = 0; i < 12; i++) {
         const code = rand(5), host = require('crypto').randomBytes(16).toString('hex');
-        const meta = { code, host, status: 'lobby', q: -1, qs: [], created: now };
+        const meta = { code, host, b, lv, pick, status: 'lobby', q: -1, qs: [], created: now };
         const [ok] = await st.pipe([['SETNX', kMeta(code), JSON.stringify(meta)]]);
-        if (ok === 1) { await st.pipe([['EXPIRE', kMeta(code), TTL]]); return send(res, 200, { room: code, host }); }
+        if (ok === 1) { await st.pipe([['EXPIRE', kMeta(code), TTL]]); return send(res, 200, { room: code, host, total: pick.length, avail }); }
       }
       return send(res, 500, { error: 'no_code' });
     }
@@ -187,7 +215,7 @@ module.exports = async (req, res) => {
       if (!pl) return send(res, 403, { error: 'no_player' });
       const remaining = meta.qs[qi] + DUR - now;
       if (remaining <= 0 || nA >= nP || meta.lock === qi) return send(res, 200, { ok: false, reason: 'late' });
-      const correct = QS[qi].ans === c;
+      const correct = meta.pick[qi].c === c;
       const pts = correct ? points(remaining) : 0;
       const rec = { c, t: now, p: pts, k: correct };
       const [fresh] = await st.pipe([['HSETNX', kA(room, qi), pid, JSON.stringify(rec)]]);
@@ -210,7 +238,7 @@ module.exports = async (req, res) => {
         meta.lock = meta.q;
       } else {
         if (meta.status !== 'question' || d.phase !== 'reveal') return send(res, 200, { ok: true });
-        if (meta.q + 1 >= QS.length) { meta.status = 'final'; }
+        if (meta.q + 1 >= meta.pick.length) { meta.status = 'final'; }
         else { meta.q += 1; meta.qs[meta.q] = now; meta.lock = -1; }
       }
       await st.pipe([['SET', kMeta(room), JSON.stringify(meta)], ['EXPIRE', kMeta(room), TTL]]);

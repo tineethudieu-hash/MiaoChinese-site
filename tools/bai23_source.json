@@ -1,0 +1,241 @@
+{
+ "lesson": 23,
+ "title": "学校里边有邮局吗？ · Trong trường có bưu điện không?",
+ "level": 2,
+ "words": [
+  {
+   "cn": "东边",
+   "py": "dōngbian",
+   "pos": "名",
+   "vi": "phía đông"
+  },
+  {
+   "cn": "西边",
+   "py": "xībian",
+   "pos": "名",
+   "vi": "phía tây"
+  },
+  {
+   "cn": "南边",
+   "py": "nánbian",
+   "pos": "名",
+   "vi": "phía nam"
+  },
+  {
+   "cn": "北边",
+   "py": "běibian",
+   "pos": "名",
+   "vi": "phía bắc"
+  },
+  {
+   "cn": "前边",
+   "py": "qiánbian",
+   "pos": "名",
+   "vi": "phía trước"
+  },
+  {
+   "cn": "后边",
+   "py": "hòubian",
+   "pos": "名",
+   "vi": "phía sau"
+  },
+  {
+   "cn": "左边",
+   "py": "zuǒbian",
+   "pos": "名",
+   "vi": "bên trái"
+  },
+  {
+   "cn": "右边",
+   "py": "yòubian",
+   "pos": "名",
+   "vi": "bên phải"
+  },
+  {
+   "cn": "里边",
+   "py": "lǐbian",
+   "pos": "名",
+   "vi": "bên trong"
+  },
+  {
+   "cn": "外边",
+   "py": "wàibian",
+   "pos": "名",
+   "vi": "bên ngoài"
+  },
+  {
+   "cn": "上边",
+   "py": "shàngbian",
+   "pos": "名",
+   "vi": "bên trên"
+  },
+  {
+   "cn": "下边",
+   "py": "xiàbian",
+   "pos": "名",
+   "vi": "bên dưới"
+  },
+  {
+   "cn": "中间",
+   "py": "zhōngjiān",
+   "pos": "名",
+   "vi": "trung gian, giữa"
+  },
+  {
+   "cn": "地方",
+   "py": "dìfang",
+   "pos": "名",
+   "vi": "địa phương, chỗ, nơi"
+  },
+  {
+   "cn": "足球场",
+   "py": "zúqiúchǎng",
+   "pos": "名",
+   "vi": "sân bóng đá"
+  },
+  {
+   "cn": "足球",
+   "py": "zúqiú",
+   "pos": "名",
+   "vi": "bóng đá"
+  },
+  {
+   "cn": "博物馆",
+   "py": "bówùguǎn",
+   "pos": "名",
+   "vi": "nhà bảo tàng"
+  },
+  {
+   "cn": "广场",
+   "py": "guǎngchǎng",
+   "pos": "名",
+   "vi": "quảng trường"
+  },
+  {
+   "cn": "和平",
+   "py": "hépíng",
+   "pos": "名",
+   "vi": "hòa bình"
+  },
+  {
+   "cn": "马路",
+   "py": "mǎlù",
+   "pos": "名",
+   "vi": "đường lớn, đường cái"
+  },
+  {
+   "cn": "路",
+   "py": "lù",
+   "pos": "名",
+   "vi": "đường"
+  },
+  {
+   "cn": "红绿灯",
+   "py": "hónglǜdēng",
+   "pos": "名",
+   "vi": "đèn giao thông"
+  },
+  {
+   "cn": "绿",
+   "py": "lǜ",
+   "pos": "形",
+   "vi": "xanh lục"
+  },
+  {
+   "cn": "灯",
+   "py": "dēng",
+   "pos": "名",
+   "vi": "đèn"
+  },
+  {
+   "cn": "座",
+   "py": "zuò",
+   "pos": "量",
+   "vi": "tòa (nhà)"
+  },
+  {
+   "cn": "白色",
+   "py": "báisè",
+   "pos": "形",
+   "vi": "màu trắng"
+  },
+  {
+   "cn": "离",
+   "py": "lí",
+   "pos": "介",
+   "vi": "cách"
+  },
+  {
+   "cn": "远",
+   "py": "yuǎn",
+   "pos": "形",
+   "vi": "xa"
+  },
+  {
+   "cn": "近",
+   "py": "jìn",
+   "pos": "形",
+   "vi": "gần"
+  },
+  {
+   "cn": "米",
+   "py": "mǐ",
+   "pos": "量",
+   "vi": "mét"
+  },
+  {
+   "cn": "从",
+   "py": "cóng",
+   "pos": "介",
+   "vi": "từ"
+  },
+  {
+   "cn": "到",
+   "py": "dào",
+   "pos": "动",
+   "vi": "đến"
+  },
+  {
+   "cn": "一直",
+   "py": "yìzhí",
+   "pos": "副",
+   "vi": "thẳng, một mạch"
+  },
+  {
+   "cn": "往",
+   "py": "wǎng",
+   "pos": "介",
+   "vi": "qua, tới"
+  },
+  {
+   "cn": "左",
+   "py": "zuǒ",
+   "pos": "名",
+   "vi": "trái"
+  },
+  {
+   "cn": "右",
+   "py": "yòu",
+   "pos": "名",
+   "vi": "phải"
+  },
+  {
+   "cn": "拐",
+   "py": "guǎi",
+   "pos": "动",
+   "vi": "rẽ"
+  },
+  {
+   "cn": "劳驾",
+   "py": "láojià",
+   "pos": "",
+   "vi": "làm phiền, làm ơn"
+  },
+  {
+   "cn": "打听",
+   "py": "dǎting",
+   "pos": "动",
+   "vi": "hỏi, dò hỏi"
+  }
+ ]
+}

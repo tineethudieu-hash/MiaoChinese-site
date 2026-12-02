@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link game Ôn nhanh cho PPT</title>
+<link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
+</head><body><div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b>Link Ôn nhanh cho PPT</b></div>
+<main><div class="card"><table class="rank" id="t"></table><p class="muted" id="m"></p></div></main>
+<script>
+fetch('/api/quiz?a=lessons',{cache:'no-store'}).then(function(r){return r.json()}).then(function(r){
+  var base=location.origin+'/games/quiz/host.html?b=';
+  document.getElementById('t').innerHTML=r.lessons.map(function(l){var u=base+l.b;return '<tr><td><b>Bài '+l.b+'</b> · Level '+l.level+'<br><small>'+l.title+' · '+l.n+' câu</small></td><td style="text-align:left;word-break:break-all;font-weight:400"><a href="'+u+'">'+u+'</a></td></tr>'}).join('');
+});
+</script></body></html>

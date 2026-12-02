@@ -16,3 +16,10 @@ Kiểm tra: mở `/api/quiz?a=config` → phải thấy `"configured":true,"kind
 
 ## Quy tắc
 20 giây/câu; đúng = 500 + làm tròn(500 × giây còn lại / 20); sai/bỏ/trễ = 0; hòa điểm: nhiều câu đúng hơn, rồi tổng thời gian câu đúng ít hơn. Giờ tính theo máy chủ.
+
+## Cập nhật: game dùng chung cho nhiều bài
+
+- Ngân hàng câu hỏi: `api/_quizbank.js` (sinh tự động). Thêm/sửa bài: chỉnh dữ liệu bài rồi chạy `python3 tools/build_quiz_bank.py`, commit file `_quizbank.js`.
+- Mỗi lượt chơi bốc ngẫu nhiên tối đa 15 câu khác nhau từ đúng bài + level; ngân hàng ít hơn 15 thì dùng hết; không có câu thì không mở phòng.
+- Link cố định cho từng bài: `/games/quiz/host.html?b=<số bài>` (ví dụ `?b=23`). Danh sách: `/games/quiz/links.html`.
+- Test: `node tools/quiz-api-test.js`.

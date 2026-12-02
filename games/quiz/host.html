@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cô điều khiển · Ôn nhanh Bài 23</title>
+<title>Cô điều khiển · Ôn nhanh</title>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
+<script src="render.js"></script>
 </head><body>
-<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b>Ôn nhanh Bài 23 · Cô điều khiển</b><span class="sp"></span><span class="pill hide" id="info"></span></div>
+<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b id="ttl">Ôn nhanh · Cô điều khiển</b><span class="sp"></span><span class="pill hide" id="info"></span></div>
 <main>
-<section id="start" class="card center" style="max-width:560px;margin:30px auto">
+<section id="start" class="card center" style="max-width:640px;margin:24px auto">
   <h2 style="margin-top:0">Tạo phòng chơi mới</h2>
+  <div class="pick"><select id="lessonSel" aria-label="Bài"></select></div>
+  <div class="pick" id="lvBtns"></div>
+  <p id="avail" class="muted" style="font-size:1.15rem"></p>
   <p id="pinrow" class="hide"><input type="password" id="pin" placeholder="PIN của cô"></p>
   <p><button class="btn big" id="create">Tạo phòng</button></p>
+  <p id="resumeRow" class="hide"><button class="btn dark" id="resume"></button></p>
+  <p><button class="btn" id="copyLink">Sao chép link cho PPT</button></p>
+  <p id="copied" class="muted" style="word-break:break-all;font-size:1rem"></p>
   <p class="bad" id="err"></p>
 </section>
 <section id="lobby" class="hide">
@@ -18,6 +25,7 @@
     <div class="center">
       <div class="muted">Mã phòng</div><div class="big-code" id="code"></div>
       <div id="url" class="muted" style="word-break:break-all;font-size:1.1rem"></div>
+      <p style="font-size:1.35rem"><span class="tag" id="lessonTag"></span> <b id="totq"></b> câu</p>
       <p style="font-size:1.4rem"><b id="cnt">0</b> bạn đã vào</p>
       <div class="names" id="names"></div>
       <p><button class="btn big" id="begin" disabled>Bắt đầu</button></p>
@@ -27,16 +35,16 @@
 <section id="play" class="hide">
   <div class="center muted" style="font-size:1.3rem"><span id="qno"></span> · đã trả lời <b id="ans">0</b>/<b id="tot">0</b></div>
   <div class="timer" id="tbar"><i></i></div>
-  <div class="q han" id="qtxt"></div>
+  <div class="q center" id="qtxt"></div>
   <div class="opts" id="opts"></div>
   <p class="center"><button class="btn dark" id="lockq">Chốt câu hỏi</button></p>
 </section>
 <section id="reveal" class="hide">
   <div class="grid2" style="align-items:start">
     <div>
-      <div class="q han" id="rq" style="margin-top:0;font-size:clamp(1.6rem,3.5vw,2.6rem)"></div>
+      <div class="q center" id="rq" style="margin-top:0"></div>
       <div class="opts" id="ropts"></div>
-      <div class="why"><div class="han" style="font-size:2rem" id="rzh"></div><div id="rpy" style="font-size:1.3rem"></div><div id="rwhy"></div></div>
+      <div class="why"><div class="han" style="font-size:2rem" id="rzh"></div><div class="py" id="rpy"></div><div id="rwhy" style="margin-top:6px"></div></div>
     </div>
     <div class="card"><h3 style="margin-top:0">Bảng xếp hạng</h3><table class="rank" id="rtop"></table></div>
   </div>
@@ -51,26 +59,59 @@
 <script src="qr.js"></script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},L='ABCD';
-var H=null,room=null,last=null,t0=0,timer=null,pin='';
+var $=function(i){return document.getElementById(i)},esc=QR.esc;
+var H=null,room=null,last=null,t0=0,timer=null,LES=[],MAXQ=15,selB=0,selLv=0;
+var qs=new URLSearchParams(location.search);
 try{H=JSON.parse(localStorage.getItem('quiz_host')||'null')}catch(e){}
 function show(id){['start','lobby','play','reveal','final'].forEach(function(s){$(s).classList.toggle('hide',s!==id)})}
 function api(a,params,body){var u='/api/quiz?a='+a+'&'+new URLSearchParams(params||{});
   return fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
-function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function linkFor(b){return location.origin+location.pathname+'?b='+b}
+/* ---------- màn hình tạo phòng ---------- */
+function lesson(){return LES.filter(function(l){return l.b===selB})[0]}
+function drawStart(){
+  var l=lesson();if(!l)return;
+  $('ttl').textContent='Ôn nhanh Bài '+l.b+' · Cô điều khiển';
+  var h='';[1,2].forEach(function(v){var n=(l.level===v)?l.n:0;h+='<button data-lv="'+v+'" class="'+(selLv===v?'on':'')+'"'+(n?'':' disabled')+'>Level '+v+(n?'':' (chưa có câu)')+'</button>'});
+  $('lvBtns').innerHTML=h;
+  [].forEach.call($('lvBtns').children,function(b){b.onclick=function(){selLv=+b.dataset.lv;drawStart()}});
+  var n=(l.level===selLv)?l.n:0;
+  $('avail').textContent=n?('Bài '+l.b+' · Level '+selLv+': ngân hàng có '+n+' câu. Mỗi lượt rút ngẫu nhiên '+Math.min(MAXQ,n)+' câu.'):'Bài này chưa có câu hỏi ở Level đã chọn, chưa thể mở phòng.';
+  $('create').disabled=!n;
+  $('copied').textContent='';
+  var rs=null;try{rs=sessionStorage.getItem('quiz_host_active')}catch(e){}
+}
+function initStart(){
+  api('lessons').then(function(r){
+    LES=r.lessons||[];MAXQ=r.max||15;
+    $('lessonSel').innerHTML=LES.map(function(l){return '<option value="'+l.b+'">Bài '+l.b+' · '+esc(l.title)+'</option>'}).join('');
+    var b=parseInt(qs.get('b'),10);selB=LES.some(function(l){return l.b===b})?b:(LES[LES.length-1]||{}).b;
+    $('lessonSel').value=selB;var l=lesson();selLv=l?l.level:1;
+    if(qs.get('lv'))selLv=parseInt(qs.get('lv'),10)||selLv;
+    $('lessonSel').onchange=function(){selB=+$('lessonSel').value;selLv=lesson().level;drawStart()};
+    drawStart();
+    if(H&&H.room){$('resumeRow').classList.remove('hide');$('resume').textContent='Tiếp tục phòng '+H.room+(H.b?' (Bài '+H.b+')':'')}
+  }).catch(function(){$('err').textContent='Không tải được danh sách bài'});
+}
+$('resume').onclick=function(){openRoom()};
+$('copyLink').onclick=function(){
+  var u=linkFor(selB);$('copied').textContent=u;
+  try{navigator.clipboard.writeText(u).then(function(){$('copied').textContent='Đã sao chép: '+u},function(){})}catch(e){}
+};
 api('config').then(function(c){
   if(!c.configured){$('err').textContent='Game chưa được cấu hình lưu phòng (thiếu Redis). Xem hướng dẫn cài đặt.';$('create').disabled=true}
   if(c.pin)$('pinrow').classList.remove('hide')
 });
 $('create').onclick=function(){
   $('err').textContent='';
-  api('create',{},{a:'create',pin:$('pin').value}).then(function(j){
-    if(j.error){$('err').textContent=j.error==='bad_pin'?'PIN chưa đúng':'Không tạo được phòng ('+j.error+')';return}
-    H={room:j.room,host:j.host};try{localStorage.setItem('quiz_host',JSON.stringify(H))}catch(e){}openRoom()
+  api('create',{},{a:'create',b:selB,lv:selLv,pin:$('pin').value}).then(function(j){
+    if(j.error){$('err').textContent=j.error==='bad_pin'?'PIN chưa đúng':j.error==='no_questions'?'Bài này chưa có câu hỏi ở Level đã chọn':'Không tạo được phòng ('+j.error+')';return}
+    H={room:j.room,host:j.host,b:selB};try{localStorage.setItem('quiz_host',JSON.stringify(H))}catch(e){}openRoom()
   }).catch(function(){$('err').textContent='Mất kết nối'});
 };
-$('again').onclick=function(){try{localStorage.removeItem('quiz_host')}catch(e){};H=null;location.reload()};
-function openRoom(){room=H.room;var u=location.origin+location.pathname.replace(/host\.html$/,'')+'?r='+room;
+$('again').onclick=function(){try{localStorage.removeItem('quiz_host');sessionStorage.removeItem('quiz_host_active')}catch(e){};H=null;location.reload()};
+function openRoom(){room=H.room;try{sessionStorage.setItem('quiz_host_active',room)}catch(e){}
+  var u=location.origin+location.pathname.replace(/host\.html$/,'')+'?r='+room;
   $('qr').innerHTML=MiaoQR.svg(u,{px:420});$('qr').firstChild.style.cssText='width:100%;height:auto;border:4px solid #111;border-radius:16px';
   $('code').textContent=room;$('url').textContent=u.replace(/^https?:\/\//,'');poll()}
 function act(a){return api(a,{},{a:a,room:room,host:H.host}).then(function(){pollNow()})}
@@ -78,23 +119,25 @@ $('begin').onclick=function(){act('start')};$('lockq').onclick=function(){act('l
 var pt=null;function pollNow(){clearTimeout(pt);poll()}
 function poll(){
   api('state',{room:room,host:H.host}).then(function(s){
-    if(s.error==='no_room'){try{localStorage.removeItem('quiz_host')}catch(e){};H=null;show('start');return}
+    if(s.error==='no_room'){try{localStorage.removeItem('quiz_host');sessionStorage.removeItem('quiz_host_active')}catch(e){};H=null;show('start');initStart();return}
     last=s;t0=performance.now();render(s);pt=setTimeout(poll,s.phase==='question'?1000:1500);
   }).catch(function(){pt=setTimeout(poll,2500)});
 }
-function isVi(p){return /[a-zA-Zà-ỹĐđ]{3,}/.test(p)}
 var curQ=-9;
+function fillQ(el,q){el.innerHTML=QR.qHtml(q)}
 function render(s){
   $('info').textContent='Phòng '+s.room;$('info').classList.remove('hide');
-  if(s.phase==='lobby'){show('lobby');$('cnt').textContent=s.players;$('begin').disabled=!s.players;
+  if(s.lesson)$('ttl').textContent='Ôn nhanh Bài '+s.lesson.b+' · Level '+s.lesson.level;
+  if(s.phase==='lobby'){show('lobby');$('cnt').textContent=s.players;$('begin').disabled=!s.players;$('totq').textContent=s.total;
+    $('lessonTag').textContent='Bài '+s.lesson.b+' · Level '+s.lesson.level;
     $('names').innerHTML=(s.names||[]).map(function(n){return '<span>'+esc(n)+'</span>'}).join('');return}
   if(s.phase==='question'){
-    if(curQ!==s.q){curQ=s.q;$('qtxt').textContent=s.question.p;$('qtxt').className='q '+(isVi(s.question.p)?'vi':'han');
-      $('opts').innerHTML=s.question.o.map(function(o,i){return '<div class="opt'+(/[一-鿿]/.test(o)?'':' vi')+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span></div>'}).join('')}
+    if(curQ!==s.q){curQ=s.q;fillQ($('qtxt'),s.question);$('opts').className='opts'+(QR.oneCol(s.question)?' one':'');
+      $('opts').innerHTML=s.question.o.map(function(o,i){return '<div class="'+QR.optClass(s.question,i)+'">'+QR.optBody(s.question,i)+'</div>'}).join('')}
     show('play');$('qno').textContent='Câu '+(s.q+1)+'/'+s.total;$('ans').textContent=s.answered;$('tot').textContent=s.players;tick();return}
   if(s.phase==='reveal'){
-    show('reveal');$('rq').textContent=s.question.p;$('rq').className='q '+(isVi(s.question.p)?'vi':'han');
-    $('ropts').innerHTML=s.question.o.map(function(o,i){return '<div class="opt'+(/[一-鿿]/.test(o)?'':' vi')+(i===s.reveal.correct?' right':' dim')+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span><span class="n">'+s.reveal.counts[i]+'</span></div>'}).join('');
+    show('reveal');fillQ($('rq'),s.question);$('ropts').className='opts'+(QR.oneCol(s.question)?' one':'');
+    $('ropts').innerHTML=s.question.o.map(function(o,i){return '<div class="'+QR.optClass(s.question,i)+(i===s.reveal.correct?' right':' dim')+'">'+QR.optBody(s.question,i)+'<span class="n">'+s.reveal.counts[i]+'</span></div>'}).join('');
     $('rzh').textContent=s.reveal.zh;$('rpy').textContent=s.reveal.py;$('rwhy').textContent=s.reveal.why;
     $('rtop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'}).join('');
     $('next').textContent=s.q+1>=s.total?'Xem kết quả cuối':'Câu tiếp theo';curQ=-9;return}
@@ -102,6 +145,9 @@ function render(s){
 }
 function tick(){clearTimeout(timer);if(!last||last.phase!=='question')return;
   var rem=Math.max(0,last.remaining-(performance.now()-t0));$('tbar').firstChild.style.width=(rem/last.dur*100)+'%';$('tbar').classList.toggle('low',rem<5000);timer=setTimeout(tick,100)}
-if(H&&H.room)openRoom();else show('start');
+/* vào lại phòng đang chơi nếu cô tải lại trang trong cùng phiên; mở link PPT mới thì hiện màn hình tạo phòng */
+var active=null;try{active=sessionStorage.getItem('quiz_host_active')}catch(e){}
+show('start');initStart();
+if(H&&H.room&&active===H.room)openRoom();
 })();
 </script></body></html>
