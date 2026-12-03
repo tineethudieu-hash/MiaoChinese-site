@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cô điều khiển · Ôn nhanh</title>
+<title>MIAOQUIZ · Cô điều khiển</title>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
-<script src="render.js"></script>
-</head><body>
-<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b id="ttl">Ôn nhanh · Cô điều khiển</b><span class="sp"></span><span class="pill hide" id="info"></span></div>
+<script src="render.js"></script><script src="sfx.js"></script>
+</head><body class="host">
+<div class="bar"><img src="/assets/brand/miao-icon.png" alt="MiaoChinese"><span class="brand">MIAO<em>QUIZ</em></span><b id="ttl">Cô điều khiển</b><span class="sp"></span><span class="pill hide" id="info"></span></div>
 <main>
 <section id="start" class="card center" style="max-width:640px;margin:24px auto">
-  <h2 style="margin-top:0">Tạo phòng chơi mới</h2>
+  <img class="hero" src="/assets/brand/miao-icon.png" alt=""><h2 style="margin-top:0">MIAOQUIZ · Tạo phòng chơi mới</h2>
   <div class="pick"><select id="lessonSel" aria-label="Bài"></select></div>
   <div class="pick" id="lvBtns"></div>
   <p id="avail" class="muted" style="font-size:1.15rem"></p>
@@ -44,6 +44,7 @@
     <div>
       <div class="q center" id="rq" style="margin-top:0"></div>
       <div class="opts" id="ropts"></div>
+      <div class="mood" id="mood"></div>
       <div class="why"><div class="han" style="font-size:2rem" id="rzh"></div><div class="py" id="rpy"></div><div id="rwhy" style="margin-top:6px"></div></div>
     </div>
     <div class="card"><h3 style="margin-top:0">Bảng xếp hạng</h3><table class="rank" id="rtop"></table></div>
@@ -51,11 +52,18 @@
   <p class="center"><button class="btn big" id="next">Câu tiếp theo</button></p>
 </section>
 <section id="final" class="hide">
-  <div class="card center"><div class="res">Kết quả cuối cùng 🏆</div></div>
-  <div class="card" style="margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto"><table class="rank" id="ftop"></table></div>
+  <canvas id="confetti"></canvas>
+  <div class="center"><div class="res big">🏆 TOP 3 MIAOQUIZ 🏆</div></div>
+  <div class="podium" id="podium"></div>
+  <div class="card" style="margin-top:18px;max-width:820px;margin-left:auto;margin-right:auto"><h3 style="margin-top:0">Bảng tổng điểm cả lớp</h3><table class="rank" id="ftop"></table></div>
   <p class="center"><button class="btn" id="again">Tạo phòng mới</button></p>
 </section>
 </main>
+<div class="audiobar" id="audiobar" aria-label="Âm thanh">
+  <button id="aMusic" title="Nhạc nền">🎵 Nhạc</button><button id="aSfx" title="Hiệu ứng âm thanh">🔊 Hiệu ứng</button>
+  <input type="range" id="aVol" min="0" max="100" step="5" aria-label="Âm lượng">
+  <button id="aUnlock" class="hide">🔈 Chạm để bật âm thanh</button>
+</div>
 <script src="qr.js"></script>
 <script>
 (function(){
@@ -71,7 +79,7 @@ function linkFor(b){return location.origin+location.pathname+'?b='+b}
 function lesson(){return LES.filter(function(l){return l.b===selB})[0]}
 function drawStart(){
   var l=lesson();if(!l)return;
-  $('ttl').textContent='Ôn nhanh Bài '+l.b+' · Cô điều khiển';
+  $('ttl').textContent='Bài '+l.b+' · Cô điều khiển';
   var h='';[1,2].forEach(function(v){var n=(l.level===v)?l.n:0;h+='<button data-lv="'+v+'" class="'+(selLv===v?'on':'')+'"'+(n?'':' disabled')+'>Level '+v+(n?'':' (chưa có câu)')+'</button>'});
   $('lvBtns').innerHTML=h;
   [].forEach.call($('lvBtns').children,function(b){b.onclick=function(){selLv=+b.dataset.lv;drawStart()}});
@@ -109,7 +117,7 @@ $('create').onclick=function(){
     H={room:j.room,host:j.host,b:selB};try{localStorage.setItem('quiz_host',JSON.stringify(H))}catch(e){}openRoom()
   }).catch(function(){$('err').textContent='Mất kết nối'});
 };
-$('again').onclick=function(){try{localStorage.removeItem('quiz_host');sessionStorage.removeItem('quiz_host_active')}catch(e){};H=null;location.reload()};
+$('again').onclick=function(){finDone=false;try{localStorage.removeItem('quiz_host');sessionStorage.removeItem('quiz_host_active')}catch(e){};H=null;location.reload()};
 function openRoom(){room=H.room;try{sessionStorage.setItem('quiz_host_active',room)}catch(e){}
   var u=location.origin+location.pathname.replace(/host\.html$/,'')+'?r='+room;
   $('qr').innerHTML=MiaoQR.svg(u,{px:420});$('qr').firstChild.style.cssText='width:100%;height:auto;border:4px solid #111;border-radius:16px';
@@ -123,28 +131,56 @@ function poll(){
     last=s;t0=performance.now();render(s);pt=setTimeout(poll,s.phase==='question'?1000:1500);
   }).catch(function(){pt=setTimeout(poll,2500)});
 }
+
+/* ---------- âm thanh (chỉ máy cô) ---------- */
+var A=MiaoSfx;
+function drawAudio(){var g=A.get();$('aMusic').classList.toggle('off',!g.music);$('aSfx').classList.toggle('off',!g.sfx);$('aVol').value=Math.round(g.vol*100);
+  $('aMusic').textContent=g.music?'🎵 Nhạc: Bật':'🎵 Nhạc: Tắt';$('aSfx').textContent=g.sfx?'🔊 Hiệu ứng: Bật':'🔇 Hiệu ứng: Tắt';
+  $('aUnlock').classList.toggle('hide',A.state()==='running'||!inRoom)}
+var inRoom=false;
+function unlockAudio(){A.unlock().then(drawAudio)}
+['pointerdown','keydown','touchend'].forEach(function(e){document.addEventListener(e,unlockAudio,{passive:true})});
+$('aMusic').onclick=function(){A.set({music:!A.get().music});drawAudio()};
+$('aSfx').onclick=function(){A.set({sfx:!A.get().sfx});drawAudio()};
+$('aVol').oninput=function(){A.set({vol:$('aVol').value/100})};
+$('aUnlock').onclick=unlockAudio;drawAudio();
+var lastQ=-9,revQ=-9,finDone=false,cdSec=-1;
+function startConfetti(){var cv=$('confetti');cv.style.display='block';MiaoFx.confetti(cv,6000);setTimeout(function(){cv.style.display='none'},6200)}
+function podium(top,total){
+  var t=(top||[]).slice(0,3),ord=[1,0,2],med=['🥇','🥈','🥉'],h=['100%','72%','56%'];
+  var ph=ord.map(function(i){var r=t[i];if(!r)return '';
+    return '<div class="pcol p'+(i+1)+'" style="--h:'+h[i]+';animation-delay:'+((2-i)*0.9)+'s"><div class="pname">'+esc(r.name)+'</div><div class="psc">'+r.score+' điểm · đúng '+r.correct+'/'+total+'</div><div class="pbase"><span>'+med[i]+'</span><b>'+r.rank+'</b></div></div>'}).join('');
+  if($('podium').dataset.k!==ph){$('podium').dataset.k=ph;$('podium').innerHTML=ph}
+}
 var curQ=-9;
 function fillQ(el,q){el.innerHTML=QR.qHtml(q)}
 function render(s){
   $('info').textContent='Phòng '+s.room;$('info').classList.remove('hide');
-  if(s.lesson)$('ttl').textContent='Ôn nhanh Bài '+s.lesson.b+' · Level '+s.lesson.level;
-  if(s.phase==='lobby'){show('lobby');$('cnt').textContent=s.players;$('begin').disabled=!s.players;$('totq').textContent=s.total;
+  if(s.lesson)$('ttl').textContent='Bài '+s.lesson.b+' · Level '+s.lesson.level;
+  inRoom=true;drawAudio();
+  if(s.phase==='lobby'){A.mode('soft');show('lobby');$('cnt').textContent=s.players;$('begin').disabled=!s.players;$('totq').textContent=s.total;
     $('lessonTag').textContent='Bài '+s.lesson.b+' · Level '+s.lesson.level;
     $('names').innerHTML=(s.names||[]).map(function(n){return '<span>'+esc(n)+'</span>'}).join('');return}
   if(s.phase==='question'){
-    if(curQ!==s.q){curQ=s.q;fillQ($('qtxt'),s.question);$('opts').className='opts'+(QR.oneCol(s.question)?' one':'');
+    if(curQ!==s.q){curQ=s.q;cdSec=-1;A.mode('play');A.whoosh();fillQ($('qtxt'),s.question);$('opts').className='opts'+(QR.oneCol(s.question)?' one':'');
       $('opts').innerHTML=s.question.o.map(function(o,i){return '<div class="'+QR.optClass(s.question,i)+'">'+QR.optBody(s.question,i)+'</div>'}).join('')}
     show('play');$('qno').textContent='Câu '+(s.q+1)+'/'+s.total;$('ans').textContent=s.answered;$('tot').textContent=s.players;tick();return}
   if(s.phase==='reveal'){
-    show('reveal');fillQ($('rq'),s.question);$('ropts').className='opts'+(QR.oneCol(s.question)?' one':'');
+    show('reveal');A.mode('soft');
+    if(revQ!==s.q){revQ=s.q;var rc=s.reveal.counts,sum=rc.reduce(function(a,b){return a+b},0),ok=rc[s.reveal.correct];
+      if(sum&&ok/sum>=0.5){A.applause();$('mood').textContent='👏 Cả lớp làm tốt! '+ok+'/'+sum+' bạn đúng';$('mood').className='mood good'}
+      else{A.oops();$('mood').textContent=sum?'😅 Oops! Mới '+ok+'/'+sum+' bạn đúng — cùng xem lại nhé':'😅 Oops! Chưa có bạn nào trả lời';$('mood').className='mood oops'}}
+    fillQ($('rq'),s.question);$('ropts').className='opts'+(QR.oneCol(s.question)?' one':'');
     $('ropts').innerHTML=s.question.o.map(function(o,i){return '<div class="'+QR.optClass(s.question,i)+(i===s.reveal.correct?' right':' dim')+'">'+QR.optBody(s.question,i)+'<span class="n">'+s.reveal.counts[i]+'</span></div>'}).join('');
     $('rzh').textContent=s.reveal.zh;$('rpy').textContent=s.reveal.py;$('rwhy').textContent=s.reveal.why;
     $('rtop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'}).join('');
     $('next').textContent=s.q+1>=s.total?'Xem kết quả cuối':'Câu tiếp theo';curQ=-9;return}
-  if(s.phase==='final'){show('final');$('ftop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+' · đúng '+r.correct+'/'+s.total+'</td></tr>'}).join('')}
+  if(s.phase==='final'){show('final');podium(s.top,s.total);if(!finDone){finDone=true;window.scrollTo(0,0);A.mode(null);A.fanfare();startConfetti();setTimeout(function(){A.mode('soft')},6500)}$('ftop').innerHTML=(s.top||[]).map(function(r){return '<tr><td>'+r.rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+' · đúng '+r.correct+'/'+s.total+'</td></tr>'}).join('')}
 }
 function tick(){clearTimeout(timer);if(!last||last.phase!=='question')return;
-  var rem=Math.max(0,last.remaining-(performance.now()-t0));$('tbar').firstChild.style.width=(rem/last.dur*100)+'%';$('tbar').classList.toggle('low',rem<5000);timer=setTimeout(tick,100)}
+  var rem=Math.max(0,last.remaining-(performance.now()-t0));$('tbar').firstChild.style.width=(rem/last.dur*100)+'%';$('tbar').classList.toggle('low',rem<5000);
+  var sec=Math.ceil(rem/1000);if(rem>0&&sec<=5&&sec!==cdSec){cdSec=sec;A.tick(sec)}
+  timer=setTimeout(tick,100)}
 /* vào lại phòng đang chơi nếu cô tải lại trang trong cùng phiên; mở link PPT mới thì hiện màn hình tạo phòng */
 var active=null;try{active=sessionStorage.getItem('quiz_host_active')}catch(e){}
 show('start');initStart();

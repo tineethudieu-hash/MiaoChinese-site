@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Ôn nhanh · MiaoChinese</title>
+<title>MIAOQUIZ · MiaoChinese</title>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="quiz.css">
-<script src="render.js"></script>
+<script src="render.js"></script><script src="sfx.js"></script>
 </head><body>
-<div class="bar"><img src="/assets/brand/miao-icon.png" alt=""><b id="ttl">Ôn nhanh</b><span class="sp"></span><span class="pill hide" id="who"></span></div>
+<div class="bar"><img src="/assets/brand/miao-icon.png" alt="MiaoChinese"><span class="brand">MIAO<em>QUIZ</em></span><b id="ttl"></b><span class="sp"></span><span class="pill hide" id="who"></span></div>
 <main>
 <section id="join" class="card center" style="max-width:520px;margin:30px auto">
-  <h2 style="margin-top:0">Vào phòng chơi</h2>
+  <img class="hero" src="/assets/brand/miao-icon.png" alt="">
+  <h2 style="margin-top:0">Vào phòng MIAOQUIZ</h2>
   <p class="muted">Nhập mã phòng (nếu chưa có) và tên của em</p>
   <p><input type="text" id="code" placeholder="Mã phòng" maxlength="8" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:.2em"></p>
   <p><input type="text" id="name" placeholder="Tên của em" maxlength="20" autocomplete="off"></p>
@@ -33,7 +34,8 @@
   <p class="center muted">Chờ cô bấm “Câu tiếp theo”…</p>
 </section>
 <section id="final" class="hide">
-  <div class="card center"><div class="res">Kết thúc! 🎉</div><div style="font-size:1.6rem;font-weight:800" id="fme"></div></div>
+  <canvas id="confetti"></canvas>
+  <div class="card center"><div class="res">Kết thúc! 🎉</div><div id="fmedal" style="font-size:3rem"></div><div style="font-size:1.6rem;font-weight:800" id="fme"></div></div>
   <div class="card" style="margin-top:14px"><table class="rank" id="ftop"></table></div>
 </section>
 </main>
@@ -66,7 +68,7 @@ function poll(){
   }).catch(function(){setTimeout(poll,2500)});
 }
 function render(s){
-  if(s.lesson){$('ttl').textContent='Ôn nhanh Bài '+s.lesson.b+' · Level '+s.lesson.level;document.title='Ôn nhanh Bài '+s.lesson.b+' · MiaoChinese'}
+  if(s.lesson){$('ttl').textContent='Bài '+s.lesson.b+' · Level '+s.lesson.level;document.title='MIAOQUIZ Bài '+s.lesson.b+' · MiaoChinese'}
   $('who').textContent=(s.me&&s.me.name)||S.name;$('who').classList.remove('hide');
   if(s.me===null){ // bị xoá phòng/không có tên → vào lại bằng tên đã lưu
     api('join',{},{a:'join',room:S.room,name:S.name}).catch(function(){});}
@@ -85,6 +87,7 @@ function render(s){
     $('rzh').textContent=s.reveal.zh;$('rpy').textContent=s.reveal.py;$('rwhy').textContent=s.reveal.why;
     $('rtop').innerHTML=rows(s.top,S.name);S.q=-9;return}
   if(s.phase==='final'){show('final');var m=s.me||{};
+    if(m.rank&&m.rank<=3){$('fmedal').textContent=['🥇','🥈','🥉'][m.rank-1]+' TOP '+m.rank+'!';if(!S.conf){S.conf=1;var cv=$('confetti');cv.style.display='block';MiaoFx.confetti(cv,5000);setTimeout(function(){cv.style.display='none'},5200)}}
     $('fme').textContent=(m.rank?'Hạng '+m.rank+' · ':'')+(m.score||0)+' điểm · đúng '+(m.correct||0)+'/'+s.total;
     $('ftop').innerHTML=rows(s.top,S.name)}
 }

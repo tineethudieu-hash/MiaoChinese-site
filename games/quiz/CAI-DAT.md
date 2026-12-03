@@ -23,3 +23,8 @@ Kiểm tra: mở `/api/quiz?a=config` → phải thấy `"configured":true,"kind
 - Mỗi lượt chơi bốc ngẫu nhiên tối đa 15 câu khác nhau từ đúng bài + level; ngân hàng ít hơn 15 thì dùng hết; không có câu thì không mở phòng.
 - Link cố định cho từng bài: `/games/quiz/host.html?b=<số bài>` (ví dụ `?b=23`). Danh sách: `/games/quiz/links.html`.
 - Test: `node tools/quiz-api-test.js`.
+
+## MIAOQUIZ (tên chính thức)
+- Âm thanh/hiệu ứng: `games/quiz/sfx.js` (tự tạo bằng WebAudio, không dùng file nhạc nào, không bản quyền). Chỉ phát ở máy cô; máy học sinh im lặng. Cô có nút Nhạc / Hiệu ứng / thanh âm lượng (lưu trong trình duyệt). Trình duyệt yêu cầu cô chạm màn hình một lần mới phát được tiếng (nút "Chạm để bật âm thanh" hiện nếu cần).
+- Nhạc: chờ = nhẹ; đang hỏi = nhanh; xem đáp án = nhẹ; 5 giây cuối có tiếng tick; đúng ≥50% lớp = vỗ tay, ngược lại = "Oops"; TOP 3 = nhạc chiến thắng + confetti.
+- Bài mới: sau khi thêm bài, chạy `python3 tools/build_quiz_bank.py` và `python3 tools/build_img_dims.py`, rồi commit/push. Link của bài mới: `/games/quiz/host.html?b=<số bài>` (xem `/games/quiz/links.html`).
