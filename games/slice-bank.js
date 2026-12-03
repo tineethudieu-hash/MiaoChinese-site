@@ -26616,5 +26616,1610 @@ window.SLICE_BANK = [
 "optLang": "han",
 "completedText": "我也想学打匹克球。 = Tôi cũng muốn học chơi pickleball.",
 "source": "lessons/bai22.html TRANSLATE_SELFCHECK #26"
+},
+{
+"id": "b23-w01-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "东边",
+"correctAnswer": "phía đông",
+"distractors": [
+"thẳng, một mạch",
+"mét"
+],
+"optLang": "vi",
+"completedText": "东边 = phía đông",
+"source": "lessons/bai23.html WORDS #1"
+},
+{
+"id": "b23-w01-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "东边",
+"prompt": "",
+"correctAnswer": "东边",
+"distractors": [
+"近",
+"广场"
+],
+"optLang": "han",
+"completedText": "东边 (dōngbian) = phía đông",
+"source": "lessons/bai23.html WORDS #1"
+},
+{
+"id": "b23-w02-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "西边",
+"correctAnswer": "phía tây",
+"distractors": [
+"gần",
+"đường"
+],
+"optLang": "vi",
+"completedText": "西边 = phía tây",
+"source": "lessons/bai23.html WORDS #2"
+},
+{
+"id": "b23-w02-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "西边",
+"prompt": "",
+"correctAnswer": "西边",
+"distractors": [
+"地方",
+"往"
+],
+"optLang": "han",
+"completedText": "西边 (xībian) = phía tây",
+"source": "lessons/bai23.html WORDS #2"
+},
+{
+"id": "b23-w03-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "南边",
+"correctAnswer": "phía nam",
+"distractors": [
+"xa",
+"đèn"
+],
+"optLang": "vi",
+"completedText": "南边 = phía nam",
+"source": "lessons/bai23.html WORDS #3"
+},
+{
+"id": "b23-w03-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "南边",
+"prompt": "",
+"correctAnswer": "南边",
+"distractors": [
+"打听",
+"座"
+],
+"optLang": "han",
+"completedText": "南边 (nánbian) = phía nam",
+"source": "lessons/bai23.html WORDS #3"
+},
+{
+"id": "b23-w04-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "北边",
+"correctAnswer": "phía bắc",
+"distractors": [
+"tòa (nhà)",
+"cách"
+],
+"optLang": "vi",
+"completedText": "北边 = phía bắc",
+"source": "lessons/bai23.html WORDS #4"
+},
+{
+"id": "b23-w04-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "北边",
+"prompt": "",
+"correctAnswer": "北边",
+"distractors": [
+"离",
+"红绿灯"
+],
+"optLang": "han",
+"completedText": "北边 (běibian) = phía bắc",
+"source": "lessons/bai23.html WORDS #4"
+},
+{
+"id": "b23-w05-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "前边",
+"correctAnswer": "phía trước",
+"distractors": [
+"phía sau",
+"phải"
+],
+"optLang": "vi",
+"completedText": "前边 = phía trước",
+"source": "lessons/bai23.html WORDS #5"
+},
+{
+"id": "b23-w05-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "前边",
+"prompt": "",
+"correctAnswer": "前边",
+"distractors": [
+"红绿灯",
+"远"
+],
+"optLang": "han",
+"completedText": "前边 (qiánbian) = phía trước",
+"source": "lessons/bai23.html WORDS #5"
+},
+{
+"id": "b23-w06-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "后边",
+"correctAnswer": "phía sau",
+"distractors": [
+"bên phải",
+"qua, tới"
+],
+"optLang": "vi",
+"completedText": "后边 = phía sau",
+"source": "lessons/bai23.html WORDS #6"
+},
+{
+"id": "b23-w06-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "后边",
+"prompt": "",
+"correctAnswer": "后边",
+"distractors": [
+"和平",
+"马路"
+],
+"optLang": "han",
+"completedText": "后边 (hòubian) = phía sau",
+"source": "lessons/bai23.html WORDS #6"
+},
+{
+"id": "b23-w07-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "左边",
+"correctAnswer": "bên trái",
+"distractors": [
+"qua, tới",
+"sân bóng đá"
+],
+"optLang": "vi",
+"completedText": "左边 = bên trái",
+"source": "lessons/bai23.html WORDS #7"
+},
+{
+"id": "b23-w07-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "左边",
+"prompt": "",
+"correctAnswer": "左边",
+"distractors": [
+"博物馆",
+"灯"
+],
+"optLang": "han",
+"completedText": "左边 (zuǒbian) = bên trái",
+"source": "lessons/bai23.html WORDS #7"
+},
+{
+"id": "b23-w08-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "右边",
+"correctAnswer": "bên phải",
+"distractors": [
+"quảng trường",
+"đèn giao thông"
+],
+"optLang": "vi",
+"completedText": "右边 = bên phải",
+"source": "lessons/bai23.html WORDS #8"
+},
+{
+"id": "b23-w08-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "右边",
+"prompt": "",
+"correctAnswer": "右边",
+"distractors": [
+"远",
+"白色"
+],
+"optLang": "han",
+"completedText": "右边 (yòubian) = bên phải",
+"source": "lessons/bai23.html WORDS #8"
+},
+{
+"id": "b23-w09-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "里边",
+"correctAnswer": "bên trong",
+"distractors": [
+"xanh lục",
+"đến"
+],
+"optLang": "vi",
+"completedText": "里边 = bên trong",
+"source": "lessons/bai23.html WORDS #9"
+},
+{
+"id": "b23-w09-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "里边",
+"prompt": "",
+"correctAnswer": "里边",
+"distractors": [
+"一直",
+"米"
+],
+"optLang": "han",
+"completedText": "里边 (lǐbian) = bên trong",
+"source": "lessons/bai23.html WORDS #9"
+},
+{
+"id": "b23-w10-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "外边",
+"correctAnswer": "bên ngoài",
+"distractors": [
+"sân bóng đá",
+"mét"
+],
+"optLang": "vi",
+"completedText": "外边 = bên ngoài",
+"source": "lessons/bai23.html WORDS #10"
+},
+{
+"id": "b23-w10-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "外边",
+"prompt": "",
+"correctAnswer": "外边",
+"distractors": [
+"博物馆",
+"远"
+],
+"optLang": "han",
+"completedText": "外边 (wàibian) = bên ngoài",
+"source": "lessons/bai23.html WORDS #10"
+},
+{
+"id": "b23-w11-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "上边",
+"correctAnswer": "bên trên",
+"distractors": [
+"rẽ",
+"đường"
+],
+"optLang": "vi",
+"completedText": "上边 = bên trên",
+"source": "lessons/bai23.html WORDS #11"
+},
+{
+"id": "b23-w11-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "上边",
+"prompt": "",
+"correctAnswer": "上边",
+"distractors": [
+"到",
+"米"
+],
+"optLang": "han",
+"completedText": "上边 (shàngbian) = bên trên",
+"source": "lessons/bai23.html WORDS #11"
+},
+{
+"id": "b23-w12-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "下边",
+"correctAnswer": "bên dưới",
+"distractors": [
+"thẳng, một mạch",
+"đèn"
+],
+"optLang": "vi",
+"completedText": "下边 = bên dưới",
+"source": "lessons/bai23.html WORDS #12"
+},
+{
+"id": "b23-w12-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "下边",
+"prompt": "",
+"correctAnswer": "下边",
+"distractors": [
+"远",
+"到"
+],
+"optLang": "han",
+"completedText": "下边 (xiàbian) = bên dưới",
+"source": "lessons/bai23.html WORDS #12"
+},
+{
+"id": "b23-w13-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "中间",
+"correctAnswer": "trung gian, giữa",
+"distractors": [
+"xa",
+"địa phương, chỗ, nơi"
+],
+"optLang": "vi",
+"completedText": "中间 = trung gian, giữa",
+"source": "lessons/bai23.html WORDS #13"
+},
+{
+"id": "b23-w13-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "中间",
+"prompt": "",
+"correctAnswer": "中间",
+"distractors": [
+"灯",
+"往"
+],
+"optLang": "han",
+"completedText": "中间 (zhōngjiān) = trung gian, giữa",
+"source": "lessons/bai23.html WORDS #13"
+},
+{
+"id": "b23-w14-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "地方",
+"correctAnswer": "địa phương, chỗ, nơi",
+"distractors": [
+"bóng đá",
+"phía bắc"
+],
+"optLang": "vi",
+"completedText": "地方 = địa phương, chỗ, nơi",
+"source": "lessons/bai23.html WORDS #14"
+},
+{
+"id": "b23-w14-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "地方",
+"prompt": "",
+"correctAnswer": "地方",
+"distractors": [
+"足球",
+"西边"
+],
+"optLang": "han",
+"completedText": "地方 (dìfang) = địa phương, chỗ, nơi",
+"source": "lessons/bai23.html WORDS #14"
+},
+{
+"id": "b23-w15-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "足球场",
+"correctAnswer": "sân bóng đá",
+"distractors": [
+"cách",
+"làm phiền, làm ơn"
+],
+"optLang": "vi",
+"completedText": "足球场 = sân bóng đá",
+"source": "lessons/bai23.html WORDS #15"
+},
+{
+"id": "b23-w15-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "足球场",
+"prompt": "",
+"correctAnswer": "足球场",
+"distractors": [
+"往",
+"博物馆"
+],
+"optLang": "han",
+"completedText": "足球场 (zúqiúchǎng) = sân bóng đá",
+"source": "lessons/bai23.html WORDS #15"
+},
+{
+"id": "b23-w16-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "足球",
+"correctAnswer": "bóng đá",
+"distractors": [
+"bên ngoài",
+"xa"
+],
+"optLang": "vi",
+"completedText": "足球 = bóng đá",
+"source": "lessons/bai23.html WORDS #16"
+},
+{
+"id": "b23-w16-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/zuqiu.jpg",
+"prompt": "",
+"correctAnswer": "足球",
+"distractors": [
+"外边",
+"右"
+],
+"optLang": "han",
+"completedText": "足球 (zúqiú) = bóng đá",
+"source": "lessons/bai23.html WORDS #16"
+},
+{
+"id": "b23-w16-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "足球",
+"prompt": "",
+"correctAnswer": "足球",
+"distractors": [
+"外边",
+"右"
+],
+"optLang": "han",
+"completedText": "足球 (zúqiú) = bóng đá",
+"source": "lessons/bai23.html WORDS #16"
+},
+{
+"id": "b23-w17-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "博物馆",
+"correctAnswer": "nhà bảo tàng",
+"distractors": [
+"gần",
+"tòa (nhà)"
+],
+"optLang": "vi",
+"completedText": "博物馆 = nhà bảo tàng",
+"source": "lessons/bai23.html WORDS #17"
+},
+{
+"id": "b23-w17-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/bowuguan.jpg",
+"prompt": "",
+"correctAnswer": "博物馆",
+"distractors": [
+"红绿灯",
+"和平"
+],
+"optLang": "han",
+"completedText": "博物馆 (bówùguǎn) = nhà bảo tàng",
+"source": "lessons/bai23.html WORDS #17"
+},
+{
+"id": "b23-w17-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "博物馆",
+"prompt": "",
+"correctAnswer": "博物馆",
+"distractors": [
+"红绿灯",
+"和平"
+],
+"optLang": "han",
+"completedText": "博物馆 (bówùguǎn) = nhà bảo tàng",
+"source": "lessons/bai23.html WORDS #17"
+},
+{
+"id": "b23-w18-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "广场",
+"correctAnswer": "quảng trường",
+"distractors": [
+"mét",
+"bên trên"
+],
+"optLang": "vi",
+"completedText": "广场 = quảng trường",
+"source": "lessons/bai23.html WORDS #18"
+},
+{
+"id": "b23-w18-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/guangchang.jpg",
+"prompt": "",
+"correctAnswer": "广场",
+"distractors": [
+"右",
+"里边"
+],
+"optLang": "han",
+"completedText": "广场 (guǎngchǎng) = quảng trường",
+"source": "lessons/bai23.html WORDS #18"
+},
+{
+"id": "b23-w18-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "广场",
+"prompt": "",
+"correctAnswer": "广场",
+"distractors": [
+"右",
+"里边"
+],
+"optLang": "han",
+"completedText": "广场 (guǎngchǎng) = quảng trường",
+"source": "lessons/bai23.html WORDS #18"
+},
+{
+"id": "b23-w19-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "和平",
+"correctAnswer": "hòa bình",
+"distractors": [
+"bên phải",
+"gần"
+],
+"optLang": "vi",
+"completedText": "和平 = hòa bình",
+"source": "lessons/bai23.html WORDS #19"
+},
+{
+"id": "b23-w19-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/heping.jpg",
+"prompt": "",
+"correctAnswer": "和平",
+"distractors": [
+"绿",
+"打听"
+],
+"optLang": "han",
+"completedText": "和平 (hépíng) = hòa bình",
+"source": "lessons/bai23.html WORDS #19"
+},
+{
+"id": "b23-w19-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "和平",
+"prompt": "",
+"correctAnswer": "和平",
+"distractors": [
+"绿",
+"打听"
+],
+"optLang": "han",
+"completedText": "和平 (hépíng) = hòa bình",
+"source": "lessons/bai23.html WORDS #19"
+},
+{
+"id": "b23-w20-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "马路",
+"correctAnswer": "đường lớn, đường cái",
+"distractors": [
+"tòa (nhà)",
+"màu trắng"
+],
+"optLang": "vi",
+"completedText": "马路 = đường lớn, đường cái",
+"source": "lessons/bai23.html WORDS #20"
+},
+{
+"id": "b23-w20-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "马路",
+"prompt": "",
+"correctAnswer": "马路",
+"distractors": [
+"中间",
+"北边"
+],
+"optLang": "han",
+"completedText": "马路 (mǎlù) = đường lớn, đường cái",
+"source": "lessons/bai23.html WORDS #20"
+},
+{
+"id": "b23-w21-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "路",
+"correctAnswer": "đường",
+"distractors": [
+"sân bóng đá",
+"đèn giao thông"
+],
+"optLang": "vi",
+"completedText": "路 = đường",
+"source": "lessons/bai23.html WORDS #21"
+},
+{
+"id": "b23-w21-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "路",
+"prompt": "",
+"correctAnswer": "路",
+"distractors": [
+"一直",
+"打听"
+],
+"optLang": "han",
+"completedText": "路 (lù) = đường",
+"source": "lessons/bai23.html WORDS #21"
+},
+{
+"id": "b23-w22-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "红绿灯",
+"correctAnswer": "đèn giao thông",
+"distractors": [
+"từ",
+"hòa bình"
+],
+"optLang": "vi",
+"completedText": "红绿灯 = đèn giao thông",
+"source": "lessons/bai23.html WORDS #22"
+},
+{
+"id": "b23-w22-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/honglvdeng.jpg",
+"prompt": "",
+"correctAnswer": "红绿灯",
+"distractors": [
+"白色",
+"远"
+],
+"optLang": "han",
+"completedText": "红绿灯 (hónglǜdēng) = đèn giao thông",
+"source": "lessons/bai23.html WORDS #22"
+},
+{
+"id": "b23-w22-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "红绿灯",
+"prompt": "",
+"correctAnswer": "红绿灯",
+"distractors": [
+"白色",
+"远"
+],
+"optLang": "han",
+"completedText": "红绿灯 (hónglǜdēng) = đèn giao thông",
+"source": "lessons/bai23.html WORDS #22"
+},
+{
+"id": "b23-w23-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "绿",
+"correctAnswer": "xanh lục",
+"distractors": [
+"mét",
+"phía nam"
+],
+"optLang": "vi",
+"completedText": "绿 = xanh lục",
+"source": "lessons/bai23.html WORDS #23"
+},
+{
+"id": "b23-w23-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "绿",
+"prompt": "",
+"correctAnswer": "绿",
+"distractors": [
+"从",
+"外边"
+],
+"optLang": "han",
+"completedText": "绿 (lǜ) = xanh lục",
+"source": "lessons/bai23.html WORDS #23"
+},
+{
+"id": "b23-w24-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "灯",
+"correctAnswer": "đèn",
+"distractors": [
+"phía nam",
+"hòa bình"
+],
+"optLang": "vi",
+"completedText": "灯 = đèn",
+"source": "lessons/bai23.html WORDS #24"
+},
+{
+"id": "b23-w24-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "灯",
+"prompt": "",
+"correctAnswer": "灯",
+"distractors": [
+"前边",
+"右边"
+],
+"optLang": "han",
+"completedText": "灯 (dēng) = đèn",
+"source": "lessons/bai23.html WORDS #24"
+},
+{
+"id": "b23-w25-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "座",
+"correctAnswer": "tòa (nhà)",
+"distractors": [
+"trái",
+"đèn"
+],
+"optLang": "vi",
+"completedText": "座 = tòa (nhà)",
+"source": "lessons/bai23.html WORDS #25"
+},
+{
+"id": "b23-w25-h",
+"lesson": 23,
+"level": 2,
+"type": "hinh",
+"img": "../img/bai23/zuo.jpg",
+"prompt": "",
+"correctAnswer": "座",
+"distractors": [
+"后边",
+"南边"
+],
+"optLang": "han",
+"completedText": "座 (zuò) = tòa (nhà)",
+"source": "lessons/bai23.html WORDS #25"
+},
+{
+"id": "b23-w25-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "座",
+"prompt": "",
+"correctAnswer": "座",
+"distractors": [
+"后边",
+"南边"
+],
+"optLang": "han",
+"completedText": "座 (zuò) = tòa (nhà)",
+"source": "lessons/bai23.html WORDS #25"
+},
+{
+"id": "b23-w26-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "白色",
+"correctAnswer": "màu trắng",
+"distractors": [
+"phía tây",
+"hỏi, dò hỏi"
+],
+"optLang": "vi",
+"completedText": "白色 = màu trắng",
+"source": "lessons/bai23.html WORDS #26"
+},
+{
+"id": "b23-w26-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "白色",
+"prompt": "",
+"correctAnswer": "白色",
+"distractors": [
+"拐",
+"远"
+],
+"optLang": "han",
+"completedText": "白色 (báisè) = màu trắng",
+"source": "lessons/bai23.html WORDS #26"
+},
+{
+"id": "b23-w27-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "离",
+"correctAnswer": "cách",
+"distractors": [
+"phía nam",
+"địa phương, chỗ, nơi"
+],
+"optLang": "vi",
+"completedText": "离 = cách",
+"source": "lessons/bai23.html WORDS #27"
+},
+{
+"id": "b23-w27-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "离",
+"prompt": "",
+"correctAnswer": "离",
+"distractors": [
+"足球场",
+"打听"
+],
+"optLang": "han",
+"completedText": "离 (lí) = cách",
+"source": "lessons/bai23.html WORDS #27"
+},
+{
+"id": "b23-w28-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "远",
+"correctAnswer": "xa",
+"distractors": [
+"cách",
+"trái"
+],
+"optLang": "vi",
+"completedText": "远 = xa",
+"source": "lessons/bai23.html WORDS #28"
+},
+{
+"id": "b23-w28-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "远",
+"prompt": "",
+"correctAnswer": "远",
+"distractors": [
+"里边",
+"上边"
+],
+"optLang": "han",
+"completedText": "远 (yuǎn) = xa",
+"source": "lessons/bai23.html WORDS #28"
+},
+{
+"id": "b23-w29-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "近",
+"correctAnswer": "gần",
+"distractors": [
+"đèn",
+"phía đông"
+],
+"optLang": "vi",
+"completedText": "近 = gần",
+"source": "lessons/bai23.html WORDS #29"
+},
+{
+"id": "b23-w29-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "近",
+"prompt": "",
+"correctAnswer": "近",
+"distractors": [
+"拐",
+"足球"
+],
+"optLang": "han",
+"completedText": "近 (jìn) = gần",
+"source": "lessons/bai23.html WORDS #29"
+},
+{
+"id": "b23-w30-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "米",
+"correctAnswer": "mét",
+"distractors": [
+"phía nam",
+"bên trên"
+],
+"optLang": "vi",
+"completedText": "米 = mét",
+"source": "lessons/bai23.html WORDS #30"
+},
+{
+"id": "b23-w30-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "米",
+"prompt": "",
+"correctAnswer": "米",
+"distractors": [
+"近",
+"从"
+],
+"optLang": "han",
+"completedText": "米 (mǐ) = mét",
+"source": "lessons/bai23.html WORDS #30"
+},
+{
+"id": "b23-w31-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "从",
+"correctAnswer": "từ",
+"distractors": [
+"phía tây",
+"qua, tới"
+],
+"optLang": "vi",
+"completedText": "从 = từ",
+"source": "lessons/bai23.html WORDS #31"
+},
+{
+"id": "b23-w31-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "从",
+"prompt": "",
+"correctAnswer": "从",
+"distractors": [
+"右边",
+"博物馆"
+],
+"optLang": "han",
+"completedText": "从 (cóng) = từ",
+"source": "lessons/bai23.html WORDS #31"
+},
+{
+"id": "b23-w32-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "到",
+"correctAnswer": "đến",
+"distractors": [
+"phía bắc",
+"quảng trường"
+],
+"optLang": "vi",
+"completedText": "到 = đến",
+"source": "lessons/bai23.html WORDS #32"
+},
+{
+"id": "b23-w32-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "到",
+"prompt": "",
+"correctAnswer": "到",
+"distractors": [
+"和平",
+"劳驾"
+],
+"optLang": "han",
+"completedText": "到 (dào) = đến",
+"source": "lessons/bai23.html WORDS #32"
+},
+{
+"id": "b23-w33-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "一直",
+"correctAnswer": "thẳng, một mạch",
+"distractors": [
+"đèn giao thông",
+"làm phiền, làm ơn"
+],
+"optLang": "vi",
+"completedText": "一直 = thẳng, một mạch",
+"source": "lessons/bai23.html WORDS #33"
+},
+{
+"id": "b23-w33-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "一直",
+"prompt": "",
+"correctAnswer": "一直",
+"distractors": [
+"西边",
+"往"
+],
+"optLang": "han",
+"completedText": "一直 (yìzhí) = thẳng, một mạch",
+"source": "lessons/bai23.html WORDS #33"
+},
+{
+"id": "b23-w34-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "往",
+"correctAnswer": "qua, tới",
+"distractors": [
+"đèn giao thông",
+"đến"
+],
+"optLang": "vi",
+"completedText": "往 = qua, tới",
+"source": "lessons/bai23.html WORDS #34"
+},
+{
+"id": "b23-w34-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "往",
+"prompt": "",
+"correctAnswer": "往",
+"distractors": [
+"左边",
+"米"
+],
+"optLang": "han",
+"completedText": "往 (wǎng) = qua, tới",
+"source": "lessons/bai23.html WORDS #34"
+},
+{
+"id": "b23-w35-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "左",
+"correctAnswer": "trái",
+"distractors": [
+"từ",
+"đèn giao thông"
+],
+"optLang": "vi",
+"completedText": "左 = trái",
+"source": "lessons/bai23.html WORDS #35"
+},
+{
+"id": "b23-w35-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "左",
+"prompt": "",
+"correctAnswer": "左",
+"distractors": [
+"从",
+"下边"
+],
+"optLang": "han",
+"completedText": "左 (zuǒ) = trái",
+"source": "lessons/bai23.html WORDS #35"
+},
+{
+"id": "b23-w36-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "右",
+"correctAnswer": "phải",
+"distractors": [
+"từ",
+"xa"
+],
+"optLang": "vi",
+"completedText": "右 = phải",
+"source": "lessons/bai23.html WORDS #36"
+},
+{
+"id": "b23-w36-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "右",
+"prompt": "",
+"correctAnswer": "右",
+"distractors": [
+"从",
+"上边"
+],
+"optLang": "han",
+"completedText": "右 (yòu) = phải",
+"source": "lessons/bai23.html WORDS #36"
+},
+{
+"id": "b23-w37-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "拐",
+"correctAnswer": "rẽ",
+"distractors": [
+"đèn",
+"từ"
+],
+"optLang": "vi",
+"completedText": "拐 = rẽ",
+"source": "lessons/bai23.html WORDS #37"
+},
+{
+"id": "b23-w37-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "拐",
+"prompt": "",
+"correctAnswer": "拐",
+"distractors": [
+"博物馆",
+"广场"
+],
+"optLang": "han",
+"completedText": "拐 (guǎi) = rẽ",
+"source": "lessons/bai23.html WORDS #37"
+},
+{
+"id": "b23-w38-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "劳驾",
+"correctAnswer": "làm phiền, làm ơn",
+"distractors": [
+"bên trên",
+"gần"
+],
+"optLang": "vi",
+"completedText": "劳驾 = làm phiền, làm ơn",
+"source": "lessons/bai23.html WORDS #38"
+},
+{
+"id": "b23-w38-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "劳驾",
+"prompt": "",
+"correctAnswer": "劳驾",
+"distractors": [
+"中间",
+"到"
+],
+"optLang": "han",
+"completedText": "劳驾 (láojià) = làm phiền, làm ơn",
+"source": "lessons/bai23.html WORDS #38"
+},
+{
+"id": "b23-w39-m",
+"lesson": 23,
+"level": 2,
+"type": "chonnghia",
+"prompt": "打听",
+"correctAnswer": "hỏi, dò hỏi",
+"distractors": [
+"màu trắng",
+"đèn giao thông"
+],
+"optLang": "vi",
+"completedText": "打听 = hỏi, dò hỏi",
+"source": "lessons/bai23.html WORDS #39"
+},
+{
+"id": "b23-w39-n",
+"lesson": 23,
+"level": 2,
+"type": "nghe",
+"audio": "打听",
+"prompt": "",
+"correctAnswer": "打听",
+"distractors": [
+"路",
+"前边"
+],
+"optLang": "han",
+"completedText": "打听 (dǎting) = hỏi, dò hỏi",
+"source": "lessons/bai23.html WORDS #39"
+},
+{
+"id": "b23-s01",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Trong trường có bưu điện không?",
+"correctAnswer": "学校里边有邮局吗？",
+"distractors": [
+"从我家到学校有二百米。",
+"明天我跟朋友一起去商店买东西。"
+],
+"optLang": "han",
+"completedText": "学校里边有邮局吗？ = Trong trường có bưu điện không?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #1"
+},
+{
+"id": "b23-s02",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Bưu điện ở đâu?",
+"correctAnswer": "邮局在哪儿？",
+"distractors": [
+"离这儿远吗？",
+"图书馆东边是什么地方？"
+],
+"optLang": "han",
+"completedText": "邮局在哪儿？ = Bưu điện ở đâu?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #2"
+},
+{
+"id": "b23-s03",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Bưu điện ở phía tây thư viện.",
+"correctAnswer": "邮局在图书馆西边。",
+"distractors": [
+"我们学校就在公园东边。",
+"从这儿到那儿大概有七八百米。"
+],
+"optLang": "han",
+"completedText": "邮局在图书馆西边。 = Bưu điện ở phía tây thư viện.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #3"
+},
+{
+"id": "b23-s04",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Cách đây có xa không?",
+"correctAnswer": "离这儿远吗？",
+"distractors": [
+"学校离我家很近。",
+"劳驾，我打听一下儿，博物馆在哪儿？"
+],
+"optLang": "han",
+"completedText": "离这儿远吗？ = Cách đây có xa không?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #4"
+},
+{
+"id": "b23-s05",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Phía đông thư viện là chỗ nào?",
+"correctAnswer": "图书馆东边是什么地方？",
+"distractors": [
+"学校离我家很近。",
+"明天我跟朋友一起去商店买东西。"
+],
+"optLang": "han",
+"completedText": "图书馆东边是什么地方？ = Phía đông thư viện là chỗ nào?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #5"
+},
+{
+"id": "b23-s06",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Phía đông thư viện là một sân bóng đá.",
+"correctAnswer": "图书馆东边是一个足球场。",
+"distractors": [
+"我们学校就在公园东边。",
+"你从这儿一直往东走，到红绿灯那儿往左拐。"
+],
+"optLang": "han",
+"completedText": "图书馆东边是一个足球场。 = Phía đông thư viện là một sân bóng đá.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #6"
+},
+{
+"id": "b23-s07",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Làm phiền, cho tôi hỏi một chút, bảo tàng ở đâu?",
+"correctAnswer": "劳驾，我打听一下儿，博物馆在哪儿？",
+"distractors": [
+"马路东边有一座白色的大楼，那就是博物馆。",
+"桌子上有很多书。"
+],
+"optLang": "han",
+"completedText": "劳驾，我打听一下儿，博物馆在哪儿？ = Làm phiền, cho tôi hỏi một chút, bảo tàng ở đâu?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #7"
+},
+{
+"id": "b23-s08",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Cách đây bao xa?",
+"correctAnswer": "离这儿有多远？",
+"distractors": [
+"图书馆东边是什么地方？",
+"图书馆东边是一个足球场。"
+],
+"optLang": "han",
+"completedText": "离这儿有多远？ = Cách đây bao xa?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #8"
+},
+{
+"id": "b23-s09",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Từ đây đến đó khoảng bảy tám trăm mét.",
+"correctAnswer": "从这儿到那儿大概有七八百米。",
+"distractors": [
+"你从这儿一直往东走，到红绿灯那儿往左拐。",
+"从我家到学校有二百米。"
+],
+"optLang": "han",
+"completedText": "从这儿到那儿大概有七八百米。 = Từ đây đến đó khoảng bảy tám trăm mét.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #9"
+},
+{
+"id": "b23-s10",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Bạn từ đây đi thẳng về phía đông, đến chỗ đèn giao thông thì rẽ trái.",
+"correctAnswer": "你从这儿一直往东走，到红绿灯那儿往左拐。",
+"distractors": [
+"离这儿远吗？",
+"明天我跟朋友一起去商店买东西。"
+],
+"optLang": "han",
+"completedText": "你从这儿一直往东走，到红绿灯那儿往左拐。 = Bạn từ đây đi thẳng về phía đông, đến chỗ đèn giao thông thì rẽ trái.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #10"
+},
+{
+"id": "b23-s11",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Phía đông đường có một tòa nhà màu trắng, đó chính là bảo tàng.",
+"correctAnswer": "马路东边有一座白色的大楼，那就是博物馆。",
+"distractors": [
+"从我家到学校有二百米。",
+"玛丽前边是麦克。"
+],
+"optLang": "han",
+"completedText": "马路东边有一座白色的大楼，那就是博物馆。 = Phía đông đường có một tòa nhà màu trắng, đó chính là bảo tàng.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #11"
+},
+{
+"id": "b23-s12",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Trong phòng có rất nhiều người.",
+"correctAnswer": "屋子里有很多人。",
+"distractors": [
+"我从学校去公园。",
+"桌子上有很多书。"
+],
+"optLang": "han",
+"completedText": "屋子里有很多人。 = Trong phòng có rất nhiều người.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #12"
+},
+{
+"id": "b23-s13",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Trên bàn có rất nhiều sách.",
+"correctAnswer": "桌子上有很多书。",
+"distractors": [
+"图书馆东边是一个足球场。",
+"从这儿到那儿大概有七八百米。"
+],
+"optLang": "han",
+"completedText": "桌子上有很多书。 = Trên bàn có rất nhiều sách.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #13"
+},
+{
+"id": "b23-s14",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Phía trước Mary là Mike.",
+"correctAnswer": "玛丽前边是麦克。",
+"distractors": [
+"离这儿远吗？",
+"从我家到学校有二百米。"
+],
+"optLang": "han",
+"completedText": "玛丽前边是麦克。 = Phía trước Mary là Mike.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #14"
+},
+{
+"id": "b23-s15",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Trường cách nhà tôi rất gần.",
+"correctAnswer": "学校离我家很近。",
+"distractors": [
+"离这儿有多远？",
+"劳驾，我打听一下儿，博物馆在哪儿？"
+],
+"optLang": "han",
+"completedText": "学校离我家很近。 = Trường cách nhà tôi rất gần.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #15"
+},
+{
+"id": "b23-s16",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Trường chúng tôi ở ngay phía đông công viên.",
+"correctAnswer": "我们学校就在公园东边。",
+"distractors": [
+"从我家到学校有二百米。",
+"马路东边有一座白色的大楼，那就是博物馆。"
+],
+"optLang": "han",
+"completedText": "我们学校就在公园东边。 = Trường chúng tôi ở ngay phía đông công viên.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #16"
+},
+{
+"id": "b23-s17",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Tôi từ trường đi đến công viên.",
+"correctAnswer": "我从学校去公园。",
+"distractors": [
+"玛丽前边是麦克。",
+"马路东边有一座白色的大楼，那就是博物馆。"
+],
+"optLang": "han",
+"completedText": "我从学校去公园。 = Tôi từ trường đi đến công viên.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #17"
+},
+{
+"id": "b23-s18",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Chỗ bạn ở cách trường có xa không?",
+"correctAnswer": "你住的地方离学校远吗？",
+"distractors": [
+"图书馆东边是什么地方？",
+"我从学校去公园。"
+],
+"optLang": "han",
+"completedText": "你住的地方离学校远吗？ = Chỗ bạn ở cách trường có xa không?",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #18"
+},
+{
+"id": "b23-s19",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Từ nhà tôi đến trường có hai trăm mét.",
+"correctAnswer": "从我家到学校有二百米。",
+"distractors": [
+"邮局在图书馆西边。",
+"我们学校就在公园东边。"
+],
+"optLang": "han",
+"completedText": "从我家到学校有二百米。 = Từ nhà tôi đến trường có hai trăm mét.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #19"
+},
+{
+"id": "b23-s20",
+"lesson": 23,
+"level": 2,
+"type": "chondungcau",
+"prompt": "Ngày mai tôi cùng bạn đi cửa hàng mua đồ.",
+"correctAnswer": "明天我跟朋友一起去商店买东西。",
+"distractors": [
+"邮局在哪儿？",
+"图书馆东边是一个足球场。"
+],
+"optLang": "han",
+"completedText": "明天我跟朋友一起去商店买东西。 = Ngày mai tôi cùng bạn đi cửa hàng mua đồ.",
+"source": "lessons/bai23.html TRANSLATE_SELFCHECK #20"
 }
 ];
