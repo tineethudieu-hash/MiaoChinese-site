@@ -5,15 +5,25 @@
 <style>.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.lc{display:flex;flex-direction:column;gap:6px}
 .lc h3{margin:0;font:800 1.5rem var(--font-head,'Baloo 2',sans-serif)}.lc small{color:#6b6350;font-size:1rem}.lc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .lc .btn{font-size:1rem;padding:8px 14px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}.lc .u{word-break:break-all;font-size:.85rem;color:#6b6350}
-.lv{display:inline-block;background:var(--ink);color:var(--gold);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.9rem}</style>
+.lv{display:inline-block;background:var(--ink);color:var(--gold);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.9rem}.srch{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.srch input{flex:1;min-width:240px;font:700 1.2rem var(--font-body,'Nunito',sans-serif);padding:12px 16px;border:3px solid var(--ink);border-radius:14px;background:#fff}</style>
 </head><body><div class="bar"><img src="/assets/brand/miao-icon.png" alt="MiaoChinese"><span class="brand">MIAO<em>QUIZ</em></span><b>Chọn bài · link cố định để gắn vào PPT</b><span class="sp"></span><a class="btn" style="font-size:.95rem;padding:6px 14px;min-height:40px;text-decoration:none" href="/">← Trang chủ</a></div>
 <main><p class="muted" style="font-size:1.1rem">Mở link của bài → tự chọn đúng bài → cô chọn Level và tạo phòng. Mỗi lượt có QR và mã phòng mới, mỗi lượt 15 câu ngẫu nhiên.</p>
+<div class="srch"><input type="search" id="q" placeholder="🔍 Tìm bài: gõ số bài, tên bài, chữ Hán hoặc nghĩa…" autocomplete="off" aria-label="Tìm bài"><span class="muted" id="cnt"></span></div>
 <div class="lg" id="g"></div></main>
 <script>
+var ALL=[];
+function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function draw(){
+  var q=norm(document.getElementById('q').value).trim(),base=location.origin+'/games/quiz/host.html?b=';
+  var L=ALL.filter(function(l){if(!q)return true;var m=q.match(/^(?:bai\s*)?(\d+)$/);if(m)return String(l.b)===m[1];
+    return norm('bai '+l.b+' level '+l.level+' '+l.title).indexOf(q)>-1});
+  document.getElementById('cnt').textContent=L.length+'/'+ALL.length+' bài';
+  document.getElementById('g').innerHTML=L.length?L.map(function(l){var u=base+l.b;
+   return '<div class="card lc"><h3>Bài '+l.b+' <span class="lv">Level '+l.level+'</span></h3><small>'+l.title+' · '+l.n+' câu trong ngân hàng</small><div class="u">'+u+'</div><div class="row"><a class="btn" href="'+u+'">Mở MIAOQUIZ</a><button class="btn dark" data-u="'+u+'">Sao chép link</button></div></div>'}).join(''):'<p class="muted" style="font-size:1.2rem">Không thấy bài nào khớp. Thử gõ số bài, ví dụ 23.</p>';
+}
 fetch('/api/quiz?a=lessons',{cache:'no-store'}).then(function(r){return r.json()}).then(function(r){
-  var base=location.origin+'/games/quiz/host.html?b=';
-  document.getElementById('g').innerHTML=r.lessons.slice().sort(function(a,b){return b.b-a.b}).map(function(l){var u=base+l.b;
-   return '<div class="card lc"><h3>Bài '+l.b+' <span class="lv">Level '+l.level+'</span></h3><small>'+l.title+' · '+l.n+' câu trong ngân hàng</small><div class="u">'+u+'</div><div class="row"><a class="btn" href="'+u+'">Mở MIAOQUIZ</a><button class="btn dark" data-u="'+u+'">Sao chép link</button></div></div>'}).join('');
+  ALL=r.lessons.slice().sort(function(a,b){return b.b-a.b});draw();
+  document.getElementById('q').oninput=draw;
   document.getElementById('g').onclick=function(e){var b=e.target.closest('button[data-u]');if(!b)return;try{navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Đã sao chép ✓'})}catch(x){}};
 }).catch(function(){document.getElementById('g').textContent='Không tải được danh sách bài'});
 </script></body></html>
