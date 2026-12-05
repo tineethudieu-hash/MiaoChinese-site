@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
 <title>MiaoChinese · Thư viện bài ôn tập</title>
 <style>
 :root{
@@ -37,7 +37,11 @@ a{color:inherit;text-decoration:none;}
   display:flex; align-items:center; gap:14px;
   border-bottom:3px solid var(--mc-gold);
   box-shadow:0 4px 14px rgba(17,17,17,.08);
+  padding-top:calc(8px + env(safe-area-inset-top));
+  padding-left:calc(20px + env(safe-area-inset-left));
+  padding-right:calc(20px + env(safe-area-inset-right));
 }
+body{padding-bottom:env(safe-area-inset-bottom);}
 .topbar .logo-link{display:flex; align-items:center;}
 .topbar .logo-link img{height:50px; width:auto; display:block;}
 .topbar .spacer{flex:1;}
@@ -47,6 +51,7 @@ a{color:inherit;text-decoration:none;}
   padding:8px 14px; background:#fff; border:2px solid var(--line); border-radius:999px;
 }
 .topbar .teacher-toggle input{accent-color:var(--mc-accent);}
+@media (max-width:560px){ .topbar{gap:8px;} .topbar label.teacher-toggle{padding:8px 10px; font-size:.76rem;} .topbar .logo-link img{height:42px;} }
 
 /* ---------- hero ---------- */
 .hero{
@@ -328,12 +333,48 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
 </style>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/brand.css">
+<!-- PWA:BEGIN (tools/pwa_head.py) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="MiaoChinese">
+<meta name="apple-mobile-web-app-title" content="MiaoChinese">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF8E8">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1488x2266.png">
+<link rel="stylesheet" href="/assets/pwa.css">
+<script src="/assets/pwa.js" defer></script>
+<!-- PWA:END -->
 </head>
 <body>
 
 <div class="topbar">
   <a class="logo-link" href="/" aria-label="MiaoChinese – Học vui, nhớ lâu"><img src="/assets/brand/miao-wordmark.png" alt="MiaoChinese – Học vui · Nhớ lâu"></a>
   <div class="spacer"></div>
+  <a class="mc-nav-install" href="/cai-dat.html" aria-label="Cài đặt ứng dụng MiaoChinese">📲<span class="lbl">Cài đặt ứng dụng</span></a>
   <label class="teacher-toggle">
     <input type="checkbox" id="teacherMode" onchange="onTeacherToggle()">
     👩‍🏫 Giáo viên · Báo cáo
@@ -356,6 +397,11 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
     <button class="hm on" data-view="on"><span class="hi">📘</span><span><b>Ôn tập</b><small>Bài học trên lớp · Level 1 – 6</small></span></button>
     <button class="hm" data-view="game"><span class="hi">🎮</span><span><b>Mini Games</b><small>Vừa chơi vừa ôn từ vựng</small></span></button>
   </div>
+  <a class="mc-install-banner" href="/cai-dat.html">
+    <img src="/assets/brand/miao-icon.png" alt="">
+    <span class="t"><b>Mang MiaoChinese theo bạn mỗi ngày!</b>Thêm vào màn hình chính — mở bài học chỉ với một chạm.</span>
+    <span class="go">📲 Cài đặt</span>
+  </a>
 </div>
 
 <div id="viewOn">
@@ -460,7 +506,7 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
   </div>
 </div>
 
-<footer>MiaoChinese · Thư viện nội bộ — tiến trình được lưu trên trình duyệt của từng học viên (không cần đăng nhập).</footer>
+<footer><a href="/cai-dat.html" style="font-weight:800;color:#7A5A06">📲 Cài đặt MiaoChinese</a><br>MiaoChinese · Thư viện nội bộ — tiến trình được lưu trên trình duyệt của từng học viên (không cần đăng nhập).</footer>
 
 <script>
 const LEVELS = [{"id": 1, "name": "Level 1", "subtitle": "Sơ cấp — Nhập môn", "range": "Bài 1 – 15", "lessons": [{"num": 1, "title": "你好 · Xin chào (phiên âm)", "url": "lessons/bai1.html"}, {"num": 2, "title": "汉语不太难 · Tiếng Hán không khó lắm", "url": "lessons/bai2.html"}, {"num": 3, "title": "明天见 · Ngày mai gặp", "url": "lessons/bai3.html"}, {"num": 4, "title": "你去哪儿 · Bạn đi đâu?", "url": "lessons/bai4.html"}, {"num": 5, "title": "老师，您好 · Chào thầy cô", "url": "lessons/bai5.html"}, {"num": 6, "title": "我学汉语 · Tôi học tiếng Hán", "url": "lessons/bai6.html"}, {"num": 7, "title": "你吃什么？ · Bạn ăn gì?", "url": "lessons/bai7.html"}, {"num": 8, "title": null, "url": null}, {"num": 9, "title": "我换人民币 · Đổi tiền", "url": "lessons/bai9.html"}, {"num": 10, "title": "他住哪儿 · Ông ấy sống ở đâu?", "url": "lessons/bai10.html"}, {"num": 11, "title": "我们都是留学生 · Chúng tôi đều là du học sinh", "url": "lessons/bai11.html"}, {"num": 12, "title": "你在哪儿学习？ · Bạn học ở đâu?", "url": "lessons/bai12.html"}, {"num": 13, "title": "这是不是中药？ · Đây có phải thuốc Đông y không?", "url": "lessons/bai13.html"}, {"num": 14, "title": null, "url": null}, {"num": 15, "title": null, "url": null}]}, {"id": 2, "name": "Level 2", "subtitle": "Sơ cấp — Nâng cao", "range": "Bài 16 – 23", "lessons": [{"num": 16, "title": null, "url": null}, {"num": 17, "title": "他在做什么呢？· Anh ấy đang làm gì", "url": "lessons/bai17.html"}, {"num": 18, "title": "我去邮局寄包裹 · Đi bưu điện gửi hàng", "url": "lessons/bai18.html"}, {"num": 19, "title": "可以试试吗 · Có thể thử không?", "url": "lessons/bai19.html"}, {"num": 20, "title": "祝你生日快乐 · Chúc mừng sinh nhật", "url": "lessons/bai20.html"}, {"num": 21, "title": "我们明天七点一刻出发 · Mai 7h15 xuất phát", "url": "lessons/bai21.html"}, {"num": 22, "title": "我打算请老师教我京剧 · Tôi định mời giáo viên dạy tôi kinh kịch", "url": "lessons/bai22.html"}, {"num": 23, "title": "学校里边有邮局吗？ · Trong trường có bưu điện không?", "url": "lessons/bai23.html"}]}, {"id": 3, "name": "Level 3", "subtitle": "Trung cấp 1", "range": "Sắp cập nhật", "lessons": []}, {"id": 4, "name": "Level 4", "subtitle": "Trung cấp 2", "range": "Sắp cập nhật", "lessons": []}, {"id": 5, "name": "Level 5", "subtitle": "Cao cấp 1", "range": "Sắp cập nhật", "lessons": []}, {"id": 6, "name": "Level 6", "subtitle": "Cao cấp 2", "range": "Sắp cập nhật", "lessons": []}];

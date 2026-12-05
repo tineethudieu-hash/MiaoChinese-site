@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📲 Cài đặt MiaoChinese · Hướng dẫn thêm vào màn hình chính</title>
+<meta name="description" content="Thêm MiaoChinese vào màn hình chính iPhone, iPad hoặc Android để mở bài học, luyện từ vựng và chơi game ôn tập chỉ với một chạm.">
+<style>
+:root{--ink:#111;--ink-soft:#4A4435;--cream:#FFF8E8;--beige:#F3E8C8;--gold:#F4C542;--accent:#D9A520;--gold-text:#7A5A06;--line:#E6D9AE;--hl:#E8590C;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Nunito',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:var(--cream);display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);box-shadow:0 4px 14px rgba(17,17,17,.08);
+  padding:calc(8px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left))}
+.topbar img{height:44px;width:auto;display:block}
+.topbar .sp{flex:1}
+.topbar .home{font-weight:800;font-size:.85rem;text-decoration:none;padding:8px 14px;background:#fff;border:2px solid var(--line);border-radius:999px;white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:22px calc(16px + env(safe-area-inset-right)) 40px calc(16px + env(safe-area-inset-left))}
+.hero{display:flex;gap:18px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(17,17,17,.06)}
+.hero img{width:110px;height:auto;flex:0 0 auto}
+.kicker{display:inline-block;background:var(--beige);color:var(--gold-text);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px;margin-bottom:6px}
+.hero h1{font-family:'Baloo 2','Nunito',sans-serif;font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+.hero p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:600}
+@media (max-width:560px){.hero{flex-direction:column;text-align:center;padding:18px 16px}.hero img{width:96px}.hero h1{font-size:1.35rem}}
+
+.status{margin:16px 0 0;border-radius:18px;padding:14px 16px;font-weight:600;line-height:1.5;display:none}
+.status.on{display:block}
+.status.ok{background:#E9F5EC;border:2px solid #7BC08E}
+.status.warn{background:#FFF1E6;border:2px solid #F0A060}
+.status.info{background:#fff;border:2px dashed var(--gold)}
+.status b{font-weight:800}
+.status .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:999px;font:800 .95rem/1 'Nunito',sans-serif;padding:12px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#111}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);box-shadow:0 3px 0 var(--accent)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line)}
+.btn-dark{background:#111;color:var(--cream)}
+
+.tabs{display:flex;gap:8px;margin:24px 0 6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px 10px;font:800 .98rem 'Nunito',sans-serif;cursor:pointer;color:var(--ink-soft);transition:background .2s,color .2s}
+.tabs button.on{background:var(--gold);color:#111;box-shadow:0 2px 0 var(--accent)}
+.detected{font-size:.82rem;color:var(--gold-text);font-weight:700;text-align:center;min-height:1.2em;margin:4px 0 8px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:1fr 168px;gap:16px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 16px 16px 18px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gold);font:800 1.05rem 'Baloo 2','Nunito',sans-serif;box-shadow:0 2px 0 var(--accent);margin-bottom:8px}
+.step h3{font-family:'Baloo 2','Nunito',sans-serif;font-size:1.12rem;margin:0 0 4px;line-height:1.3}
+.step p{margin:0;color:var(--ink-soft);line-height:1.55;font-weight:600;font-size:.95rem}
+.step p b{color:#111}
+.step .fig{justify-self:center;width:168px}
+.step svg{display:block;width:100%;height:auto}
+@media (max-width:560px){.step{grid-template-columns:1fr 128px;gap:12px;padding:14px}.step .fig{width:128px}.step h3{font-size:1.02rem}.step p{font-size:.9rem}}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.pulse,.panel.on{animation:none}}
+
+.note{margin:14px 0 0;background:var(--beige);border-radius:16px;padding:12px 14px;font-weight:600;font-size:.9rem;line-height:1.5;color:var(--ink-soft)}
+.note b{color:#111}
+.mascot-tip{display:flex;gap:12px;align-items:flex-start;margin-top:26px}
+.mascot-tip img{width:64px;height:auto;flex:0 0 auto}
+.bubble{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:12px 16px;position:relative;font-weight:600;line-height:1.55}
+.bubble:before{content:"";position:absolute;left:-10px;top:18px;border:8px solid transparent;border-right-color:var(--gold)}
+.faq{margin-top:24px}
+.faq h2{font-family:'Baloo 2','Nunito',sans-serif;font-size:1.25rem;margin:0 0 10px}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"＋ ";color:var(--gold-text)}
+.faq details[open] summary:before{content:"－ "}
+.faq details p{margin:8px 0 0;color:var(--ink-soft);line-height:1.55;font-weight:600}
+footer{text-align:center;color:#6B6558;font-size:.8rem;padding:10px 16px 30px}
+</style>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/brand.css">
+<!-- PWA:BEGIN (tools/pwa_head.py) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="MiaoChinese">
+<meta name="apple-mobile-web-app-title" content="MiaoChinese">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF8E8">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1488x2266.png">
+<link rel="stylesheet" href="/assets/pwa.css">
+<script src="/assets/pwa.js" defer></script>
+<!-- PWA:END -->
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/" aria-label="MiaoChinese – Trang chủ"><img src="/assets/brand/miao-wordmark.png" alt="MiaoChinese"></a>
+  <div class="sp"></div>
+  <a class="home" href="/">← Trang chủ</a>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="/assets/brand/miao-icon.png" alt="Mascot MiaoChinese">
+    <div>
+      <span class="kicker">📲 Cài đặt MiaoChinese</span>
+      <h1>Mang MiaoChinese theo bạn mỗi ngày!</h1>
+      <p>Thêm MiaoChinese vào màn hình chính để truy cập bài học, luyện từ vựng và chơi game ôn tập chỉ với một chạm. Không cần tải ứng dụng từ App Store hay Google Play!</p>
+    </div>
+  </section>
+
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <div class="tabs" role="tablist" aria-label="Chọn thiết bị">
+    <button role="tab" id="tab-ios" data-tab="ios" aria-controls="panel-ios">🍎 iPhone / iPad</button>
+    <button role="tab" id="tab-android" data-tab="android" aria-controls="panel-android">🤖 Android</button>
+  </div>
+  <div class="detected" id="detected"></div>
+
+  <section class="panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
+    <ol class="steps">
+      <li class="step"><div><span class="num">1</span><h3>Mở MiaoChinese bằng Safari</h3><p>Dùng trình duyệt <b>Safari</b> (biểu tượng la bàn xanh) và vào trang <b>miaochinese-site.vercel.app</b>.</p></div><div class="fig" data-fig="i1"></div></li>
+      <li class="step"><div><span class="num">2</span><h3>Nhấn nút Chia sẻ</h3><p>Nhấn biểu tượng <b>Chia sẻ</b> (ô vuông có mũi tên hướng lên). Nếu không thấy, nhấn nút <b>•••</b> ở góc dưới trước, rồi chọn <b>Chia sẻ</b>.</p></div><div class="fig" data-fig="i2"></div></li>
+      <li class="step"><div><span class="num">3</span><h3>Chọn “Thêm vào MH chính”</h3><p>Cuộn danh sách xuống và chọn <b>Thêm vào MH chính</b> (Add to Home Screen) — có biểu tượng dấu <b>＋</b> trong ô vuông.</p></div><div class="fig" data-fig="i3"></div></li>
+      <li class="step"><div><span class="num">4</span><h3>Bật “Mở dưới dạng ứng dụng web” và nhấn Thêm</h3><p>Nếu có tùy chọn <b>Mở dưới dạng ứng dụng web</b> (Open as Web App), hãy bật lên. Giữ tên là <b>MiaoChinese</b> rồi nhấn <b>Thêm</b> (Add).</p></div><div class="fig" data-fig="i4"></div></li>
+      <li class="step"><div><span class="num">5</span><h3>Mở MiaoChinese từ màn hình chính</h3><p>Quay lại màn hình chính và nhấn biểu tượng <b>MiaoChinese</b> để bắt đầu học. 🎉</p></div><div class="fig" data-fig="i5"></div></li>
+    </ol>
+    <div class="note">💡 <b>Trên iPhone, nên dùng Safari.</b> Chrome trên iOS bản mới cũng có nút Chia sẻ → Thêm vào MH chính, nhưng Safari là cách chắc chắn nhất.</div>
+  </section>
+
+  <section class="panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+    <ol class="steps">
+      <li class="step"><div><span class="num">1</span><h3>Mở MiaoChinese bằng Google Chrome</h3><p>Dùng trình duyệt <b>Chrome</b> và vào trang <b>miaochinese-site.vercel.app</b>.</p></div><div class="fig" data-fig="a1"></div></li>
+      <li class="step"><div><span class="num">2</span><h3>Nhấn biểu tượng ba chấm</h3><p>Nhấn nút <b>⋮</b> (ba chấm dọc) ở góc trên bên phải trình duyệt.</p></div><div class="fig" data-fig="a2"></div></li>
+      <li class="step"><div><span class="num">3</span><h3>Chọn “Cài đặt ứng dụng”</h3><p>Chọn <b>Cài đặt ứng dụng</b> (Install app) hoặc <b>Thêm vào màn hình chính</b> (Add to Home Screen) — tên mục tùy phiên bản trình duyệt.</p></div><div class="fig" data-fig="a3"></div></li>
+      <li class="step"><div><span class="num">4</span><h3>Xác nhận cài đặt</h3><p>Nhấn <b>Cài đặt</b> (Install) hoặc <b>Thêm</b> (Add) trong hộp thoại hiện ra.</p></div><div class="fig" data-fig="a4"></div></li>
+      <li class="step"><div><span class="num">5</span><h3>Mở MiaoChinese từ màn hình chính</h3><p>Tìm biểu tượng <b>MiaoChinese</b> trên màn hình chính (hoặc trong danh sách ứng dụng) và nhấn để học. 🎉</p></div><div class="fig" data-fig="a5"></div></li>
+    </ol>
+    <div class="note" id="androidDirect">💡 Nếu bạn thấy nút <b>📲 Cài đặt ngay</b> ở đầu trang, chỉ cần nhấn nút đó là xong — không cần làm các bước trên.</div>
+  </section>
+
+  <div class="mascot-tip">
+    <img src="/assets/brand/miao-icon.png" alt="">
+    <div class="bubble">Miao nhắc nhỏ: lần đầu mở ứng dụng, bạn nhập <b>đúng Họ tên và Lớp</b> như khi học trên web để tiếp tục tiến trình nhé! 🐾</div>
+  </div>
+
+  <section class="faq">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Có phải tải gì từ App Store / Google Play không?</summary><p>Không. MiaoChinese chạy ngay trên trình duyệt, chỉ cần thêm vào màn hình chính là dùng như một ứng dụng.</p></details>
+    <details><summary>Biểu tượng vẫn là chữ “M” nền xám?</summary><p>Điện thoại có thể đang giữ biểu tượng cũ. Hãy nhấn giữ biểu tượng MiaoChinese cũ → <b>Xóa</b>, rồi thêm lại theo các bước trên.</p></details>
+    <details><summary>Tiến trình học có bị mất không?</summary><p>Kết quả bài đã nộp vẫn được lưu cho giáo viên. Trên iPhone/iPad, ứng dụng ở màn hình chính có bộ nhớ riêng với Safari, nên lần đầu mở bạn nhập lại Họ tên và Lớp; tiến trình đã gửi sẽ được tải lại.</p></details>
+    <details><summary>Khi có bài mới thì sao?</summary><p>Ứng dụng luôn tải bài mới nhất khi có mạng. Bạn không cần cài lại.</p></details>
+    <details><summary>Không có mạng có dùng được không?</summary><p>MiaoChinese cần Internet để tải bài, phát âm thanh và gửi kết quả. Khi mất mạng, ứng dụng sẽ báo để bạn kết nối lại.</p></details>
+  </section>
+</main>
+
+<footer>MiaoChinese – Học vui · Nhớ lâu</footer>
+
+<script>
+(function(){
+  var ICON='/icons/icon-192.png';
+  var F="font-family='Nunito,sans-serif'";
+  function phone(inner){
+    return "<svg viewBox='0 0 200 380' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+
+      "<rect x='4' y='4' width='192' height='372' rx='30' fill='#111'/>"+
+      "<rect x='11' y='11' width='178' height='358' rx='24' fill='#fff'/>"+
+      "<rect x='76' y='18' width='48' height='13' rx='6.5' fill='#111'/>"+
+      "<text x='26' y='29' font-size='10' font-weight='800' "+F+" fill='#111'>9:41</text>"+
+      "<rect x='160' y='21' width='16' height='8' rx='2' fill='none' stroke='#111' stroke-width='1.3'/><rect x='162' y='23' width='11' height='4' rx='1' fill='#111'/>"+
+      inner+"</svg>";
+  }
+  function hl(x,y,w,h,r){ return "<rect class='pulse' x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='"+(r||8)+"' fill='none' stroke='#E8590C' stroke-width='3' stroke-dasharray='6 4'/>"; }
+  function tap(x,y){ return "<g class='pulse'><circle cx='"+x+"' cy='"+y+"' r='13' fill='#E8590C' fill-opacity='.18'/><circle cx='"+x+"' cy='"+y+"' r='6' fill='#E8590C'/></g>"; }
+  function arrow(x1,y1,x2,y2){ var a=Math.atan2(y2-y1,x2-x1),s=8; return "<g stroke='#E8590C' stroke-width='3' stroke-linecap='round' fill='none'><line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"'/><polyline points='"+(x2-s*Math.cos(a-0.5))+","+(y2-s*Math.sin(a-0.5))+" "+x2+","+y2+" "+(x2-s*Math.cos(a+0.5))+","+(y2-s*Math.sin(a+0.5))+"'/></g>"; }
+  function site(y0){ // trang MiaoChinese thu nhỏ
+    y0=y0||40;
+    return "<rect x='11' y='"+y0+"' width='178' height='26' fill='#FFF8E8'/><rect x='11' y='"+(y0+26)+"' width='178' height='2' fill='#F4C542'/>"+
+      "<text x='22' y='"+(y0+18)+"' font-size='11' font-weight='800' "+F+" fill='#D9A520'>Miao<tspan fill='#111'>Chinese</tspan></text>"+
+      "<image href='/assets/brand/miao-icon.png' x='60' y='"+(y0+38)+"' width='80' height='59'/>"+
+      "<rect x='30' y='"+(y0+106)+"' width='140' height='9' rx='4.5' fill='#111'/>"+
+      "<rect x='40' y='"+(y0+122)+"' width='120' height='6' rx='3' fill='#E6D9AE'/><rect x='50' y='"+(y0+133)+"' width='100' height='6' rx='3' fill='#E6D9AE'/>"+
+      "<rect x='24' y='"+(y0+150)+"' width='72' height='44' rx='10' fill='#F3E8C8'/><rect x='104' y='"+(y0+150)+"' width='72' height='44' rx='10' fill='#F3E8C8'/>"+
+      "<text x='60' y='"+(y0+177)+"' font-size='16' text-anchor='middle'>📘</text><text x='140' y='"+(y0+177)+"' font-size='16' text-anchor='middle'>🎮</text>";
+  }
+  function safariBar(){
+    return "<rect x='11' y='300' width='178' height='69' fill='#F2F2F4'/>"+
+      "<rect x='22' y='308' width='156' height='26' rx='13' fill='#fff' stroke='#DDD'/>"+
+      "<text x='100' y='325' font-size='8.5' font-weight='700' text-anchor='middle' "+F+" fill='#333'>miaochinese-site.vercel.app</text>"+
+      "<g fill='none' stroke='#0A7AFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>"+
+      "<polyline points='34,343 29,349 34,355'/>"+
+      "<rect x='92' y='344' width='14' height='13' rx='2'/><line x1='99' y1='339' x2='99' y2='350'/><polyline points='95,343 99,339 103,343'/>"+
+      "</g><text x='163' y='354' font-size='12' font-weight='900' text-anchor='middle' fill='#0A7AFF'>•••</text>";
+  }
+  function homeScreen(label, androidStyle){
+    var s="<rect x='11' y='11' width='178' height='358' rx='24' fill='"+(androidStyle?'#DCE6F0':'#E9E4F2')+"'/>";
+    s+="<rect x='76' y='18' width='48' height='13' rx='6.5' fill='#111'/><text x='26' y='29' font-size='10' font-weight='800' "+F+" fill='#111'>9:41</text>";
+    var pos=[[28,50],[72,50],[116,50],[160,50],[28,104],[72,104],[116,104]];
+    pos.forEach(function(p){ s+="<rect x='"+(p[0]-15)+"' y='"+p[1]+"' width='30' height='30' rx='"+(androidStyle?15:8)+"' fill='#fff' fill-opacity='.75'/><rect x='"+(p[0]-11)+"' y='"+(p[1]+38)+"' width='22' height='4' rx='2' fill='#fff' fill-opacity='.8'/>"; });
+    var x=160,y=104;
+    s+="<clipPath id='c"+label+"'><rect x='"+(x-15)+"' y='"+y+"' width='30' height='30' rx='"+(androidStyle?15:8)+"'/></clipPath>";
+    s+="<image href='"+ICON+"' x='"+(x-15)+"' y='"+y+"' width='30' height='30' clip-path='url(#c"+label+")'/>";
+    s+="<text x='"+x+"' y='"+(y+42)+"' font-size='6.5' font-weight='800' text-anchor='middle' "+F+" fill='#111'>MiaoChinese</text>";
+    s+=hl(x-22,y-6,44,56,10)+tap(x+8,y+24);
+    s+="<rect x='70' y='356' width='60' height='4' rx='2' fill='#111'/>";
+    return s;
+  }
+  var FIG={
+    i1: function(){ return phone(site(40)+safariBar()+hl(18,304,164,34,17)+
+      "<g transform='translate(150,250)'><circle r='18' fill='#fff' stroke='#DDD'/><circle r='13' fill='#0A7AFF'/><polygon points='0,-10 3,0 0,10 -3,0' fill='#fff' transform='rotate(40)'/><polygon points='0,-10 3,0 0,10' fill='#FF3B30' transform='rotate(40)'/></g>"+
+      "<text x='150' y='285' font-size='9' font-weight='800' text-anchor='middle' "+F+" fill='#0A7AFF'>Safari</text>"); },
+    i2: function(){ return phone(site(40)+safariBar()+hl(86,336,26,26,7)+tap(99,350)+arrow(60,290,88,336)+hl(150,340,26,20,7)); },
+    i3: function(){
+      var rows=[['Sao chép','⧉'],['Thêm vào Danh sách đọc','◯'],['Thêm dấu trang','⌑'],['Thêm vào MH chính','⊞'],['Tìm trên trang','⌕']];
+      var s="<rect x='11' y='40' width='178' height='329' fill='#888' fill-opacity='.35'/><rect x='11' y='90' width='178' height='279' rx='16' fill='#F2F2F4'/>";
+      s+="<rect x='86' y='96' width='28' height='4' rx='2' fill='#BBB'/>";
+      s+="<rect x='20' y='108' width='160' height='34' rx='10' fill='#fff'/><image href='"+ICON+"' x='26' y='113' width='24' height='24'/><text x='58' y='123' font-size='8.5' font-weight='800' "+F+">MiaoChinese</text><text x='58' y='134' font-size='7' "+F+" fill='#888'>miaochinese-site.vercel.app</text>";
+      rows.forEach(function(r,i){ var y=152+i*32; s+="<rect x='20' y='"+y+"' width='160' height='28' rx='8' fill='#fff'/><text x='30' y='"+(y+18)+"' font-size='8.5' font-weight='"+(i===3?900:600)+"' "+F+" fill='#111'>"+r[0]+"</text><text x='168' y='"+(y+19)+"' font-size='12' text-anchor='middle' fill='#333'>"+r[1]+"</text>"; });
+      s+=hl(16,244,168,36,10)+tap(160,262)+arrow(188,190,188,236);
+      return phone(s); },
+    i4: function(){
+      var s="<rect x='11' y='40' width='178' height='329' fill='#F2F2F4'/>";
+      s+="<text x='24' y='62' font-size='9.5' font-weight='600' "+F+" fill='#0A7AFF'>Hủy</text><text x='100' y='62' font-size='9.5' font-weight='800' text-anchor='middle' "+F+">Thêm vào MH chính</text><text x='176' y='62' font-size='9.5' font-weight='900' text-anchor='end' "+F+" fill='#0A7AFF'>Thêm</text>";
+      s+="<rect x='20' y='76' width='160' height='62' rx='10' fill='#fff'/><clipPath id='ci4'><rect x='28' y='84' width='44' height='44' rx='10'/></clipPath><image href='"+ICON+"' x='28' y='84' width='44' height='44' clip-path='url(#ci4)'/>";
+      s+="<text x='80' y='102' font-size='10' font-weight='800' "+F+">MiaoChinese</text><line x1='80' y1='108' x2='172' y2='108' stroke='#DDD'/><text x='80' y='122' font-size='7' "+F+" fill='#888'>miaochinese-site.vercel.app</text>";
+      s+="<rect x='20' y='150' width='160' height='34' rx='10' fill='#fff'/><text x='28' y='170' font-size='7.6' font-weight='700' "+F+">Mở dưới dạng ứng dụng web</text><rect x='148' y='158' width='26' height='16' rx='8' fill='#34C759'/><circle cx='166' cy='166' r='6.5' fill='#fff'/>";
+      s+=hl(16,146,168,42,12)+hl(150,48,32,20,7)+tap(178,74);
+      s+="<text x='100' y='212' font-size='7' text-anchor='middle' "+F+" fill='#888'>Biểu tượng sẽ được thêm vào màn hình chính</text>";
+      return phone(s); },
+    i5: function(){ return phone(homeScreen('i5',false)); },
+    a1: function(){ var s="<rect x='11' y='34' width='178' height='30' fill='#F1F3F4'/><rect x='18' y='39' width='136' height='20' rx='10' fill='#fff'/><text x='28' y='52' font-size='7.5' font-weight='700' "+F+" fill='#333'>miaochinese-site.vercel.app</text><text x='172' y='54' font-size='14' font-weight='900' text-anchor='middle' fill='#555'>⋮</text>";
+      s+=site(64)+hl(15,36,143,26,13);
+      s+="<g transform='translate(150,300)'><circle r='17' fill='#fff' stroke='#DDD'/><circle r='13' fill='#DB4437'/><path d='M0,0 L13,0 A13,13 0 0,1 -6.5,11.3 Z' fill='#F4B400'/><path d='M0,0 L-6.5,11.3 A13,13 0 0,1 -6.5,-11.3 Z' fill='#0F9D58'/><circle r='6' fill='#fff'/><circle r='4.5' fill='#4285F4'/></g>";
+      s+="<text x='150' y='334' font-size='9' font-weight='800' text-anchor='middle' "+F+" fill='#333'>Chrome</text>";
+      return phone(s); },
+    a2: function(){ var s="<rect x='11' y='34' width='178' height='30' fill='#F1F3F4'/><rect x='18' y='39' width='136' height='20' rx='10' fill='#fff'/><text x='28' y='52' font-size='7.5' font-weight='700' "+F+" fill='#333'>miaochinese-site.vercel.app</text><text x='172' y='54' font-size='14' font-weight='900' text-anchor='middle' fill='#111'>⋮</text>";
+      s+=site(64)+hl(160,37,24,24,8)+tap(172,49)+arrow(130,110,162,62);
+      return phone(s); },
+    a3: function(){ var s="<rect x='11' y='34' width='178' height='30' fill='#F1F3F4'/><rect x='18' y='39' width='136' height='20' rx='10' fill='#fff'/>"+site(64);
+      s+="<rect x='60' y='40' width='124' height='200' rx='8' fill='#fff' stroke='#DDD'/>";
+      var items=['Thẻ mới','Lịch sử','Tệp đã tải xuống','Dấu trang','Cài đặt ứng dụng','Thêm vào MH chính','Chia sẻ…'];
+      items.forEach(function(t,i){ var y=62+i*25; s+="<text x='72' y='"+y+"' font-size='8' font-weight='"+(i===4?900:600)+"' "+F+" fill='#111'>"+t+"</text>"; });
+      s+=hl(64,150,116,20,7)+tap(166,160)+"<text x='122' y='195' font-size='6' text-anchor='middle' "+F+" fill='#E8590C' font-weight='800'>(hoặc)</text>";
+      return phone(s); },
+    a4: function(){ var s="<rect x='11' y='34' width='178' height='335' fill='#777' fill-opacity='.4'/>";
+      s+="<rect x='26' y='120' width='148' height='130' rx='16' fill='#fff'/><text x='40' y='144' font-size='10' font-weight='800' "+F+">Cài đặt ứng dụng?</text>";
+      s+="<clipPath id='ca4'><circle cx='56' cy='175' r='16'/></clipPath><image href='"+ICON+"' x='40' y='159' width='32' height='32' clip-path='url(#ca4)'/>";
+      s+="<text x='80' y='172' font-size='9' font-weight='800' "+F+">MiaoChinese</text><text x='80' y='184' font-size='6.5' "+F+" fill='#777'>miaochinese-site.vercel.app</text>";
+      s+="<text x='104' y='232' font-size='9' font-weight='800' text-anchor='end' "+F+" fill='#1A73E8'>Hủy</text><rect x='118' y='218' width='48' height='22' rx='11' fill='#1A73E8'/><text x='142' y='233' font-size='8.5' font-weight='800' text-anchor='middle' "+F+" fill='#fff'>Cài đặt</text>";
+      s+=hl(114,214,56,30,14)+tap(142,229);
+      return phone(s); },
+    a5: function(){ return phone(homeScreen('a5',true)); }
+  };
+  [].forEach.call(document.querySelectorAll('[data-fig]'),function(el){ var f=FIG[el.dataset.fig]; if(f) el.innerHTML=f(); });
+
+  /* ---------- tab + nhận diện thiết bị ---------- */
+  var P=window.MiaoPWA||null;
+  var ua=navigator.userAgent||'';
+  var isIOS=P?P.isIOS:/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=P?P.isAndroid:/Android/i.test(ua);
+  function setTab(t){
+    [].forEach.call(document.querySelectorAll('.tabs button'),function(b){ var on=b.dataset.tab===t; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+    document.getElementById('panel-ios').classList.toggle('on',t==='ios');
+    document.getElementById('panel-android').classList.toggle('on',t==='android');
+  }
+  document.querySelector('.tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setTab(b.dataset.tab); });
+  setTab(isAndroid?'android':'ios');
+  document.getElementById('detected').textContent = isIOS ? '✓ Đã nhận diện: iPhone / iPad' : isAndroid ? '✓ Đã nhận diện: điện thoại Android' : 'Bạn đang dùng máy tính — chọn loại điện thoại của bạn ở trên.';
+})();
+</script>
+<script>
+/* Trạng thái cài đặt — chạy sau khi pwa.js (defer) đã nạp */
+document.addEventListener('DOMContentLoaded',function(){
+  var P=window.MiaoPWA; var box=document.getElementById('status'); if(!P||!box) return;
+  var URL_SITE='https://miaochinese-site.vercel.app/cai-dat.html';
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function show(cls,html){ box.className='status on '+cls; box.innerHTML=html; }
+  function copyLink(btn){
+    function ok(){ btn.textContent='✓ Đã sao chép'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(URL_SITE).then(ok,fallback); } else fallback();
+    function fallback(){ var t=document.createElement('textarea'); t.value=URL_SITE; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent=URL_SITE; } t.remove(); }
+  }
+  function render(){
+    if(P.isStandalone()){
+      show('ok','🎉 <b>Bạn đang dùng MiaoChinese như một ứng dụng.</b> Không cần cài thêm gì nữa — chúc bạn học vui!'); return;
+    }
+    if(P.installedNow){
+      show('ok','🎉 <b>Trình duyệt đã báo cài đặt xong.</b> Tìm biểu tượng MiaoChinese trên màn hình chính để mở nhé.'); return;
+    }
+    if(P.inApp){
+      var name=esc(P.inAppName||'ứng dụng này');
+      var h='⚠️ <b>Bạn đang mở trang trong '+name+'.</b> Trình duyệt trong '+name+' không thêm được vào màn hình chính. ';
+      if(P.isIOS) h+='Nhấn nút <b>•••</b> hoặc biểu tượng la bàn ở góc màn hình → chọn <b>Mở bằng Safari</b> / <b>Mở trong trình duyệt</b>. Hoặc sao chép đường dẫn rồi dán vào Safari.';
+      else h+='Nhấn <b>Mở bằng Chrome</b> bên dưới, hoặc nhấn <b>⋮</b> → <b>Mở bằng trình duyệt</b>.';
+      h+='<div class="row">';
+      if(P.isAndroid) h+='<a class="btn btn-gold" href="intent://miaochinese-site.vercel.app/cai-dat.html#Intent;scheme=https;package=com.android.chrome;end">🌐 Mở bằng Chrome</a>';
+      h+='<button class="btn btn-ghost" type="button" id="copyBtn">📋 Sao chép đường dẫn</button></div>';
+      show('warn',h); document.getElementById('copyBtn').onclick=function(){ copyLink(this); }; return;
+    }
+    if(P.canPrompt()){
+      show('info','<b>Trình duyệt của bạn hỗ trợ cài đặt trực tiếp.</b> Nhấn nút dưới đây và xác nhận là xong!<div class="row"><button class="btn btn-gold" type="button" id="installBtn">📲 Cài đặt ngay</button></div>');
+      document.getElementById('installBtn').onclick=function(){
+        var b=this; b.disabled=true;
+        P.prompt().then(function(r){
+          if(r==='accepted') show('info','⏳ <b>Đang cài đặt…</b> Khi điện thoại báo xong, biểu tượng MiaoChinese sẽ xuất hiện trên màn hình chính.');
+          else { b.disabled=false; render(); }
+        });
+      };
+      return;
+    }
+    if(P.isIOS && !P.isIOSSafari){
+      show('warn','💡 <b>Trên iPhone/iPad, hãy mở trang này bằng Safari</b> để thêm vào màn hình chính dễ nhất.<div class="row"><button class="btn btn-ghost" type="button" id="copyBtn">📋 Sao chép đường dẫn</button></div>');
+      document.getElementById('copyBtn').onclick=function(){ copyLink(this); }; return;
+    }
+    box.className='status'; box.innerHTML='';
+  }
+  P.onChange(render); render();
+});
+</script>
+</body>
+</html>
