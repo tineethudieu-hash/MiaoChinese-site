@@ -1,0 +1,217 @@
+{
+ "lesson": 14,
+ "title": "你的车是新的还是旧的？ · Xe của bạn mới hay cũ?",
+ "level": 1,
+ "words": [
+  {
+   "cn": "经理",
+   "py": "jīnglǐ",
+   "vi": "quản lý, giám đốc"
+  },
+  {
+   "cn": "好久",
+   "py": "hǎojiǔ",
+   "vi": "lâu, lâu lắm"
+  },
+  {
+   "cn": "最近",
+   "py": "zuìjìn",
+   "vi": "gần đây, dạo này"
+  },
+  {
+   "cn": "刚",
+   "py": "gāng",
+   "vi": "vừa, vừa mới"
+  },
+  {
+   "cn": "开学",
+   "py": "kāixué",
+   "vi": "bắt đầu kỳ học"
+  },
+  {
+   "cn": "每天",
+   "py": "měitiān",
+   "vi": "mỗi ngày"
+  },
+  {
+   "cn": "马马虎虎",
+   "py": "mǎmǎhūhū",
+   "vi": "tàm tạm, bình thường; qua loa"
+  },
+  {
+   "cn": "有（一）点儿",
+   "py": "yǒudiǎnr / yǒu yìdiǎnr",
+   "vi": "hơi, có hơi"
+  },
+  {
+   "cn": "点儿",
+   "py": "diǎnr",
+   "vi": "một ít, một chút"
+  },
+  {
+   "cn": "累",
+   "py": "lèi",
+   "vi": "mệt"
+  },
+  {
+   "cn": "困",
+   "py": "kùn",
+   "vi": "buồn ngủ"
+  },
+  {
+   "cn": "饿",
+   "py": "è",
+   "vi": "đói"
+  },
+  {
+   "cn": "冷",
+   "py": "lěng",
+   "vi": "lạnh, thấy lạnh"
+  },
+  {
+   "cn": "渴",
+   "py": "kě",
+   "vi": "khát"
+  },
+  {
+   "cn": "还是",
+   "py": "háishi",
+   "vi": "hay là (trong câu hỏi lựa chọn)"
+  },
+  {
+   "cn": "杯",
+   "py": "bēi",
+   "vi": "ly, cốc, lượng từ cho đồ uống"
+  },
+  {
+   "cn": "车",
+   "py": "chē",
+   "vi": "xe"
+  },
+  {
+   "cn": "自行车",
+   "py": "zìxíngchē",
+   "vi": "xe đạp"
+  },
+  {
+   "cn": "汽车",
+   "py": "qìchē",
+   "vi": "ô tô"
+  },
+  {
+   "cn": "摩托车",
+   "py": "mótuōchē",
+   "vi": "xe máy"
+  },
+  {
+   "cn": "出租车",
+   "py": "chūzūchē",
+   "vi": "taxi"
+  },
+  {
+   "cn": "辆",
+   "py": "liàng",
+   "vi": "chiếc, lượng từ cho xe"
+  },
+  {
+   "cn": "骑",
+   "py": "qí",
+   "vi": "đi xe, cưỡi"
+  },
+  {
+   "cn": "好骑",
+   "py": "hǎo qí",
+   "vi": "dễ đạp, dễ chạy"
+  },
+  {
+   "cn": "开",
+   "py": "kāi",
+   "vi": "mở; bắt đầu; lái"
+  },
+  {
+   "cn": "啊",
+   "py": "à",
+   "vi": "à, thán từ khi chợt nhận ra"
+  },
+  {
+   "cn": "忽然",
+   "py": "hūrán",
+   "vi": "bỗng nhiên"
+  },
+  {
+   "cn": "看见",
+   "py": "kànjiàn",
+   "vi": "nhìn thấy"
+  },
+  {
+   "cn": "它",
+   "py": "tā",
+   "vi": "nó, chỉ đồ vật hoặc con vật"
+  },
+  {
+   "cn": "送",
+   "py": "sòng",
+   "vi": "tặng, biếu"
+  },
+  {
+   "cn": "好看",
+   "py": "hǎokàn",
+   "vi": "đẹp, ưa nhìn"
+  },
+  {
+   "cn": "颜色",
+   "py": "yánsè",
+   "vi": "màu sắc"
+  },
+  {
+   "cn": "蓝",
+   "py": "lán",
+   "vi": "xanh dương"
+  },
+  {
+   "cn": "黑色",
+   "py": "hēisè",
+   "vi": "màu đen"
+  },
+  {
+   "cn": "灰色",
+   "py": "huīsè",
+   "vi": "màu xám"
+  },
+  {
+   "cn": "绿色",
+   "py": "lǜsè",
+   "vi": "màu xanh lá"
+  },
+  {
+   "cn": "蓝色",
+   "py": "lánsè",
+   "vi": "màu xanh dương"
+  },
+  {
+   "cn": "黄色",
+   "py": "huángsè",
+   "vi": "màu vàng"
+  },
+  {
+   "cn": "红色",
+   "py": "hóngsè",
+   "vi": "màu đỏ"
+  },
+  {
+   "cn": "白色",
+   "py": "báisè",
+   "vi": "màu trắng"
+  },
+  {
+   "cn": "粉红色",
+   "py": "fěnhóngsè",
+   "vi": "màu hồng"
+  },
+  {
+   "cn": "橙色",
+   "py": "chéngsè",
+   "vi": "màu cam"
+  }
+ ]
+}

@@ -15892,6 +15892,2218 @@ window.SLICE_BANK = [
 "source": "lessons/bai13.html TRANSLATE_SELFCHECK #22"
 },
 {
+"id": "b14-w01-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "经理",
+"correctAnswer": "quản lý, giám đốc",
+"distractors": [
+"màu đen",
+"lâu, lâu lắm"
+],
+"optLang": "vi",
+"completedText": "经理 = quản lý, giám đốc",
+"source": "lessons/bai14.html WORDS #1"
+},
+{
+"id": "b14-w01-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w01.jpg",
+"prompt": "",
+"correctAnswer": "经理",
+"distractors": [
+"车",
+"自行车"
+],
+"optLang": "han",
+"completedText": "经理 (jīnglǐ) = quản lý, giám đốc",
+"source": "lessons/bai14.html WORDS #1"
+},
+{
+"id": "b14-w01-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "经理",
+"prompt": "",
+"correctAnswer": "经理",
+"distractors": [
+"车",
+"自行车"
+],
+"optLang": "han",
+"completedText": "经理 (jīnglǐ) = quản lý, giám đốc",
+"source": "lessons/bai14.html WORDS #1"
+},
+{
+"id": "b14-w02-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "好久",
+"correctAnswer": "lâu, lâu lắm",
+"distractors": [
+"vừa, vừa mới",
+"nó, chỉ đồ vật hoặc con vật"
+],
+"optLang": "vi",
+"completedText": "好久 = lâu, lâu lắm",
+"source": "lessons/bai14.html WORDS #2"
+},
+{
+"id": "b14-w02-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w02.jpg",
+"prompt": "",
+"correctAnswer": "好久",
+"distractors": [
+"灰色",
+"车"
+],
+"optLang": "han",
+"completedText": "好久 (hǎojiǔ) = lâu, lâu lắm",
+"source": "lessons/bai14.html WORDS #2"
+},
+{
+"id": "b14-w02-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "好久",
+"prompt": "",
+"correctAnswer": "好久",
+"distractors": [
+"灰色",
+"车"
+],
+"optLang": "han",
+"completedText": "好久 (hǎojiǔ) = lâu, lâu lắm",
+"source": "lessons/bai14.html WORDS #2"
+},
+{
+"id": "b14-w03-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "最近",
+"correctAnswer": "gần đây, dạo này",
+"distractors": [
+"đẹp, ưa nhìn",
+"màu đen"
+],
+"optLang": "vi",
+"completedText": "最近 = gần đây, dạo này",
+"source": "lessons/bai14.html WORDS #3"
+},
+{
+"id": "b14-w03-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w03.jpg",
+"prompt": "",
+"correctAnswer": "最近",
+"distractors": [
+"蓝色",
+"辆"
+],
+"optLang": "han",
+"completedText": "最近 (zuìjìn) = gần đây, dạo này",
+"source": "lessons/bai14.html WORDS #3"
+},
+{
+"id": "b14-w03-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "最近",
+"prompt": "",
+"correctAnswer": "最近",
+"distractors": [
+"蓝色",
+"辆"
+],
+"optLang": "han",
+"completedText": "最近 (zuìjìn) = gần đây, dạo này",
+"source": "lessons/bai14.html WORDS #3"
+},
+{
+"id": "b14-w04-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "刚",
+"correctAnswer": "vừa, vừa mới",
+"distractors": [
+"nhìn thấy",
+"màu đỏ"
+],
+"optLang": "vi",
+"completedText": "刚 = vừa, vừa mới",
+"source": "lessons/bai14.html WORDS #4"
+},
+{
+"id": "b14-w04-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w04.jpg",
+"prompt": "",
+"correctAnswer": "刚",
+"distractors": [
+"绿色",
+"饿"
+],
+"optLang": "han",
+"completedText": "刚 (gāng) = vừa, vừa mới",
+"source": "lessons/bai14.html WORDS #4"
+},
+{
+"id": "b14-w04-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "刚",
+"prompt": "",
+"correctAnswer": "刚",
+"distractors": [
+"绿色",
+"饿"
+],
+"optLang": "han",
+"completedText": "刚 (gāng) = vừa, vừa mới",
+"source": "lessons/bai14.html WORDS #4"
+},
+{
+"id": "b14-w05-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "开学",
+"correctAnswer": "bắt đầu kỳ học",
+"distractors": [
+"quản lý, giám đốc",
+"hay là (trong câu hỏi lựa chọn)"
+],
+"optLang": "vi",
+"completedText": "开学 = bắt đầu kỳ học",
+"source": "lessons/bai14.html WORDS #5"
+},
+{
+"id": "b14-w05-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w05.jpg",
+"prompt": "",
+"correctAnswer": "开学",
+"distractors": [
+"还是",
+"出租车"
+],
+"optLang": "han",
+"completedText": "开学 (kāixué) = bắt đầu kỳ học",
+"source": "lessons/bai14.html WORDS #5"
+},
+{
+"id": "b14-w05-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "开学",
+"prompt": "",
+"correctAnswer": "开学",
+"distractors": [
+"还是",
+"出租车"
+],
+"optLang": "han",
+"completedText": "开学 (kāixué) = bắt đầu kỳ học",
+"source": "lessons/bai14.html WORDS #5"
+},
+{
+"id": "b14-w06-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "每天",
+"correctAnswer": "mỗi ngày",
+"distractors": [
+"màu xám",
+"buồn ngủ"
+],
+"optLang": "vi",
+"completedText": "每天 = mỗi ngày",
+"source": "lessons/bai14.html WORDS #6"
+},
+{
+"id": "b14-w06-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w06.jpg",
+"prompt": "",
+"correctAnswer": "每天",
+"distractors": [
+"它",
+"粉红色"
+],
+"optLang": "han",
+"completedText": "每天 (měitiān) = mỗi ngày",
+"source": "lessons/bai14.html WORDS #6"
+},
+{
+"id": "b14-w06-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "每天",
+"prompt": "",
+"correctAnswer": "每天",
+"distractors": [
+"它",
+"粉红色"
+],
+"optLang": "han",
+"completedText": "每天 (měitiān) = mỗi ngày",
+"source": "lessons/bai14.html WORDS #6"
+},
+{
+"id": "b14-w07-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "马马虎虎",
+"correctAnswer": "tàm tạm, bình thường; qua loa",
+"distractors": [
+"đi xe, cưỡi",
+"màu xám"
+],
+"optLang": "vi",
+"completedText": "马马虎虎 = tàm tạm, bình thường; qua loa",
+"source": "lessons/bai14.html WORDS #7"
+},
+{
+"id": "b14-w07-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w07.jpg",
+"prompt": "",
+"correctAnswer": "马马虎虎",
+"distractors": [
+"绿色",
+"车"
+],
+"optLang": "han",
+"completedText": "马马虎虎 (mǎmǎhūhū) = tàm tạm, bình thường; qua loa",
+"source": "lessons/bai14.html WORDS #7"
+},
+{
+"id": "b14-w07-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "马马虎虎",
+"prompt": "",
+"correctAnswer": "马马虎虎",
+"distractors": [
+"绿色",
+"车"
+],
+"optLang": "han",
+"completedText": "马马虎虎 (mǎmǎhūhū) = tàm tạm, bình thường; qua loa",
+"source": "lessons/bai14.html WORDS #7"
+},
+{
+"id": "b14-w08-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "有（一）点儿",
+"correctAnswer": "hơi, có hơi",
+"distractors": [
+"lạnh, thấy lạnh",
+"xe"
+],
+"optLang": "vi",
+"completedText": "有（一）点儿 = hơi, có hơi",
+"source": "lessons/bai14.html WORDS #8"
+},
+{
+"id": "b14-w08-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w08.jpg",
+"prompt": "",
+"correctAnswer": "有（一）点儿",
+"distractors": [
+"刚",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "有（一）点儿 (yǒudiǎnr / yǒu yìdiǎnr) = hơi, có hơi",
+"source": "lessons/bai14.html WORDS #8"
+},
+{
+"id": "b14-w08-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "有（一）点儿",
+"prompt": "",
+"correctAnswer": "有（一）点儿",
+"distractors": [
+"刚",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "有（一）点儿 (yǒudiǎnr / yǒu yìdiǎnr) = hơi, có hơi",
+"source": "lessons/bai14.html WORDS #8"
+},
+{
+"id": "b14-w09-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "点儿",
+"correctAnswer": "một ít, một chút",
+"distractors": [
+"đẹp, ưa nhìn",
+"màu cam"
+],
+"optLang": "vi",
+"completedText": "点儿 = một ít, một chút",
+"source": "lessons/bai14.html WORDS #9"
+},
+{
+"id": "b14-w09-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w09.jpg",
+"prompt": "",
+"correctAnswer": "点儿",
+"distractors": [
+"黑色",
+"开"
+],
+"optLang": "han",
+"completedText": "点儿 (diǎnr) = một ít, một chút",
+"source": "lessons/bai14.html WORDS #9"
+},
+{
+"id": "b14-w09-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "点儿",
+"prompt": "",
+"correctAnswer": "点儿",
+"distractors": [
+"黑色",
+"开"
+],
+"optLang": "han",
+"completedText": "点儿 (diǎnr) = một ít, một chút",
+"source": "lessons/bai14.html WORDS #9"
+},
+{
+"id": "b14-w10-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "累",
+"correctAnswer": "mệt",
+"distractors": [
+"màu đen",
+"nó, chỉ đồ vật hoặc con vật"
+],
+"optLang": "vi",
+"completedText": "累 = mệt",
+"source": "lessons/bai14.html WORDS #10"
+},
+{
+"id": "b14-w10-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w10.jpg",
+"prompt": "",
+"correctAnswer": "累",
+"distractors": [
+"每天",
+"最近"
+],
+"optLang": "han",
+"completedText": "累 (lèi) = mệt",
+"source": "lessons/bai14.html WORDS #10"
+},
+{
+"id": "b14-w10-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "累",
+"prompt": "",
+"correctAnswer": "累",
+"distractors": [
+"每天",
+"最近"
+],
+"optLang": "han",
+"completedText": "累 (lèi) = mệt",
+"source": "lessons/bai14.html WORDS #10"
+},
+{
+"id": "b14-w11-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "困",
+"correctAnswer": "buồn ngủ",
+"distractors": [
+"đi xe, cưỡi",
+"màu xanh lá"
+],
+"optLang": "vi",
+"completedText": "困 = buồn ngủ",
+"source": "lessons/bai14.html WORDS #11"
+},
+{
+"id": "b14-w11-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w11.jpg",
+"prompt": "",
+"correctAnswer": "困",
+"distractors": [
+"车",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "困 (kùn) = buồn ngủ",
+"source": "lessons/bai14.html WORDS #11"
+},
+{
+"id": "b14-w11-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "困",
+"prompt": "",
+"correctAnswer": "困",
+"distractors": [
+"车",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "困 (kùn) = buồn ngủ",
+"source": "lessons/bai14.html WORDS #11"
+},
+{
+"id": "b14-w12-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "饿",
+"correctAnswer": "đói",
+"distractors": [
+"đẹp, ưa nhìn",
+"hơi, có hơi"
+],
+"optLang": "vi",
+"completedText": "饿 = đói",
+"source": "lessons/bai14.html WORDS #12"
+},
+{
+"id": "b14-w12-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w12.jpg",
+"prompt": "",
+"correctAnswer": "饿",
+"distractors": [
+"汽车",
+"白色"
+],
+"optLang": "han",
+"completedText": "饿 (è) = đói",
+"source": "lessons/bai14.html WORDS #12"
+},
+{
+"id": "b14-w12-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "饿",
+"prompt": "",
+"correctAnswer": "饿",
+"distractors": [
+"汽车",
+"白色"
+],
+"optLang": "han",
+"completedText": "饿 (è) = đói",
+"source": "lessons/bai14.html WORDS #12"
+},
+{
+"id": "b14-w13-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "冷",
+"correctAnswer": "lạnh, thấy lạnh",
+"distractors": [
+"màu xám",
+"ly, cốc, lượng từ cho đồ uống"
+],
+"optLang": "vi",
+"completedText": "冷 = lạnh, thấy lạnh",
+"source": "lessons/bai14.html WORDS #13"
+},
+{
+"id": "b14-w13-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w13.jpg",
+"prompt": "",
+"correctAnswer": "冷",
+"distractors": [
+"开学",
+"绿色"
+],
+"optLang": "han",
+"completedText": "冷 (lěng) = lạnh, thấy lạnh",
+"source": "lessons/bai14.html WORDS #13"
+},
+{
+"id": "b14-w13-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "冷",
+"prompt": "",
+"correctAnswer": "冷",
+"distractors": [
+"开学",
+"绿色"
+],
+"optLang": "han",
+"completedText": "冷 (lěng) = lạnh, thấy lạnh",
+"source": "lessons/bai14.html WORDS #13"
+},
+{
+"id": "b14-w14-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "渴",
+"correctAnswer": "khát",
+"distractors": [
+"bỗng nhiên",
+"hơi, có hơi"
+],
+"optLang": "vi",
+"completedText": "渴 = khát",
+"source": "lessons/bai14.html WORDS #14"
+},
+{
+"id": "b14-w14-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w14.jpg",
+"prompt": "",
+"correctAnswer": "渴",
+"distractors": [
+"蓝色",
+"汽车"
+],
+"optLang": "han",
+"completedText": "渴 (kě) = khát",
+"source": "lessons/bai14.html WORDS #14"
+},
+{
+"id": "b14-w14-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "渴",
+"prompt": "",
+"correctAnswer": "渴",
+"distractors": [
+"蓝色",
+"汽车"
+],
+"optLang": "han",
+"completedText": "渴 (kě) = khát",
+"source": "lessons/bai14.html WORDS #14"
+},
+{
+"id": "b14-w15-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "还是",
+"correctAnswer": "hay là (trong câu hỏi lựa chọn)",
+"distractors": [
+"vừa, vừa mới",
+"màu đỏ"
+],
+"optLang": "vi",
+"completedText": "还是 = hay là (trong câu hỏi lựa chọn)",
+"source": "lessons/bai14.html WORDS #15"
+},
+{
+"id": "b14-w15-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "还是",
+"prompt": "",
+"correctAnswer": "还是",
+"distractors": [
+"送",
+"渴"
+],
+"optLang": "han",
+"completedText": "还是 (háishi) = hay là (trong câu hỏi lựa chọn)",
+"source": "lessons/bai14.html WORDS #15"
+},
+{
+"id": "b14-w16-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "杯",
+"correctAnswer": "ly, cốc, lượng từ cho đồ uống",
+"distractors": [
+"màu cam",
+"màu hồng"
+],
+"optLang": "vi",
+"completedText": "杯 = ly, cốc, lượng từ cho đồ uống",
+"source": "lessons/bai14.html WORDS #16"
+},
+{
+"id": "b14-w16-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "杯",
+"prompt": "",
+"correctAnswer": "杯",
+"distractors": [
+"好久",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "杯 (bēi) = ly, cốc, lượng từ cho đồ uống",
+"source": "lessons/bai14.html WORDS #16"
+},
+{
+"id": "b14-w17-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "车",
+"correctAnswer": "xe",
+"distractors": [
+"bắt đầu kỳ học",
+"đẹp, ưa nhìn"
+],
+"optLang": "vi",
+"completedText": "车 = xe",
+"source": "lessons/bai14.html WORDS #17"
+},
+{
+"id": "b14-w17-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w17.jpg",
+"prompt": "",
+"correctAnswer": "车",
+"distractors": [
+"累",
+"看见"
+],
+"optLang": "han",
+"completedText": "车 (chē) = xe",
+"source": "lessons/bai14.html WORDS #17"
+},
+{
+"id": "b14-w17-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "车",
+"prompt": "",
+"correctAnswer": "车",
+"distractors": [
+"累",
+"看见"
+],
+"optLang": "han",
+"completedText": "车 (chē) = xe",
+"source": "lessons/bai14.html WORDS #17"
+},
+{
+"id": "b14-w18-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "自行车",
+"correctAnswer": "xe đạp",
+"distractors": [
+"vừa, vừa mới",
+"một ít, một chút"
+],
+"optLang": "vi",
+"completedText": "自行车 = xe đạp",
+"source": "lessons/bai14.html WORDS #18"
+},
+{
+"id": "b14-w18-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w18.jpg",
+"prompt": "",
+"correctAnswer": "自行车",
+"distractors": [
+"马马虎虎",
+"黑色"
+],
+"optLang": "han",
+"completedText": "自行车 (zìxíngchē) = xe đạp",
+"source": "lessons/bai14.html WORDS #18"
+},
+{
+"id": "b14-w18-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "自行车",
+"prompt": "",
+"correctAnswer": "自行车",
+"distractors": [
+"马马虎虎",
+"黑色"
+],
+"optLang": "han",
+"completedText": "自行车 (zìxíngchē) = xe đạp",
+"source": "lessons/bai14.html WORDS #18"
+},
+{
+"id": "b14-w19-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "汽车",
+"correctAnswer": "ô tô",
+"distractors": [
+"gần đây, dạo này",
+"màu xanh lá"
+],
+"optLang": "vi",
+"completedText": "汽车 = ô tô",
+"source": "lessons/bai14.html WORDS #19"
+},
+{
+"id": "b14-w19-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w19.jpg",
+"prompt": "",
+"correctAnswer": "汽车",
+"distractors": [
+"骑",
+"经理"
+],
+"optLang": "han",
+"completedText": "汽车 (qìchē) = ô tô",
+"source": "lessons/bai14.html WORDS #19"
+},
+{
+"id": "b14-w19-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "汽车",
+"prompt": "",
+"correctAnswer": "汽车",
+"distractors": [
+"骑",
+"经理"
+],
+"optLang": "han",
+"completedText": "汽车 (qìchē) = ô tô",
+"source": "lessons/bai14.html WORDS #19"
+},
+{
+"id": "b14-w20-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "摩托车",
+"correctAnswer": "xe máy",
+"distractors": [
+"dễ đạp, dễ chạy",
+"màu vàng"
+],
+"optLang": "vi",
+"completedText": "摩托车 = xe máy",
+"source": "lessons/bai14.html WORDS #20"
+},
+{
+"id": "b14-w20-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w20.jpg",
+"prompt": "",
+"correctAnswer": "摩托车",
+"distractors": [
+"好久",
+"饿"
+],
+"optLang": "han",
+"completedText": "摩托车 (mótuōchē) = xe máy",
+"source": "lessons/bai14.html WORDS #20"
+},
+{
+"id": "b14-w20-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "摩托车",
+"prompt": "",
+"correctAnswer": "摩托车",
+"distractors": [
+"好久",
+"饿"
+],
+"optLang": "han",
+"completedText": "摩托车 (mótuōchē) = xe máy",
+"source": "lessons/bai14.html WORDS #20"
+},
+{
+"id": "b14-w21-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "出租车",
+"correctAnswer": "taxi",
+"distractors": [
+"màu xám",
+"dễ đạp, dễ chạy"
+],
+"optLang": "vi",
+"completedText": "出租车 = taxi",
+"source": "lessons/bai14.html WORDS #21"
+},
+{
+"id": "b14-w21-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w21.jpg",
+"prompt": "",
+"correctAnswer": "出租车",
+"distractors": [
+"刚",
+"困"
+],
+"optLang": "han",
+"completedText": "出租车 (chūzūchē) = taxi",
+"source": "lessons/bai14.html WORDS #21"
+},
+{
+"id": "b14-w21-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "出租车",
+"prompt": "",
+"correctAnswer": "出租车",
+"distractors": [
+"刚",
+"困"
+],
+"optLang": "han",
+"completedText": "出租车 (chūzūchē) = taxi",
+"source": "lessons/bai14.html WORDS #21"
+},
+{
+"id": "b14-w22-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "辆",
+"correctAnswer": "chiếc, lượng từ cho xe",
+"distractors": [
+"màu đỏ",
+"nó, chỉ đồ vật hoặc con vật"
+],
+"optLang": "vi",
+"completedText": "辆 = chiếc, lượng từ cho xe",
+"source": "lessons/bai14.html WORDS #22"
+},
+{
+"id": "b14-w22-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w22.jpg",
+"prompt": "",
+"correctAnswer": "辆",
+"distractors": [
+"渴",
+"好骑"
+],
+"optLang": "han",
+"completedText": "辆 (liàng) = chiếc, lượng từ cho xe",
+"source": "lessons/bai14.html WORDS #22"
+},
+{
+"id": "b14-w22-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "辆",
+"prompt": "",
+"correctAnswer": "辆",
+"distractors": [
+"渴",
+"好骑"
+],
+"optLang": "han",
+"completedText": "辆 (liàng) = chiếc, lượng từ cho xe",
+"source": "lessons/bai14.html WORDS #22"
+},
+{
+"id": "b14-w23-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "骑",
+"correctAnswer": "đi xe, cưỡi",
+"distractors": [
+"ly, cốc, lượng từ cho đồ uống",
+"hơi, có hơi"
+],
+"optLang": "vi",
+"completedText": "骑 = đi xe, cưỡi",
+"source": "lessons/bai14.html WORDS #23"
+},
+{
+"id": "b14-w23-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w23.jpg",
+"prompt": "",
+"correctAnswer": "骑",
+"distractors": [
+"好久",
+"白色"
+],
+"optLang": "han",
+"completedText": "骑 (qí) = đi xe, cưỡi",
+"source": "lessons/bai14.html WORDS #23"
+},
+{
+"id": "b14-w23-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "骑",
+"prompt": "",
+"correctAnswer": "骑",
+"distractors": [
+"好久",
+"白色"
+],
+"optLang": "han",
+"completedText": "骑 (qí) = đi xe, cưỡi",
+"source": "lessons/bai14.html WORDS #23"
+},
+{
+"id": "b14-w24-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "好骑",
+"correctAnswer": "dễ đạp, dễ chạy",
+"distractors": [
+"hơi, có hơi",
+"gần đây, dạo này"
+],
+"optLang": "vi",
+"completedText": "好骑 = dễ đạp, dễ chạy",
+"source": "lessons/bai14.html WORDS #24"
+},
+{
+"id": "b14-w24-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w24.jpg",
+"prompt": "",
+"correctAnswer": "好骑",
+"distractors": [
+"摩托车",
+"点儿"
+],
+"optLang": "han",
+"completedText": "好骑 (hǎo qí) = dễ đạp, dễ chạy",
+"source": "lessons/bai14.html WORDS #24"
+},
+{
+"id": "b14-w24-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "好骑",
+"prompt": "",
+"correctAnswer": "好骑",
+"distractors": [
+"摩托车",
+"点儿"
+],
+"optLang": "han",
+"completedText": "好骑 (hǎo qí) = dễ đạp, dễ chạy",
+"source": "lessons/bai14.html WORDS #24"
+},
+{
+"id": "b14-w25-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "开",
+"correctAnswer": "mở; bắt đầu; lái",
+"distractors": [
+"màu sắc",
+"nhìn thấy"
+],
+"optLang": "vi",
+"completedText": "开 = mở; bắt đầu; lái",
+"source": "lessons/bai14.html WORDS #25"
+},
+{
+"id": "b14-w25-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w25.jpg",
+"prompt": "",
+"correctAnswer": "开",
+"distractors": [
+"蓝",
+"累"
+],
+"optLang": "han",
+"completedText": "开 (kāi) = mở; bắt đầu; lái",
+"source": "lessons/bai14.html WORDS #25"
+},
+{
+"id": "b14-w25-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "开",
+"prompt": "",
+"correctAnswer": "开",
+"distractors": [
+"蓝",
+"累"
+],
+"optLang": "han",
+"completedText": "开 (kāi) = mở; bắt đầu; lái",
+"source": "lessons/bai14.html WORDS #25"
+},
+{
+"id": "b14-w26-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "啊",
+"correctAnswer": "à, thán từ khi chợt nhận ra",
+"distractors": [
+"vừa, vừa mới",
+"một ít, một chút"
+],
+"optLang": "vi",
+"completedText": "啊 = à, thán từ khi chợt nhận ra",
+"source": "lessons/bai14.html WORDS #26"
+},
+{
+"id": "b14-w26-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w26.jpg",
+"prompt": "",
+"correctAnswer": "啊",
+"distractors": [
+"看见",
+"点儿"
+],
+"optLang": "han",
+"completedText": "啊 (à) = à, thán từ khi chợt nhận ra",
+"source": "lessons/bai14.html WORDS #26"
+},
+{
+"id": "b14-w26-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "啊",
+"prompt": "",
+"correctAnswer": "啊",
+"distractors": [
+"看见",
+"点儿"
+],
+"optLang": "han",
+"completedText": "啊 (à) = à, thán từ khi chợt nhận ra",
+"source": "lessons/bai14.html WORDS #26"
+},
+{
+"id": "b14-w27-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "忽然",
+"correctAnswer": "bỗng nhiên",
+"distractors": [
+"ô tô",
+"ly, cốc, lượng từ cho đồ uống"
+],
+"optLang": "vi",
+"completedText": "忽然 = bỗng nhiên",
+"source": "lessons/bai14.html WORDS #27"
+},
+{
+"id": "b14-w27-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w27.jpg",
+"prompt": "",
+"correctAnswer": "忽然",
+"distractors": [
+"它",
+"开"
+],
+"optLang": "han",
+"completedText": "忽然 (hūrán) = bỗng nhiên",
+"source": "lessons/bai14.html WORDS #27"
+},
+{
+"id": "b14-w27-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "忽然",
+"prompt": "",
+"correctAnswer": "忽然",
+"distractors": [
+"它",
+"开"
+],
+"optLang": "han",
+"completedText": "忽然 (hūrán) = bỗng nhiên",
+"source": "lessons/bai14.html WORDS #27"
+},
+{
+"id": "b14-w28-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "看见",
+"correctAnswer": "nhìn thấy",
+"distractors": [
+"tàm tạm, bình thường; qua loa",
+"lạnh, thấy lạnh"
+],
+"optLang": "vi",
+"completedText": "看见 = nhìn thấy",
+"source": "lessons/bai14.html WORDS #28"
+},
+{
+"id": "b14-w28-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w28.jpg",
+"prompt": "",
+"correctAnswer": "看见",
+"distractors": [
+"蓝",
+"冷"
+],
+"optLang": "han",
+"completedText": "看见 (kànjiàn) = nhìn thấy",
+"source": "lessons/bai14.html WORDS #28"
+},
+{
+"id": "b14-w28-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "看见",
+"prompt": "",
+"correctAnswer": "看见",
+"distractors": [
+"蓝",
+"冷"
+],
+"optLang": "han",
+"completedText": "看见 (kànjiàn) = nhìn thấy",
+"source": "lessons/bai14.html WORDS #28"
+},
+{
+"id": "b14-w29-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "它",
+"correctAnswer": "nó, chỉ đồ vật hoặc con vật",
+"distractors": [
+"màu đỏ",
+"ly, cốc, lượng từ cho đồ uống"
+],
+"optLang": "vi",
+"completedText": "它 = nó, chỉ đồ vật hoặc con vật",
+"source": "lessons/bai14.html WORDS #29"
+},
+{
+"id": "b14-w29-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w29.jpg",
+"prompt": "",
+"correctAnswer": "它",
+"distractors": [
+"开",
+"蓝色"
+],
+"optLang": "han",
+"completedText": "它 (tā) = nó, chỉ đồ vật hoặc con vật",
+"source": "lessons/bai14.html WORDS #29"
+},
+{
+"id": "b14-w29-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "它",
+"prompt": "",
+"correctAnswer": "它",
+"distractors": [
+"开",
+"蓝色"
+],
+"optLang": "han",
+"completedText": "它 (tā) = nó, chỉ đồ vật hoặc con vật",
+"source": "lessons/bai14.html WORDS #29"
+},
+{
+"id": "b14-w30-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "送",
+"correctAnswer": "tặng, biếu",
+"distractors": [
+"lạnh, thấy lạnh",
+"nhìn thấy"
+],
+"optLang": "vi",
+"completedText": "送 = tặng, biếu",
+"source": "lessons/bai14.html WORDS #30"
+},
+{
+"id": "b14-w30-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w30.jpg",
+"prompt": "",
+"correctAnswer": "送",
+"distractors": [
+"杯",
+"汽车"
+],
+"optLang": "han",
+"completedText": "送 (sòng) = tặng, biếu",
+"source": "lessons/bai14.html WORDS #30"
+},
+{
+"id": "b14-w30-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "送",
+"prompt": "",
+"correctAnswer": "送",
+"distractors": [
+"杯",
+"汽车"
+],
+"optLang": "han",
+"completedText": "送 (sòng) = tặng, biếu",
+"source": "lessons/bai14.html WORDS #30"
+},
+{
+"id": "b14-w31-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "好看",
+"correctAnswer": "đẹp, ưa nhìn",
+"distractors": [
+"đói",
+"taxi"
+],
+"optLang": "vi",
+"completedText": "好看 = đẹp, ưa nhìn",
+"source": "lessons/bai14.html WORDS #31"
+},
+{
+"id": "b14-w31-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w31.jpg",
+"prompt": "",
+"correctAnswer": "好看",
+"distractors": [
+"还是",
+"自行车"
+],
+"optLang": "han",
+"completedText": "好看 (hǎokàn) = đẹp, ưa nhìn",
+"source": "lessons/bai14.html WORDS #31"
+},
+{
+"id": "b14-w31-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "好看",
+"prompt": "",
+"correctAnswer": "好看",
+"distractors": [
+"还是",
+"自行车"
+],
+"optLang": "han",
+"completedText": "好看 (hǎokàn) = đẹp, ưa nhìn",
+"source": "lessons/bai14.html WORDS #31"
+},
+{
+"id": "b14-w32-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "颜色",
+"correctAnswer": "màu sắc",
+"distractors": [
+"lâu, lâu lắm",
+"mở; bắt đầu; lái"
+],
+"optLang": "vi",
+"completedText": "颜色 = màu sắc",
+"source": "lessons/bai14.html WORDS #32"
+},
+{
+"id": "b14-w32-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w32.jpg",
+"prompt": "",
+"correctAnswer": "颜色",
+"distractors": [
+"冷",
+"好看"
+],
+"optLang": "han",
+"completedText": "颜色 (yánsè) = màu sắc",
+"source": "lessons/bai14.html WORDS #32"
+},
+{
+"id": "b14-w32-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "颜色",
+"prompt": "",
+"correctAnswer": "颜色",
+"distractors": [
+"冷",
+"好看"
+],
+"optLang": "han",
+"completedText": "颜色 (yánsè) = màu sắc",
+"source": "lessons/bai14.html WORDS #32"
+},
+{
+"id": "b14-w33-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "蓝",
+"correctAnswer": "xanh dương",
+"distractors": [
+"vừa, vừa mới",
+"đẹp, ưa nhìn"
+],
+"optLang": "vi",
+"completedText": "蓝 = xanh dương",
+"source": "lessons/bai14.html WORDS #33"
+},
+{
+"id": "b14-w33-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w33.jpg",
+"prompt": "",
+"correctAnswer": "蓝",
+"distractors": [
+"它",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "蓝 (lán) = xanh dương",
+"source": "lessons/bai14.html WORDS #33"
+},
+{
+"id": "b14-w33-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "蓝",
+"prompt": "",
+"correctAnswer": "蓝",
+"distractors": [
+"它",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "蓝 (lán) = xanh dương",
+"source": "lessons/bai14.html WORDS #33"
+},
+{
+"id": "b14-w34-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "黑色",
+"correctAnswer": "màu đen",
+"distractors": [
+"hơi, có hơi",
+"màu xanh dương"
+],
+"optLang": "vi",
+"completedText": "黑色 = màu đen",
+"source": "lessons/bai14.html WORDS #34"
+},
+{
+"id": "b14-w34-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w34.jpg",
+"prompt": "",
+"correctAnswer": "黑色",
+"distractors": [
+"杯",
+"有（一）点儿"
+],
+"optLang": "han",
+"completedText": "黑色 (hēisè) = màu đen",
+"source": "lessons/bai14.html WORDS #34"
+},
+{
+"id": "b14-w34-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "黑色",
+"prompt": "",
+"correctAnswer": "黑色",
+"distractors": [
+"杯",
+"有（一）点儿"
+],
+"optLang": "han",
+"completedText": "黑色 (hēisè) = màu đen",
+"source": "lessons/bai14.html WORDS #34"
+},
+{
+"id": "b14-w35-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "灰色",
+"correctAnswer": "màu xám",
+"distractors": [
+"xe máy",
+"màu xanh lá"
+],
+"optLang": "vi",
+"completedText": "灰色 = màu xám",
+"source": "lessons/bai14.html WORDS #35"
+},
+{
+"id": "b14-w35-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w35.jpg",
+"prompt": "",
+"correctAnswer": "灰色",
+"distractors": [
+"摩托车",
+"送"
+],
+"optLang": "han",
+"completedText": "灰色 (huīsè) = màu xám",
+"source": "lessons/bai14.html WORDS #35"
+},
+{
+"id": "b14-w35-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "灰色",
+"prompt": "",
+"correctAnswer": "灰色",
+"distractors": [
+"摩托车",
+"送"
+],
+"optLang": "han",
+"completedText": "灰色 (huīsè) = màu xám",
+"source": "lessons/bai14.html WORDS #35"
+},
+{
+"id": "b14-w36-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "绿色",
+"correctAnswer": "màu xanh lá",
+"distractors": [
+"màu sắc",
+"mệt"
+],
+"optLang": "vi",
+"completedText": "绿色 = màu xanh lá",
+"source": "lessons/bai14.html WORDS #36"
+},
+{
+"id": "b14-w36-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w36.jpg",
+"prompt": "",
+"correctAnswer": "绿色",
+"distractors": [
+"经理",
+"开学"
+],
+"optLang": "han",
+"completedText": "绿色 (lǜsè) = màu xanh lá",
+"source": "lessons/bai14.html WORDS #36"
+},
+{
+"id": "b14-w36-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "绿色",
+"prompt": "",
+"correctAnswer": "绿色",
+"distractors": [
+"经理",
+"开学"
+],
+"optLang": "han",
+"completedText": "绿色 (lǜsè) = màu xanh lá",
+"source": "lessons/bai14.html WORDS #36"
+},
+{
+"id": "b14-w37-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "蓝色",
+"correctAnswer": "màu xanh dương",
+"distractors": [
+"taxi",
+"ly, cốc, lượng từ cho đồ uống"
+],
+"optLang": "vi",
+"completedText": "蓝色 = màu xanh dương",
+"source": "lessons/bai14.html WORDS #37"
+},
+{
+"id": "b14-w37-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w37.jpg",
+"prompt": "",
+"correctAnswer": "蓝色",
+"distractors": [
+"经理",
+"啊"
+],
+"optLang": "han",
+"completedText": "蓝色 (lánsè) = màu xanh dương",
+"source": "lessons/bai14.html WORDS #37"
+},
+{
+"id": "b14-w37-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "蓝色",
+"prompt": "",
+"correctAnswer": "蓝色",
+"distractors": [
+"经理",
+"啊"
+],
+"optLang": "han",
+"completedText": "蓝色 (lánsè) = màu xanh dương",
+"source": "lessons/bai14.html WORDS #37"
+},
+{
+"id": "b14-w38-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "黄色",
+"correctAnswer": "màu vàng",
+"distractors": [
+"mở; bắt đầu; lái",
+"à, thán từ khi chợt nhận ra"
+],
+"optLang": "vi",
+"completedText": "黄色 = màu vàng",
+"source": "lessons/bai14.html WORDS #38"
+},
+{
+"id": "b14-w38-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w38.jpg",
+"prompt": "",
+"correctAnswer": "黄色",
+"distractors": [
+"经理",
+"看见"
+],
+"optLang": "han",
+"completedText": "黄色 (huángsè) = màu vàng",
+"source": "lessons/bai14.html WORDS #38"
+},
+{
+"id": "b14-w38-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "黄色",
+"prompt": "",
+"correctAnswer": "黄色",
+"distractors": [
+"经理",
+"看见"
+],
+"optLang": "han",
+"completedText": "黄色 (huángsè) = màu vàng",
+"source": "lessons/bai14.html WORDS #38"
+},
+{
+"id": "b14-w39-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "红色",
+"correctAnswer": "màu đỏ",
+"distractors": [
+"bắt đầu kỳ học",
+"màu sắc"
+],
+"optLang": "vi",
+"completedText": "红色 = màu đỏ",
+"source": "lessons/bai14.html WORDS #39"
+},
+{
+"id": "b14-w39-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w39.jpg",
+"prompt": "",
+"correctAnswer": "红色",
+"distractors": [
+"送",
+"骑"
+],
+"optLang": "han",
+"completedText": "红色 (hóngsè) = màu đỏ",
+"source": "lessons/bai14.html WORDS #39"
+},
+{
+"id": "b14-w39-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "红色",
+"prompt": "",
+"correctAnswer": "红色",
+"distractors": [
+"送",
+"骑"
+],
+"optLang": "han",
+"completedText": "红色 (hóngsè) = màu đỏ",
+"source": "lessons/bai14.html WORDS #39"
+},
+{
+"id": "b14-w40-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "白色",
+"correctAnswer": "màu trắng",
+"distractors": [
+"lâu, lâu lắm",
+"màu xanh lá"
+],
+"optLang": "vi",
+"completedText": "白色 = màu trắng",
+"source": "lessons/bai14.html WORDS #40"
+},
+{
+"id": "b14-w40-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w40.jpg",
+"prompt": "",
+"correctAnswer": "白色",
+"distractors": [
+"点儿",
+"困"
+],
+"optLang": "han",
+"completedText": "白色 (báisè) = màu trắng",
+"source": "lessons/bai14.html WORDS #40"
+},
+{
+"id": "b14-w40-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "白色",
+"prompt": "",
+"correctAnswer": "白色",
+"distractors": [
+"点儿",
+"困"
+],
+"optLang": "han",
+"completedText": "白色 (báisè) = màu trắng",
+"source": "lessons/bai14.html WORDS #40"
+},
+{
+"id": "b14-w41-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "粉红色",
+"correctAnswer": "màu hồng",
+"distractors": [
+"màu đỏ",
+"màu trắng"
+],
+"optLang": "vi",
+"completedText": "粉红色 = màu hồng",
+"source": "lessons/bai14.html WORDS #41"
+},
+{
+"id": "b14-w41-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w41.jpg",
+"prompt": "",
+"correctAnswer": "粉红色",
+"distractors": [
+"好看",
+"开"
+],
+"optLang": "han",
+"completedText": "粉红色 (fěnhóngsè) = màu hồng",
+"source": "lessons/bai14.html WORDS #41"
+},
+{
+"id": "b14-w41-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "粉红色",
+"prompt": "",
+"correctAnswer": "粉红色",
+"distractors": [
+"好看",
+"开"
+],
+"optLang": "han",
+"completedText": "粉红色 (fěnhóngsè) = màu hồng",
+"source": "lessons/bai14.html WORDS #41"
+},
+{
+"id": "b14-w42-m",
+"lesson": 14,
+"level": 1,
+"type": "chonnghia",
+"prompt": "橙色",
+"correctAnswer": "màu cam",
+"distractors": [
+"màu hồng",
+"đói"
+],
+"optLang": "vi",
+"completedText": "橙色 = màu cam",
+"source": "lessons/bai14.html WORDS #42"
+},
+{
+"id": "b14-w42-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w42.jpg",
+"prompt": "",
+"correctAnswer": "橙色",
+"distractors": [
+"开",
+"看见"
+],
+"optLang": "han",
+"completedText": "橙色 (chéngsè) = màu cam",
+"source": "lessons/bai14.html WORDS #42"
+},
+{
+"id": "b14-w42-n",
+"lesson": 14,
+"level": 1,
+"type": "nghe",
+"audio": "橙色",
+"prompt": "",
+"correctAnswer": "橙色",
+"distractors": [
+"开",
+"看见"
+],
+"optLang": "han",
+"completedText": "橙色 (chéngsè) = màu cam",
+"source": "lessons/bai14.html WORDS #42"
+},
+{
+"id": "b14-s01",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Chào giám đốc Quan!",
+"correctAnswer": "关经理，您好！",
+"distractors": [
+"这件衣服有点儿大。",
+"刚开学，有点儿忙。"
+],
+"optLang": "han",
+"completedText": "关经理，您好！ = Chào giám đốc Quan!",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #1"
+},
+{
+"id": "b14-s02",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Thầy/cô Vương, lâu rồi không gặp.",
+"correctAnswer": "王老师，好久不见了。",
+"distractors": [
+"你的车是什么颜色的？",
+"我饿了，我要吃饭。"
+],
+"optLang": "han",
+"completedText": "王老师，好久不见了。 = Thầy/cô Vương, lâu rồi không gặp.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #2"
+},
+{
+"id": "b14-s03",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Dạo này công việc có bận không?",
+"correctAnswer": "最近工作忙不忙？",
+"distractors": [
+"你的车是什么颜色的？",
+"我喝点儿水。"
+],
+"optLang": "han",
+"completedText": "最近工作忙不忙？ = Dạo này công việc có bận không?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #3"
+},
+{
+"id": "b14-s04",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Mới khai giảng, hơi bận.",
+"correctAnswer": "刚开学，有点儿忙。",
+"distractors": [
+"我喝点儿水。",
+"我骑摩托车去学校。"
+],
+"optLang": "han",
+"completedText": "刚开学，有点儿忙。 = Mới khai giảng, hơi bận.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #4"
+},
+{
+"id": "b14-s05",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Mỗi ngày tôi đạp xe đến trường.",
+"correctAnswer": "我每天骑车来学校。",
+"distractors": [
+"你的自行车是新的还是旧的？",
+"王老师，好久不见了。"
+],
+"optLang": "han",
+"completedText": "我每天骑车来学校。 = Mỗi ngày tôi đạp xe đến trường.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #5"
+},
+{
+"id": "b14-s06",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Cái áo này hơi rộng.",
+"correctAnswer": "这件衣服有点儿大。",
+"distractors": [
+"我骑摩托车去学校。",
+"刚开学，有点儿忙。"
+],
+"optLang": "han",
+"completedText": "这件衣服有点儿大。 = Cái áo này hơi rộng.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #6"
+},
+{
+"id": "b14-s07",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi uống một chút nước.",
+"correctAnswer": "我喝点儿水。",
+"distractors": [
+"你今天去还是明天去？",
+"我饿了，我要吃饭。"
+],
+"optLang": "han",
+"completedText": "我喝点儿水。 = Tôi uống một chút nước.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #7"
+},
+{
+"id": "b14-s08",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi đói rồi, tôi muốn ăn cơm.",
+"correctAnswer": "我饿了，我要吃饭。",
+"distractors": [
+"田芳忽然看见了自己的自行车。",
+"我每天骑车来学校。"
+],
+"optLang": "han",
+"completedText": "我饿了，我要吃饭。 = Tôi đói rồi, tôi muốn ăn cơm.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #8"
+},
+{
+"id": "b14-s09",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bạn uống trà sữa hay uống nước ép trái cây?",
+"correctAnswer": "你喝奶茶还是喝水果汁？",
+"distractors": [
+"刚开学，有点儿忙。",
+"这辆自行车很好骑。"
+],
+"optLang": "han",
+"completedText": "你喝奶茶还是喝水果汁？ = Bạn uống trà sữa hay uống nước ép trái cây?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #9"
+},
+{
+"id": "b14-s10",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Xe đạp của bạn mới hay cũ?",
+"correctAnswer": "你的自行车是新的还是旧的？",
+"distractors": [
+"我饿了，我要吃饭。",
+"王老师，好久不见了。"
+],
+"optLang": "han",
+"completedText": "你的自行车是新的还是旧的？ = Xe đạp của bạn mới hay cũ?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #10"
+},
+{
+"id": "b14-s11",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi đi xe máy đến trường.",
+"correctAnswer": "我骑摩托车去学校。",
+"distractors": [
+"这辆自行车很好骑。",
+"你的车是什么颜色的？"
+],
+"optLang": "han",
+"completedText": "我骑摩托车去学校。 = Tôi đi xe máy đến trường.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #11"
+},
+{
+"id": "b14-s12",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Chiếc xe đạp này rất dễ đạp.",
+"correctAnswer": "这辆自行车很好骑。",
+"distractors": [
+"你买苹果还是买橘子？",
+"我饿了，我要吃饭。"
+],
+"optLang": "han",
+"completedText": "这辆自行车很好骑。 = Chiếc xe đạp này rất dễ đạp.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #12"
+},
+{
+"id": "b14-s13",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "À, xe của tôi ở đằng kia kìa.",
+"correctAnswer": "啊，我的车在那儿呢。",
+"distractors": [
+"这件衣服有点儿大。",
+"你喝奶茶还是喝水果汁？"
+],
+"optLang": "han",
+"completedText": "啊，我的车在那儿呢。 = À, xe của tôi ở đằng kia kìa.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #13"
+},
+{
+"id": "b14-s14",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Điền Phương bỗng nhìn thấy xe đạp của chính mình.",
+"correctAnswer": "田芳忽然看见了自己的自行车。",
+"distractors": [
+"这辆自行车很好骑。",
+"你的车是什么颜色的？"
+],
+"optLang": "han",
+"completedText": "田芳忽然看见了自己的自行车。 = Điền Phương bỗng nhìn thấy xe đạp của chính mình.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #14"
+},
+{
+"id": "b14-s15",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Xe của bạn màu gì?",
+"correctAnswer": "你的车是什么颜色的？",
+"distractors": [
+"你喝奶茶还是喝水果汁？",
+"这辆自行车很好骑。"
+],
+"optLang": "han",
+"completedText": "你的车是什么颜色的？ = Xe của bạn màu gì?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #15"
+},
+{
+"id": "b14-s16",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Xe của tôi màu xanh dương.",
+"correctAnswer": "我的车是蓝的。",
+"distractors": [
+"王老师，好久不见了。",
+"田芳忽然看见了自己的自行车。"
+],
+"optLang": "han",
+"completedText": "我的车是蓝的。 = Xe của tôi màu xanh dương.",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #16"
+},
+{
+"id": "b14-s17",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bạn mua táo hay mua quýt?",
+"correctAnswer": "你买苹果还是买橘子？",
+"distractors": [
+"我的车是蓝的。",
+"田芳忽然看见了自己的自行车。"
+],
+"optLang": "han",
+"completedText": "你买苹果还是买橘子？ = Bạn mua táo hay mua quýt?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #17"
+},
+{
+"id": "b14-s18",
+"lesson": 14,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Hôm nay bạn đi hay ngày mai đi?",
+"correctAnswer": "你今天去还是明天去？",
+"distractors": [
+"王老师，好久不见了。",
+"我饿了，我要吃饭。"
+],
+"optLang": "han",
+"completedText": "你今天去还是明天去？ = Hôm nay bạn đi hay ngày mai đi?",
+"source": "lessons/bai14.html TRANSLATE_SELFCHECK #18"
+},
+{
 "id": "b17-q01",
 "lesson": 17,
 "level": 2,

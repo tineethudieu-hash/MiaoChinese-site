@@ -63,6 +63,32 @@ b13-q20 LOẠI: 我爸爸看[报纸]。  (không chắc chỉ có 1 đáp án đ
 b13-q22 LOẠI: [厕所]在哪儿？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
 Bài 13: 15/22 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 13: thêm chondungcau=22, chonnghia=26, hinh=26, nghe=26
+b14-q01 LOẠI: 关经理，[您]好！  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q02 LOẠI: [最近]工作忙不忙？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q03 LOẠI: 我[刚]下课。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q04 LOẠI: 我[每天]骑车来学校。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q05 LOẠI: 这件衣服[有点儿]大。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q06 LOẠI: 我喝[点儿]水。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q07 LOẠI: 你[累]不累？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q08 LOẠI: 我[饿]了，我要吃饭。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q09 LOẠI: 我[渴]了，我要喝水。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q10 LOẠI: 今天有点儿[冷]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q11 LOẠI: 茶[还是]咖啡？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q12 LOẠI: 你的自行车是新的[还是]旧的？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q13 LOẠI: 我要一[杯]奶茶。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q14 LOẠI: 这是一[辆]汽车。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q15 LOẠI: 我[骑]摩托车去学校。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q16 LOẠI: 这辆自行车很[好看]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q17 LOẠI: 这辆自行车很[好骑]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q18 LOẠI: 请[开]门。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q19 LOẠI: 田芳[忽然]看见了自己的自行车。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q20 LOẠI: 我[送]你一本书。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q21 LOẠI: 你的车是什么[颜色]的？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q22 LOẠI: 这个包是[灰色]的。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q23 LOẠI: 我的雨伞是[粉红色]的。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b14-q24 LOẠI: 我喝茶，你[呢]？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+Bài 14: 0/24 câu điền khuyết/ngữ pháp/cụm từ dùng được
+Bài 14: thêm chondungcau=18, chonnghia=42, hinh=40, nghe=42
 Bài 17: 15/15 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 17: dưới 3 câu dịch → không có dạng "Chọn câu đúng"
 Bài 17: thêm chonnghia=18, hinh=18, nghe=18
