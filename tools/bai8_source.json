@@ -1,0 +1,167 @@
+{
+ "lesson": 8,
+ "title": "苹果一斤多少钱？ · Táo một cân bao nhiêu tiền?",
+ "level": 1,
+ "words": [
+  {
+   "cn": "商店",
+   "py": "shāngdiàn",
+   "vi": "cửa hàng"
+  },
+  {
+   "cn": "售货员",
+   "py": "shòuhuòyuán",
+   "vi": "nhân viên bán hàng"
+  },
+  {
+   "cn": "水果",
+   "py": "shuǐguǒ",
+   "vi": "hoa quả, trái cây"
+  },
+  {
+   "cn": "苹果",
+   "py": "píngguǒ",
+   "vi": "táo"
+  },
+  {
+   "cn": "橘子",
+   "py": "júzi",
+   "vi": "quýt, cam"
+  },
+  {
+   "cn": "葡萄",
+   "py": "pútao",
+   "vi": "nho"
+  },
+  {
+   "cn": "香蕉",
+   "py": "xiāngjiāo",
+   "vi": "chuối"
+  },
+  {
+   "cn": "梨子",
+   "py": "lízi",
+   "vi": "lê"
+  },
+  {
+   "cn": "桃子",
+   "py": "táozi",
+   "vi": "đào"
+  },
+  {
+   "cn": "草莓",
+   "py": "cǎoméi",
+   "vi": "dâu tây"
+  },
+  {
+   "cn": "西瓜",
+   "py": "xīguā",
+   "vi": "dưa hấu"
+  },
+  {
+   "cn": "牛油果",
+   "py": "niúyóuguǒ",
+   "vi": "bơ"
+  },
+  {
+   "cn": "榴莲",
+   "py": "liúlián",
+   "vi": "sầu riêng"
+  },
+  {
+   "cn": "买",
+   "py": "mǎi",
+   "vi": "mua"
+  },
+  {
+   "cn": "卖",
+   "py": "mài",
+   "vi": "bán"
+  },
+  {
+   "cn": "多",
+   "py": "duō",
+   "vi": "nhiều"
+  },
+  {
+   "cn": "少",
+   "py": "shǎo",
+   "vi": "ít"
+  },
+  {
+   "cn": "多少",
+   "py": "duōshao",
+   "vi": "bao nhiêu"
+  },
+  {
+   "cn": "斤",
+   "py": "jīn",
+   "vi": "cân (nửa ki-lô)"
+  },
+  {
+   "cn": "公斤",
+   "py": "gōngjīn",
+   "vi": "ki-lô-gam"
+  },
+  {
+   "cn": "钱",
+   "py": "qián",
+   "vi": "tiền"
+  },
+  {
+   "cn": "元/块",
+   "py": "yuán/kuài",
+   "vi": "đồng, tệ"
+  },
+  {
+   "cn": "角/毛",
+   "py": "jiǎo/máo",
+   "vi": "hào (1/10 đồng)"
+  },
+  {
+   "cn": "分",
+   "py": "fēn",
+   "vi": "xu (1/100 đồng)"
+  },
+  {
+   "cn": "贵",
+   "py": "guì",
+   "vi": "đắt"
+  },
+  {
+   "cn": "便宜",
+   "py": "piányi",
+   "vi": "rẻ"
+  },
+  {
+   "cn": "一共",
+   "py": "yígòng",
+   "vi": "tổng cộng"
+  },
+  {
+   "cn": "给",
+   "py": "gěi",
+   "vi": "đưa, cho"
+  },
+  {
+   "cn": "找",
+   "py": "zhǎo",
+   "vi": "thối lại (tiền)"
+  },
+  {
+   "cn": "别的",
+   "py": "bié de",
+   "vi": "cái khác, thứ khác"
+  },
+  {
+   "cn": "怎么样",
+   "py": "zěnmeyàng",
+   "vi": "thế nào, ra sao"
+  },
+  {
+   "cn": "吧",
+   "py": "ba",
+   "vi": "nhé, đi (đề nghị, thương lượng)"
+  }
+ ]
+}

@@ -8792,6 +8792,1750 @@ window.SLICE_BANK = [
 "source": "lessons/bai7.html TRANSLATE_SELFCHECK #17"
 },
 {
+"id": "b8-w01-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "商店",
+"correctAnswer": "cửa hàng",
+"distractors": [
+"bao nhiêu",
+"nhé, đi (đề nghị, thương lượng)"
+],
+"optLang": "vi",
+"completedText": "商店 = cửa hàng",
+"source": "lessons/bai8.html WORDS #1"
+},
+{
+"id": "b8-w01-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w01.jpg",
+"prompt": "",
+"correctAnswer": "商店",
+"distractors": [
+"少",
+"榴莲"
+],
+"optLang": "han",
+"completedText": "商店 (shāngdiàn) = cửa hàng",
+"source": "lessons/bai8.html WORDS #1"
+},
+{
+"id": "b8-w01-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "商店",
+"prompt": "",
+"correctAnswer": "商店",
+"distractors": [
+"少",
+"榴莲"
+],
+"optLang": "han",
+"completedText": "商店 (shāngdiàn) = cửa hàng",
+"source": "lessons/bai8.html WORDS #1"
+},
+{
+"id": "b8-w02-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "售货员",
+"correctAnswer": "nhân viên bán hàng",
+"distractors": [
+"táo",
+"đắt"
+],
+"optLang": "vi",
+"completedText": "售货员 = nhân viên bán hàng",
+"source": "lessons/bai8.html WORDS #2"
+},
+{
+"id": "b8-w02-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w02.jpg",
+"prompt": "",
+"correctAnswer": "售货员",
+"distractors": [
+"一共",
+"吧"
+],
+"optLang": "han",
+"completedText": "售货员 (shòuhuòyuán) = nhân viên bán hàng",
+"source": "lessons/bai8.html WORDS #2"
+},
+{
+"id": "b8-w02-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "售货员",
+"prompt": "",
+"correctAnswer": "售货员",
+"distractors": [
+"一共",
+"吧"
+],
+"optLang": "han",
+"completedText": "售货员 (shòuhuòyuán) = nhân viên bán hàng",
+"source": "lessons/bai8.html WORDS #2"
+},
+{
+"id": "b8-w03-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "水果",
+"correctAnswer": "hoa quả, trái cây",
+"distractors": [
+"quýt, cam",
+"nhân viên bán hàng"
+],
+"optLang": "vi",
+"completedText": "水果 = hoa quả, trái cây",
+"source": "lessons/bai8.html WORDS #3"
+},
+{
+"id": "b8-w03-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w03.jpg",
+"prompt": "",
+"correctAnswer": "水果",
+"distractors": [
+"多",
+"别的"
+],
+"optLang": "han",
+"completedText": "水果 (shuǐguǒ) = hoa quả, trái cây",
+"source": "lessons/bai8.html WORDS #3"
+},
+{
+"id": "b8-w03-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "水果",
+"prompt": "",
+"correctAnswer": "水果",
+"distractors": [
+"多",
+"别的"
+],
+"optLang": "han",
+"completedText": "水果 (shuǐguǒ) = hoa quả, trái cây",
+"source": "lessons/bai8.html WORDS #3"
+},
+{
+"id": "b8-w04-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "苹果",
+"correctAnswer": "táo",
+"distractors": [
+"quýt, cam",
+"ki-lô-gam"
+],
+"optLang": "vi",
+"completedText": "苹果 = táo",
+"source": "lessons/bai8.html WORDS #4"
+},
+{
+"id": "b8-w04-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w04.jpg",
+"prompt": "",
+"correctAnswer": "苹果",
+"distractors": [
+"角/毛",
+"商店"
+],
+"optLang": "han",
+"completedText": "苹果 (píngguǒ) = táo",
+"source": "lessons/bai8.html WORDS #4"
+},
+{
+"id": "b8-w04-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "苹果",
+"prompt": "",
+"correctAnswer": "苹果",
+"distractors": [
+"角/毛",
+"商店"
+],
+"optLang": "han",
+"completedText": "苹果 (píngguǒ) = táo",
+"source": "lessons/bai8.html WORDS #4"
+},
+{
+"id": "b8-w05-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "橘子",
+"correctAnswer": "quýt, cam",
+"distractors": [
+"cân (nửa ki-lô)",
+"tổng cộng"
+],
+"optLang": "vi",
+"completedText": "橘子 = quýt, cam",
+"source": "lessons/bai8.html WORDS #5"
+},
+{
+"id": "b8-w05-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w05.jpg",
+"prompt": "",
+"correctAnswer": "橘子",
+"distractors": [
+"元/块",
+"公斤"
+],
+"optLang": "han",
+"completedText": "橘子 (júzi) = quýt, cam",
+"source": "lessons/bai8.html WORDS #5"
+},
+{
+"id": "b8-w05-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "橘子",
+"prompt": "",
+"correctAnswer": "橘子",
+"distractors": [
+"元/块",
+"公斤"
+],
+"optLang": "han",
+"completedText": "橘子 (júzi) = quýt, cam",
+"source": "lessons/bai8.html WORDS #5"
+},
+{
+"id": "b8-w06-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "葡萄",
+"correctAnswer": "nho",
+"distractors": [
+"đào",
+"ít"
+],
+"optLang": "vi",
+"completedText": "葡萄 = nho",
+"source": "lessons/bai8.html WORDS #6"
+},
+{
+"id": "b8-w06-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w06.jpg",
+"prompt": "",
+"correctAnswer": "葡萄",
+"distractors": [
+"多",
+"找"
+],
+"optLang": "han",
+"completedText": "葡萄 (pútao) = nho",
+"source": "lessons/bai8.html WORDS #6"
+},
+{
+"id": "b8-w06-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "葡萄",
+"prompt": "",
+"correctAnswer": "葡萄",
+"distractors": [
+"多",
+"找"
+],
+"optLang": "han",
+"completedText": "葡萄 (pútao) = nho",
+"source": "lessons/bai8.html WORDS #6"
+},
+{
+"id": "b8-w07-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "香蕉",
+"correctAnswer": "chuối",
+"distractors": [
+"nhân viên bán hàng",
+"lê"
+],
+"optLang": "vi",
+"completedText": "香蕉 = chuối",
+"source": "lessons/bai8.html WORDS #7"
+},
+{
+"id": "b8-w07-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w07.jpg",
+"prompt": "",
+"correctAnswer": "香蕉",
+"distractors": [
+"多",
+"卖"
+],
+"optLang": "han",
+"completedText": "香蕉 (xiāngjiāo) = chuối",
+"source": "lessons/bai8.html WORDS #7"
+},
+{
+"id": "b8-w07-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "香蕉",
+"prompt": "",
+"correctAnswer": "香蕉",
+"distractors": [
+"多",
+"卖"
+],
+"optLang": "han",
+"completedText": "香蕉 (xiāngjiāo) = chuối",
+"source": "lessons/bai8.html WORDS #7"
+},
+{
+"id": "b8-w08-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "梨子",
+"correctAnswer": "lê",
+"distractors": [
+"đào",
+"mua"
+],
+"optLang": "vi",
+"completedText": "梨子 = lê",
+"source": "lessons/bai8.html WORDS #8"
+},
+{
+"id": "b8-w08-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w08.jpg",
+"prompt": "",
+"correctAnswer": "梨子",
+"distractors": [
+"角/毛",
+"卖"
+],
+"optLang": "han",
+"completedText": "梨子 (lízi) = lê",
+"source": "lessons/bai8.html WORDS #8"
+},
+{
+"id": "b8-w08-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "梨子",
+"prompt": "",
+"correctAnswer": "梨子",
+"distractors": [
+"角/毛",
+"卖"
+],
+"optLang": "han",
+"completedText": "梨子 (lízi) = lê",
+"source": "lessons/bai8.html WORDS #8"
+},
+{
+"id": "b8-w09-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "桃子",
+"correctAnswer": "đào",
+"distractors": [
+"thối lại (tiền)",
+"táo"
+],
+"optLang": "vi",
+"completedText": "桃子 = đào",
+"source": "lessons/bai8.html WORDS #9"
+},
+{
+"id": "b8-w09-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w09.jpg",
+"prompt": "",
+"correctAnswer": "桃子",
+"distractors": [
+"多",
+"斤"
+],
+"optLang": "han",
+"completedText": "桃子 (táozi) = đào",
+"source": "lessons/bai8.html WORDS #9"
+},
+{
+"id": "b8-w09-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "桃子",
+"prompt": "",
+"correctAnswer": "桃子",
+"distractors": [
+"多",
+"斤"
+],
+"optLang": "han",
+"completedText": "桃子 (táozi) = đào",
+"source": "lessons/bai8.html WORDS #9"
+},
+{
+"id": "b8-w10-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "草莓",
+"correctAnswer": "dâu tây",
+"distractors": [
+"sầu riêng",
+"lê"
+],
+"optLang": "vi",
+"completedText": "草莓 = dâu tây",
+"source": "lessons/bai8.html WORDS #10"
+},
+{
+"id": "b8-w10-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w10.jpg",
+"prompt": "",
+"correctAnswer": "草莓",
+"distractors": [
+"斤",
+"卖"
+],
+"optLang": "han",
+"completedText": "草莓 (cǎoméi) = dâu tây",
+"source": "lessons/bai8.html WORDS #10"
+},
+{
+"id": "b8-w10-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "草莓",
+"prompt": "",
+"correctAnswer": "草莓",
+"distractors": [
+"斤",
+"卖"
+],
+"optLang": "han",
+"completedText": "草莓 (cǎoméi) = dâu tây",
+"source": "lessons/bai8.html WORDS #10"
+},
+{
+"id": "b8-w11-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "西瓜",
+"correctAnswer": "dưa hấu",
+"distractors": [
+"nhiều",
+"đắt"
+],
+"optLang": "vi",
+"completedText": "西瓜 = dưa hấu",
+"source": "lessons/bai8.html WORDS #11"
+},
+{
+"id": "b8-w11-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w11.jpg",
+"prompt": "",
+"correctAnswer": "西瓜",
+"distractors": [
+"便宜",
+"钱"
+],
+"optLang": "han",
+"completedText": "西瓜 (xīguā) = dưa hấu",
+"source": "lessons/bai8.html WORDS #11"
+},
+{
+"id": "b8-w11-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "西瓜",
+"prompt": "",
+"correctAnswer": "西瓜",
+"distractors": [
+"便宜",
+"钱"
+],
+"optLang": "han",
+"completedText": "西瓜 (xīguā) = dưa hấu",
+"source": "lessons/bai8.html WORDS #11"
+},
+{
+"id": "b8-w12-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "牛油果",
+"correctAnswer": "bơ",
+"distractors": [
+"dưa hấu",
+"rẻ"
+],
+"optLang": "vi",
+"completedText": "牛油果 = bơ",
+"source": "lessons/bai8.html WORDS #12"
+},
+{
+"id": "b8-w12-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w12.jpg",
+"prompt": "",
+"correctAnswer": "牛油果",
+"distractors": [
+"多",
+"便宜"
+],
+"optLang": "han",
+"completedText": "牛油果 (niúyóuguǒ) = bơ",
+"source": "lessons/bai8.html WORDS #12"
+},
+{
+"id": "b8-w12-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "牛油果",
+"prompt": "",
+"correctAnswer": "牛油果",
+"distractors": [
+"多",
+"便宜"
+],
+"optLang": "han",
+"completedText": "牛油果 (niúyóuguǒ) = bơ",
+"source": "lessons/bai8.html WORDS #12"
+},
+{
+"id": "b8-w13-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "榴莲",
+"correctAnswer": "sầu riêng",
+"distractors": [
+"bơ",
+"nhiều"
+],
+"optLang": "vi",
+"completedText": "榴莲 = sầu riêng",
+"source": "lessons/bai8.html WORDS #13"
+},
+{
+"id": "b8-w13-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w13.jpg",
+"prompt": "",
+"correctAnswer": "榴莲",
+"distractors": [
+"别的",
+"元/块"
+],
+"optLang": "han",
+"completedText": "榴莲 (liúlián) = sầu riêng",
+"source": "lessons/bai8.html WORDS #13"
+},
+{
+"id": "b8-w13-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "榴莲",
+"prompt": "",
+"correctAnswer": "榴莲",
+"distractors": [
+"别的",
+"元/块"
+],
+"optLang": "han",
+"completedText": "榴莲 (liúlián) = sầu riêng",
+"source": "lessons/bai8.html WORDS #13"
+},
+{
+"id": "b8-w14-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "买",
+"correctAnswer": "mua",
+"distractors": [
+"hào (1/10 đồng)",
+"bán"
+],
+"optLang": "vi",
+"completedText": "买 = mua",
+"source": "lessons/bai8.html WORDS #14"
+},
+{
+"id": "b8-w14-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w14.jpg",
+"prompt": "",
+"correctAnswer": "买",
+"distractors": [
+"分",
+"吧"
+],
+"optLang": "han",
+"completedText": "买 (mǎi) = mua",
+"source": "lessons/bai8.html WORDS #14"
+},
+{
+"id": "b8-w14-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "买",
+"prompt": "",
+"correctAnswer": "买",
+"distractors": [
+"分",
+"吧"
+],
+"optLang": "han",
+"completedText": "买 (mǎi) = mua",
+"source": "lessons/bai8.html WORDS #14"
+},
+{
+"id": "b8-w15-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "卖",
+"correctAnswer": "bán",
+"distractors": [
+"nhé, đi (đề nghị, thương lượng)",
+"sầu riêng"
+],
+"optLang": "vi",
+"completedText": "卖 = bán",
+"source": "lessons/bai8.html WORDS #15"
+},
+{
+"id": "b8-w15-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w15.jpg",
+"prompt": "",
+"correctAnswer": "卖",
+"distractors": [
+"钱",
+"牛油果"
+],
+"optLang": "han",
+"completedText": "卖 (mài) = bán",
+"source": "lessons/bai8.html WORDS #15"
+},
+{
+"id": "b8-w15-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "卖",
+"prompt": "",
+"correctAnswer": "卖",
+"distractors": [
+"钱",
+"牛油果"
+],
+"optLang": "han",
+"completedText": "卖 (mài) = bán",
+"source": "lessons/bai8.html WORDS #15"
+},
+{
+"id": "b8-w16-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "多",
+"correctAnswer": "nhiều",
+"distractors": [
+"mua",
+"rẻ"
+],
+"optLang": "vi",
+"completedText": "多 = nhiều",
+"source": "lessons/bai8.html WORDS #16"
+},
+{
+"id": "b8-w16-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w16.jpg",
+"prompt": "",
+"correctAnswer": "多",
+"distractors": [
+"牛油果",
+"售货员"
+],
+"optLang": "han",
+"completedText": "多 (duō) = nhiều",
+"source": "lessons/bai8.html WORDS #16"
+},
+{
+"id": "b8-w16-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "多",
+"prompt": "",
+"correctAnswer": "多",
+"distractors": [
+"牛油果",
+"售货员"
+],
+"optLang": "han",
+"completedText": "多 (duō) = nhiều",
+"source": "lessons/bai8.html WORDS #16"
+},
+{
+"id": "b8-w17-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "少",
+"correctAnswer": "ít",
+"distractors": [
+"cân (nửa ki-lô)",
+"bao nhiêu"
+],
+"optLang": "vi",
+"completedText": "少 = ít",
+"source": "lessons/bai8.html WORDS #17"
+},
+{
+"id": "b8-w17-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w17.jpg",
+"prompt": "",
+"correctAnswer": "少",
+"distractors": [
+"梨子",
+"斤"
+],
+"optLang": "han",
+"completedText": "少 (shǎo) = ít",
+"source": "lessons/bai8.html WORDS #17"
+},
+{
+"id": "b8-w17-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "少",
+"prompt": "",
+"correctAnswer": "少",
+"distractors": [
+"梨子",
+"斤"
+],
+"optLang": "han",
+"completedText": "少 (shǎo) = ít",
+"source": "lessons/bai8.html WORDS #17"
+},
+{
+"id": "b8-w18-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "多少",
+"correctAnswer": "bao nhiêu",
+"distractors": [
+"quýt, cam",
+"dâu tây"
+],
+"optLang": "vi",
+"completedText": "多少 = bao nhiêu",
+"source": "lessons/bai8.html WORDS #18"
+},
+{
+"id": "b8-w18-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w18.jpg",
+"prompt": "",
+"correctAnswer": "多少",
+"distractors": [
+"售货员",
+"梨子"
+],
+"optLang": "han",
+"completedText": "多少 (duōshao) = bao nhiêu",
+"source": "lessons/bai8.html WORDS #18"
+},
+{
+"id": "b8-w18-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "多少",
+"prompt": "",
+"correctAnswer": "多少",
+"distractors": [
+"售货员",
+"梨子"
+],
+"optLang": "han",
+"completedText": "多少 (duōshao) = bao nhiêu",
+"source": "lessons/bai8.html WORDS #18"
+},
+{
+"id": "b8-w19-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "斤",
+"correctAnswer": "cân (nửa ki-lô)",
+"distractors": [
+"nhiều",
+"đào"
+],
+"optLang": "vi",
+"completedText": "斤 = cân (nửa ki-lô)",
+"source": "lessons/bai8.html WORDS #19"
+},
+{
+"id": "b8-w19-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w19.jpg",
+"prompt": "",
+"correctAnswer": "斤",
+"distractors": [
+"西瓜",
+"卖"
+],
+"optLang": "han",
+"completedText": "斤 (jīn) = cân (nửa ki-lô)",
+"source": "lessons/bai8.html WORDS #19"
+},
+{
+"id": "b8-w19-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "斤",
+"prompt": "",
+"correctAnswer": "斤",
+"distractors": [
+"西瓜",
+"卖"
+],
+"optLang": "han",
+"completedText": "斤 (jīn) = cân (nửa ki-lô)",
+"source": "lessons/bai8.html WORDS #19"
+},
+{
+"id": "b8-w20-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "公斤",
+"correctAnswer": "ki-lô-gam",
+"distractors": [
+"rẻ",
+"hào (1/10 đồng)"
+],
+"optLang": "vi",
+"completedText": "公斤 = ki-lô-gam",
+"source": "lessons/bai8.html WORDS #20"
+},
+{
+"id": "b8-w20-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w20.jpg",
+"prompt": "",
+"correctAnswer": "公斤",
+"distractors": [
+"多",
+"卖"
+],
+"optLang": "han",
+"completedText": "公斤 (gōngjīn) = ki-lô-gam",
+"source": "lessons/bai8.html WORDS #20"
+},
+{
+"id": "b8-w20-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "公斤",
+"prompt": "",
+"correctAnswer": "公斤",
+"distractors": [
+"多",
+"卖"
+],
+"optLang": "han",
+"completedText": "公斤 (gōngjīn) = ki-lô-gam",
+"source": "lessons/bai8.html WORDS #20"
+},
+{
+"id": "b8-w21-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "钱",
+"correctAnswer": "tiền",
+"distractors": [
+"lê",
+"bao nhiêu"
+],
+"optLang": "vi",
+"completedText": "钱 = tiền",
+"source": "lessons/bai8.html WORDS #21"
+},
+{
+"id": "b8-w21-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w21.jpg",
+"prompt": "",
+"correctAnswer": "钱",
+"distractors": [
+"元/块",
+"怎么样"
+],
+"optLang": "han",
+"completedText": "钱 (qián) = tiền",
+"source": "lessons/bai8.html WORDS #21"
+},
+{
+"id": "b8-w21-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "钱",
+"prompt": "",
+"correctAnswer": "钱",
+"distractors": [
+"元/块",
+"怎么样"
+],
+"optLang": "han",
+"completedText": "钱 (qián) = tiền",
+"source": "lessons/bai8.html WORDS #21"
+},
+{
+"id": "b8-w22-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "元/块",
+"correctAnswer": "đồng, tệ",
+"distractors": [
+"nhân viên bán hàng",
+"cái khác, thứ khác"
+],
+"optLang": "vi",
+"completedText": "元/块 = đồng, tệ",
+"source": "lessons/bai8.html WORDS #22"
+},
+{
+"id": "b8-w22-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w22.jpg",
+"prompt": "",
+"correctAnswer": "元/块",
+"distractors": [
+"给",
+"找"
+],
+"optLang": "han",
+"completedText": "元/块 (yuán/kuài) = đồng, tệ",
+"source": "lessons/bai8.html WORDS #22"
+},
+{
+"id": "b8-w22-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "元/块",
+"prompt": "",
+"correctAnswer": "元/块",
+"distractors": [
+"给",
+"找"
+],
+"optLang": "han",
+"completedText": "元/块 (yuán/kuài) = đồng, tệ",
+"source": "lessons/bai8.html WORDS #22"
+},
+{
+"id": "b8-w23-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "角/毛",
+"correctAnswer": "hào (1/10 đồng)",
+"distractors": [
+"táo",
+"bao nhiêu"
+],
+"optLang": "vi",
+"completedText": "角/毛 = hào (1/10 đồng)",
+"source": "lessons/bai8.html WORDS #23"
+},
+{
+"id": "b8-w23-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w23.jpg",
+"prompt": "",
+"correctAnswer": "角/毛",
+"distractors": [
+"别的",
+"多"
+],
+"optLang": "han",
+"completedText": "角/毛 (jiǎo/máo) = hào (1/10 đồng)",
+"source": "lessons/bai8.html WORDS #23"
+},
+{
+"id": "b8-w23-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "角/毛",
+"prompt": "",
+"correctAnswer": "角/毛",
+"distractors": [
+"别的",
+"多"
+],
+"optLang": "han",
+"completedText": "角/毛 (jiǎo/máo) = hào (1/10 đồng)",
+"source": "lessons/bai8.html WORDS #23"
+},
+{
+"id": "b8-w24-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "分",
+"correctAnswer": "xu (1/100 đồng)",
+"distractors": [
+"đào",
+"nhân viên bán hàng"
+],
+"optLang": "vi",
+"completedText": "分 = xu (1/100 đồng)",
+"source": "lessons/bai8.html WORDS #24"
+},
+{
+"id": "b8-w24-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w24.jpg",
+"prompt": "",
+"correctAnswer": "分",
+"distractors": [
+"水果",
+"橘子"
+],
+"optLang": "han",
+"completedText": "分 (fēn) = xu (1/100 đồng)",
+"source": "lessons/bai8.html WORDS #24"
+},
+{
+"id": "b8-w24-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "分",
+"prompt": "",
+"correctAnswer": "分",
+"distractors": [
+"水果",
+"橘子"
+],
+"optLang": "han",
+"completedText": "分 (fēn) = xu (1/100 đồng)",
+"source": "lessons/bai8.html WORDS #24"
+},
+{
+"id": "b8-w25-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "贵",
+"correctAnswer": "đắt",
+"distractors": [
+"nhân viên bán hàng",
+"ít"
+],
+"optLang": "vi",
+"completedText": "贵 = đắt",
+"source": "lessons/bai8.html WORDS #25"
+},
+{
+"id": "b8-w25-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w25.jpg",
+"prompt": "",
+"correctAnswer": "贵",
+"distractors": [
+"葡萄",
+"多少"
+],
+"optLang": "han",
+"completedText": "贵 (guì) = đắt",
+"source": "lessons/bai8.html WORDS #25"
+},
+{
+"id": "b8-w25-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "贵",
+"prompt": "",
+"correctAnswer": "贵",
+"distractors": [
+"葡萄",
+"多少"
+],
+"optLang": "han",
+"completedText": "贵 (guì) = đắt",
+"source": "lessons/bai8.html WORDS #25"
+},
+{
+"id": "b8-w26-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "便宜",
+"correctAnswer": "rẻ",
+"distractors": [
+"mua",
+"nhé, đi (đề nghị, thương lượng)"
+],
+"optLang": "vi",
+"completedText": "便宜 = rẻ",
+"source": "lessons/bai8.html WORDS #26"
+},
+{
+"id": "b8-w26-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w26.jpg",
+"prompt": "",
+"correctAnswer": "便宜",
+"distractors": [
+"角/毛",
+"牛油果"
+],
+"optLang": "han",
+"completedText": "便宜 (piányi) = rẻ",
+"source": "lessons/bai8.html WORDS #26"
+},
+{
+"id": "b8-w26-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "便宜",
+"prompt": "",
+"correctAnswer": "便宜",
+"distractors": [
+"角/毛",
+"牛油果"
+],
+"optLang": "han",
+"completedText": "便宜 (piányi) = rẻ",
+"source": "lessons/bai8.html WORDS #26"
+},
+{
+"id": "b8-w27-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "一共",
+"correctAnswer": "tổng cộng",
+"distractors": [
+"lê",
+"xu (1/100 đồng)"
+],
+"optLang": "vi",
+"completedText": "一共 = tổng cộng",
+"source": "lessons/bai8.html WORDS #27"
+},
+{
+"id": "b8-w27-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w27.jpg",
+"prompt": "",
+"correctAnswer": "一共",
+"distractors": [
+"别的",
+"便宜"
+],
+"optLang": "han",
+"completedText": "一共 (yígòng) = tổng cộng",
+"source": "lessons/bai8.html WORDS #27"
+},
+{
+"id": "b8-w27-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "一共",
+"prompt": "",
+"correctAnswer": "一共",
+"distractors": [
+"别的",
+"便宜"
+],
+"optLang": "han",
+"completedText": "一共 (yígòng) = tổng cộng",
+"source": "lessons/bai8.html WORDS #27"
+},
+{
+"id": "b8-w28-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "给",
+"correctAnswer": "đưa, cho",
+"distractors": [
+"ít",
+"dâu tây"
+],
+"optLang": "vi",
+"completedText": "给 = đưa, cho",
+"source": "lessons/bai8.html WORDS #28"
+},
+{
+"id": "b8-w28-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w28.jpg",
+"prompt": "",
+"correctAnswer": "给",
+"distractors": [
+"分",
+"苹果"
+],
+"optLang": "han",
+"completedText": "给 (gěi) = đưa, cho",
+"source": "lessons/bai8.html WORDS #28"
+},
+{
+"id": "b8-w28-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "给",
+"prompt": "",
+"correctAnswer": "给",
+"distractors": [
+"分",
+"苹果"
+],
+"optLang": "han",
+"completedText": "给 (gěi) = đưa, cho",
+"source": "lessons/bai8.html WORDS #28"
+},
+{
+"id": "b8-w29-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "找",
+"correctAnswer": "thối lại (tiền)",
+"distractors": [
+"nho",
+"rẻ"
+],
+"optLang": "vi",
+"completedText": "找 = thối lại (tiền)",
+"source": "lessons/bai8.html WORDS #29"
+},
+{
+"id": "b8-w29-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w29.jpg",
+"prompt": "",
+"correctAnswer": "找",
+"distractors": [
+"怎么样",
+"西瓜"
+],
+"optLang": "han",
+"completedText": "找 (zhǎo) = thối lại (tiền)",
+"source": "lessons/bai8.html WORDS #29"
+},
+{
+"id": "b8-w29-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "找",
+"prompt": "",
+"correctAnswer": "找",
+"distractors": [
+"怎么样",
+"西瓜"
+],
+"optLang": "han",
+"completedText": "找 (zhǎo) = thối lại (tiền)",
+"source": "lessons/bai8.html WORDS #29"
+},
+{
+"id": "b8-w30-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "别的",
+"correctAnswer": "cái khác, thứ khác",
+"distractors": [
+"chuối",
+"mua"
+],
+"optLang": "vi",
+"completedText": "别的 = cái khác, thứ khác",
+"source": "lessons/bai8.html WORDS #30"
+},
+{
+"id": "b8-w30-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w30.jpg",
+"prompt": "",
+"correctAnswer": "别的",
+"distractors": [
+"水果",
+"商店"
+],
+"optLang": "han",
+"completedText": "别的 (bié de) = cái khác, thứ khác",
+"source": "lessons/bai8.html WORDS #30"
+},
+{
+"id": "b8-w30-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "别的",
+"prompt": "",
+"correctAnswer": "别的",
+"distractors": [
+"水果",
+"商店"
+],
+"optLang": "han",
+"completedText": "别的 (bié de) = cái khác, thứ khác",
+"source": "lessons/bai8.html WORDS #30"
+},
+{
+"id": "b8-w31-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "怎么样",
+"correctAnswer": "thế nào, ra sao",
+"distractors": [
+"bơ",
+"tiền"
+],
+"optLang": "vi",
+"completedText": "怎么样 = thế nào, ra sao",
+"source": "lessons/bai8.html WORDS #31"
+},
+{
+"id": "b8-w31-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w31.jpg",
+"prompt": "",
+"correctAnswer": "怎么样",
+"distractors": [
+"元/块",
+"角/毛"
+],
+"optLang": "han",
+"completedText": "怎么样 (zěnmeyàng) = thế nào, ra sao",
+"source": "lessons/bai8.html WORDS #31"
+},
+{
+"id": "b8-w31-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "怎么样",
+"prompt": "",
+"correctAnswer": "怎么样",
+"distractors": [
+"元/块",
+"角/毛"
+],
+"optLang": "han",
+"completedText": "怎么样 (zěnmeyàng) = thế nào, ra sao",
+"source": "lessons/bai8.html WORDS #31"
+},
+{
+"id": "b8-w32-m",
+"lesson": 8,
+"level": 1,
+"type": "chonnghia",
+"prompt": "吧",
+"correctAnswer": "nhé, đi (đề nghị, thương lượng)",
+"distractors": [
+"đưa, cho",
+"bao nhiêu"
+],
+"optLang": "vi",
+"completedText": "吧 = nhé, đi (đề nghị, thương lượng)",
+"source": "lessons/bai8.html WORDS #32"
+},
+{
+"id": "b8-w32-h",
+"lesson": 8,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai8/w32.jpg",
+"prompt": "",
+"correctAnswer": "吧",
+"distractors": [
+"给",
+"橘子"
+],
+"optLang": "han",
+"completedText": "吧 (ba) = nhé, đi (đề nghị, thương lượng)",
+"source": "lessons/bai8.html WORDS #32"
+},
+{
+"id": "b8-w32-n",
+"lesson": 8,
+"level": 1,
+"type": "nghe",
+"audio": "吧",
+"prompt": "",
+"correctAnswer": "吧",
+"distractors": [
+"给",
+"橘子"
+],
+"optLang": "han",
+"completedText": "吧 (ba) = nhé, đi (đề nghị, thương lượng)",
+"source": "lessons/bai8.html WORDS #32"
+},
+{
+"id": "b8-s01",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Anh ấy làm nhân viên bán hàng ở hiệu sách.",
+"correctAnswer": "他在书店做售货员。",
+"distractors": [
+"葡萄一斤多少钱？",
+"找您三十四块。"
+],
+"optLang": "han",
+"completedText": "他在书店做售货员。 = Anh ấy làm nhân viên bán hàng ở hiệu sách.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #1"
+},
+{
+"id": "b8-s02",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Nho một cân bao nhiêu tiền?",
+"correctAnswer": "葡萄一斤多少钱？",
+"distractors": [
+"太贵了，两块五吧。",
+"我买五斤。"
+],
+"optLang": "han",
+"completedText": "葡萄一斤多少钱？ = Nho một cân bao nhiêu tiền?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #2"
+},
+{
+"id": "b8-s03",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Chuối một cân ba tệ rưỡi.",
+"correctAnswer": "香蕉一斤三块五。",
+"distractors": [
+"榴莲太贵了！",
+"橘子怎么卖？"
+],
+"optLang": "han",
+"completedText": "香蕉一斤三块五。 = Chuối một cân ba tệ rưỡi.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #3"
+},
+{
+"id": "b8-s04",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Sầu riêng đắt quá!",
+"correctAnswer": "榴莲太贵了！",
+"distractors": [
+"我买三斤苹果。",
+"苹果多少钱一斤？"
+],
+"optLang": "han",
+"completedText": "榴莲太贵了！ = Sầu riêng đắt quá!",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #4"
+},
+{
+"id": "b8-s05",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi mua năm cân.",
+"correctAnswer": "我买五斤。",
+"distractors": [
+"找您三十四块。",
+"太贵了，两块五吧。"
+],
+"optLang": "han",
+"completedText": "我买五斤。 = Tôi mua năm cân.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #5"
+},
+{
+"id": "b8-s06",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Hai cân là một ki-lô-gam.",
+"correctAnswer": "两斤是一公斤。",
+"distractors": [
+"还要别的吗？",
+"太贵了，两块五吧。"
+],
+"optLang": "han",
+"completedText": "两斤是一公斤。 = Hai cân là một ki-lô-gam.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #6"
+},
+{
+"id": "b8-s07",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Táo bao nhiêu tiền một cân?",
+"correctAnswer": "苹果多少钱一斤？",
+"distractors": [
+"还要别的吗？",
+"两块五吧。"
+],
+"optLang": "han",
+"completedText": "苹果多少钱一斤？ = Táo bao nhiêu tiền một cân?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #7"
+},
+{
+"id": "b8-s08",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Thối lại cho ông/bà ba mươi bốn tệ.",
+"correctAnswer": "找您三十四块。",
+"distractors": [
+"橘子怎么卖？",
+"我买五斤。"
+],
+"optLang": "han",
+"completedText": "找您三十四块。 = Thối lại cho ông/bà ba mươi bốn tệ.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #8"
+},
+{
+"id": "b8-s09",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tổng cộng bao nhiêu tiền?",
+"correctAnswer": "一共多少钱？",
+"distractors": [
+"他在书店做售货员。",
+"太贵了，两块五吧。"
+],
+"optLang": "han",
+"completedText": "一共多少钱？ = Tổng cộng bao nhiêu tiền?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #9"
+},
+{
+"id": "b8-s10",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Còn cần thứ khác không?",
+"correctAnswer": "还要别的吗？",
+"distractors": [
+"你要几斤？",
+"我买三斤苹果。"
+],
+"optLang": "han",
+"completedText": "还要别的吗？ = Còn cần thứ khác không?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #10"
+},
+{
+"id": "b8-s11",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Hai tệ rưỡi nhé.",
+"correctAnswer": "两块五吧。",
+"distractors": [
+"两斤是一公斤。",
+"我买五斤。"
+],
+"optLang": "han",
+"completedText": "两块五吧。 = Hai tệ rưỡi nhé.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #11"
+},
+{
+"id": "b8-s12",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Bạn muốn mấy cân?",
+"correctAnswer": "你要几斤？",
+"distractors": [
+"太贵了，两块五吧。",
+"橘子怎么卖？"
+],
+"optLang": "han",
+"completedText": "你要几斤？ = Bạn muốn mấy cân?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #12"
+},
+{
+"id": "b8-s13",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Đắt quá, hai tệ rưỡi nhé.",
+"correctAnswer": "太贵了，两块五吧。",
+"distractors": [
+"榴莲太贵了！",
+"找您三十四块。"
+],
+"optLang": "han",
+"completedText": "太贵了，两块五吧。 = Đắt quá, hai tệ rưỡi nhé.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #13"
+},
+{
+"id": "b8-s14",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Quả táo này thế nào?",
+"correctAnswer": "这个苹果怎么样？",
+"distractors": [
+"太贵了，两块五吧。",
+"榴莲太贵了！"
+],
+"optLang": "han",
+"completedText": "这个苹果怎么样？ = Quả táo này thế nào?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #14"
+},
+{
+"id": "b8-s15",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Quýt bán thế nào?",
+"correctAnswer": "橘子怎么卖？",
+"distractors": [
+"一共多少钱？",
+"你要几斤？"
+],
+"optLang": "han",
+"completedText": "橘子怎么卖？ = Quýt bán thế nào?",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #15"
+},
+{
+"id": "b8-s16",
+"lesson": 8,
+"level": 1,
+"type": "chondungcau",
+"prompt": "Tôi mua ba cân táo.",
+"correctAnswer": "我买三斤苹果。",
+"distractors": [
+"香蕉一斤三块五。",
+"这个苹果怎么样？"
+],
+"optLang": "han",
+"completedText": "我买三斤苹果。 = Tôi mua ba cân táo.",
+"source": "lessons/bai8.html TRANSLATE_SELFCHECK #16"
+},
+{
 "id": "b9-q01",
 "lesson": 9,
 "level": 1,

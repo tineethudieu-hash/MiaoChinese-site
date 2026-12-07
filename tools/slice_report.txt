@@ -34,6 +34,31 @@ Bài 6: 17/17 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 6: thêm chondungcau=17, chonnghia=17, hinh=17, nghe=17
 Bài 7: 17/17 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 7: thêm chondungcau=17, chonnghia=20, hinh=19, nghe=20
+b8-q01 LOẠI: 苹果一斤[多少]钱？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q02 LOẠI: 我买五[斤]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q03 LOẠI: 我要买[水果]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q04 LOẠI: 葡萄一斤[多少钱]？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q05 LOẠI: 草莓很[贵]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q06 LOẠI: 西瓜[怎么]卖？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q07 LOẠI: 太贵[了]！  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q08 LOẠI: 两斤是一[公斤]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q09 LOẠI: 我买[两]斤苹果。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q10 LOẠI: 你要[几]斤？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q11 LOẠI: [一共]多少钱？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q12 LOẠI: [给]你钱。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q13 LOẠI: [找]您三十四块。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q14 LOẠI: 还要[别的]吗？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q15 LOẠI: 太贵了，两块五[吧]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q16 LOẠI: 这个[商店]很大。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q17 LOẠI: 我有很[多]钱。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q18 LOẠI: 这个苹果很[便宜]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q19 LOẠI: 我妈妈是[售货员]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q20 LOẠI: 一块是十[毛]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q21 LOẠI: 他[卖]水果。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q22 LOẠI: 这个苹果[怎么样]？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+b8-q23 LOẠI: 我要买一[斤]橘子。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
+Bài 8: 0/23 câu điền khuyết/ngữ pháp/cụm từ dùng được
+Bài 8: thêm chondungcau=16, chonnghia=32, hinh=32, nghe=32
 b9-q04 LOẠI: 姐姐，我要[换钱]。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
 Bài 9: 14/15 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 9: dưới 3 câu dịch → không có dạng "Chọn câu đúng"
