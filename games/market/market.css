@@ -1,0 +1,83 @@
+/* MIAOMARKET — giao diện chợ trái cây (kem – vàng thương hiệu + mái hiên đỏ trắng). Tối ưu màn chiếu, iPad, điện thoại. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:#FFF8E8;color:#111;-webkit-tap-highlight-color:transparent}
+.han,.zh{font-family:'SimSun','宋体','NSimSun','Noto Serif SC',serif}
+.py{font-size:.78em;color:#7A5A06;display:block;line-height:1.15;font-weight:600}
+.awning{height:22px;background:repeating-linear-gradient(90deg,#E5483B 0 36px,#fff 36px 72px);border-bottom:4px solid #111;position:relative}
+.awning:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:14px;background:radial-gradient(circle at 18px 0,#E5483B 17px,transparent 18px) 0 0/72px 14px repeat-x,radial-gradient(circle at 54px 0,#fff 17px,transparent 18px) 0 0/72px 14px repeat-x;filter:drop-shadow(0 2px 0 #111)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#FFF8E8}
+.bar img.mascot{width:44px;height:44px;border-radius:50%}
+.brand{font-family:'Baloo 2','Nunito',sans-serif;font-weight:800;font-size:1.35rem}.brand em{color:#E5483B;font-style:normal}
+.sp{flex:1}
+.pill{background:#111;color:#F6E6BC;border-radius:999px;padding:5px 14px;font-weight:800;font-size:1rem;white-space:nowrap}
+.pill.red{background:#E5483B;color:#fff}
+.hide{display:none!important}
+main{padding:12px 14px 40px;max-width:1280px;margin:auto}
+.card{background:#fff;border:3px solid #111;border-radius:20px;box-shadow:0 5px 0 #111;padding:16px}
+.center{text-align:center}
+.muted{color:#6b6b6b}
+.btn{font:800 1.1rem 'Nunito',sans-serif;border:3px solid #111;border-radius:14px;padding:10px 20px;background:#F4C542;color:#111;box-shadow:0 4px 0 #111;cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+.btn.big{font-size:1.4rem;padding:14px 30px}.btn.dark{background:#111;color:#F6E6BC}.btn.red{background:#E5483B;color:#fff}.btn.ghost{background:#fff}
+.btn[disabled]{opacity:.45;pointer-events:none}
+input,select{font:700 1.1rem 'Nunito',sans-serif;border:3px solid #111;border-radius:12px;padding:10px 12px;background:#fff;width:100%}
+label{font-weight:800;font-size:.95rem;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.big-code{font:800 4rem 'Baloo 2',sans-serif;letter-spacing:.15em}
+/* ---- thực đơn / thẻ trái cây ---- */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fcard{background:#fff;border:3px solid #111;border-radius:18px;padding:8px;text-align:center;position:relative;box-shadow:0 4px 0 #111}
+.fcard img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto}
+.fcard .zh{font-size:1.5rem;font-weight:700;line-height:1.1}
+.fcard .price{font-weight:800;color:#C23B2E}
+.fcard .qty{font:800 1.5rem 'Baloo 2',sans-serif;min-width:2.2em}
+.fcard .ctl{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px}
+.rb{width:44px;height:44px;border-radius:50%;border:3px solid #111;background:#F4C542;font:800 1.6rem/1 'Nunito';cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #111}
+.rb.minus{background:#fff}.rb:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.fcard.has{background:#FFF3C4}
+.fcard.fly{animation:bump .35s}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wallet{display:flex;gap:10px;flex-wrap:wrap}
+.wallet .box{flex:1;min-width:120px;background:#111;color:#F6E6BC;border-radius:16px;padding:8px 12px;text-align:center}
+.wallet .box b{display:block;font:800 1.9rem 'Baloo 2',sans-serif;color:#F4C542}
+.wallet .box.low b{color:#ff8a7a}
+.cart li{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed #d8c99a}
+.cart li img{width:34px;height:34px;object-fit:contain}
+.cart .grow{flex:1}
+.tabs{display:flex;gap:8px;margin:8px 0}
+.tab{flex:1;text-align:center;border:3px solid #111;border-radius:14px;padding:8px;font-weight:800;background:#fff;cursor:pointer}
+.tab.on{background:#F4C542}
+.mission{background:#FFF3C4;border:3px dashed #D9A520;border-radius:14px;padding:8px 12px;margin:6px 0}
+.mission .zh{font-size:1.35rem;font-weight:700}
+.mission.ok{background:#D8F5D0;border-color:#3E9B2F}
+.bubble{border:3px solid #111;border-radius:18px;padding:8px 14px;margin:6px 0;max-width:88%;background:#fff}
+.bubble.S{background:#FFE3DC}.bubble.B{background:#E4F1FF;margin-left:auto}
+.bubble .zh{font-size:1.4rem;font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:3px solid #111;border-radius:14px;padding:8px 12px;margin:6px 0;background:#fff;cursor:pointer;font-weight:700}
+.opt .zh{font-size:1.4rem}
+.opt.bad{background:#ffd0cc}
+.pick10{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pk{border:3px solid #111;border-radius:12px;background:#fff;padding:2px;text-align:center;cursor:pointer;font-size:.8rem;font-weight:800}
+.pk img{width:100%;max-width:46px;height:46px;object-fit:contain}
+.pk.on{background:#F4C542}
+.basket{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.basket .it{display:flex;align-items:center;gap:2px;background:#FFF3C4;border:2px solid #111;border-radius:12px;padding:2px 8px 2px 2px;font-weight:800}
+.basket img{width:40px;height:40px;object-fit:contain}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td,.tbl th{border-bottom:2px solid #eadfb9;padding:6px 8px;text-align:left}
+.tbl th{font-size:.85rem;color:#7A5A06}
+.rank{font:800 1.6rem 'Baloo 2',sans-serif}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+.timer{height:16px;border:3px solid #111;border-radius:99px;background:#fff;overflow:hidden}
+.timer i{display:block;height:100%;background:#E5483B;transition:width .4s linear}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#F6E6BC;padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{max-width:440px;width:100%}
+body.proj .fcard .zh{font-size:2.2rem}
+body.proj .fcard img{width:120px;height:120px}
+.tag{background:#F4C542;border:2px solid #111;border-radius:99px;padding:2px 12px;font-weight:800}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIAOMARKET · Trang cô giáo</title>
+<link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="market.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="../quiz/qr.js"></script><script src="../quiz/sfx.js"></script><script src="market.js"></script>
+</head><body>
+<div class="awning"></div>
+<div class="bar"><img class="mascot" src="/assets/brand/miao-icon.png" alt=""><span class="brand">MIAO<em>MARKET</em></span><span class="sp"></span>
+  <span class="pill hide" id="tmr"></span>
+  <button class="pill" id="mus" style="border:0" aria-label="Nhạc nền">🎵 Nhạc</button>
+  <input type="range" id="vol" min="0" max="100" value="70" style="width:90px" aria-label="Âm lượng">
+  <button class="pill" id="sfx" style="border:0" aria-label="Hiệu ứng âm thanh">🔊</button>
+  <button class="pill" id="proj" style="border:0" aria-label="Chế độ máy chiếu">🖥️</button></div>
+<main>
+<!-- 1. cài đặt -->
+<section id="setup" class="card" style="max-width:860px;margin:14px auto">
+  <h2 style="margin:0">水果市场大挑战 <span class="muted" style="font-size:.6em">Thử thách đi chợ trái cây</span></h2>
+  <p class="muted">Tạo phòng, học sinh quét mã QR và nhập tên. Mỗi lần chơi có mã phòng và QR mới; đường dẫn trang cô luôn cố định.</p>
+  <div class="row" style="gap:14px">
+    <div><label for="budget">Ngân sách (元)</label><input id="budget" type="number" min="10" max="10000" value="100" style="width:110px"></div>
+    <div><label for="minutes">Thời gian mua (phút)</label><input id="minutes" type="number" min="1" max="30" value="5" style="width:110px"></div>
+    <div><label for="stepSel">Bước +/−</label><select id="stepSel"><option value="1">1 斤</option><option value="0.5">0.5 斤</option></select></div>
+    <div><label for="modeSel">Cách chơi</label><select id="modeSel"><option value="teams">Chia đội ngẫu nhiên</option><option value="solo">Từng bạn một</option></select></div>
+    <div id="ntWrap"><label for="nTeams">Số đội</label><select id="nTeams"><option>2</option><option>3</option><option>4</option></select></div>
+  </div>
+  <h3 style="margin:14px 0 4px">Bảng giá 价格表 (元/斤) <button class="btn ghost" id="rst" style="padding:2px 10px;font-size:.8rem">Đặt lại</button></h3>
+  <div class="row" id="prices" style="gap:8px"></div>
+  <p id="pinWrap" class="hide"><label for="pin">Mã PIN giáo viên</label><input id="pin" type="password" style="width:160px"></p>
+  <p class="center"><button class="btn big red" id="create">Tạo phòng</button></p><p id="cerr" style="color:#C23B2E;font-weight:800;text-align:center"></p>
+</section>
+<!-- 2. sảnh -->
+<section id="lobby" class="hide">
+  <div class="card center"><div class="row" style="justify-content:center;gap:24px;align-items:center">
+    <div id="qr" style="width:240px;height:240px"></div>
+    <div><div class="muted">Quét QR hoặc vào</div><div style="font-size:.95rem;word-break:break-all" id="joinUrl"></div><div class="muted" style="margin-top:6px">Mã phòng</div><div id="code" style="font-size:3.2rem;font-weight:900;letter-spacing:.12em"></div>
+    <button class="btn ghost" id="copy">Sao chép link</button></div></div></div>
+  <div class="card" style="margin-top:12px"><div class="row"><h3 style="margin:0">Học sinh đã vào: <span id="np">0</span></h3><span class="sp"></span><span class="muted">Bỏ chọn bạn không có mặt</span></div>
+    <div id="plist" class="row" style="gap:8px;margin-top:8px"></div>
+    <p class="center"><button class="btn big red" id="start">▶ Bắt đầu mua sắm</button></p><p id="serr" style="color:#C23B2E;font-weight:800;text-align:center"></p></div>
+</section>
+<!-- 3. mua sắm -->
+<section id="shop" class="hide">
+  <div class="card"><div class="row"><h2 style="margin:0">🛒 Đang đi chợ…</h2><span class="sp"></span><b id="orderedN"></b><button class="btn" id="endShop">Kết thúc mua</button></div>
+    <div class="timer" style="margin:8px 0"><i id="tb" style="width:100%"></i></div></div>
+  <div id="teamList" class="row" style="gap:10px;margin-top:12px;align-items:stretch"></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 4px">🎤 Luyện nói trực tiếp với MIAO</h3><p class="muted" style="margin:0 0 6px">Gọi một đội đọc to câu mua hàng, rồi nhấn xác nhận.</p>
+    <div class="row" style="gap:8px"><button class="btn" id="spk">Gọi ngẫu nhiên một đội</button><span id="spkBox" class="zh" style="font-size:1.4rem"></span><button class="btn ghost hide" id="spkOk">✔ Đọc đúng</button></div></div>
+</section>
+<!-- 4. công bố -->
+<section id="reveal" class="hide">
+  <div class="card"><div class="row"><h2 style="margin:0">🧺 Giỏ hàng của các đội</h2><span class="sp"></span><b id="gcount"></b><button class="btn red" id="fin">Công bố điểm 🏆</button></div></div>
+  <div id="baskets"></div>
+</section>
+<!-- 5. kết quả -->
+<section id="final" class="hide"><div class="card center"><div style="font-size:3.2rem" id="fm">🏆</div><h2 style="margin:0" id="fw"></h2></div><div id="board"></div>
+  <p class="center"><button class="btn" id="again">Chơi ván mới</button></p></section>
+</main>
+<canvas id="confetti"></canvas><div class="toast hide" id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=MM.esc,A=MM.audio,S={room:null,host:null,st:null,off:0,absent:{},timer:null};
+function toast(m){var t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.add('hide')},2000)}
+function show(id){['setup','lobby','shop','reveal','final'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+MiaoSfx.mode(null);
+/* âm thanh */
+function audUi(){var g=A.get();$('mus').style.opacity=g.music?1:.5;$('mus').textContent=g.music?'🎵 Nhạc':'🔇 Nhạc';$('sfx').textContent=g.sfx?'🔊':'🔇';$('vol').value=Math.round(g.vol*100)}
+$('mus').onclick=function(){A.unlock();var on=!A.get().music;A.set({music:on});if(on)A.music(true);audUi()};
+$('sfx').onclick=function(){A.unlock();A.set({sfx:!A.get().sfx});audUi()};
+$('vol').oninput=function(){A.set({vol:this.value/100})};
+$('proj').onclick=function(){document.body.classList.toggle('proj')};audUi();
+/* cài đặt */
+var prices={};MM.FRUITS.forEach(function(f){prices[f.id]=f.p});
+function drawPrices(){$('prices').innerHTML=MM.FRUITS.map(function(f){return '<div class="center" style="width:92px"><img src="'+MM.IMG(f.id)+'" alt="" style="width:46px"><div class="zh">'+f.cn+'</div><input data-f="'+f.id+'" type="number" step="0.5" min="0.5" value="'+prices[f.id]+'" style="width:78px;text-align:center" aria-label="Giá '+f.vi+'"></div>'}).join('')}
+drawPrices();$('prices').oninput=function(e){var f=e.target.dataset.f;if(f)prices[f]=Number(e.target.value)||prices[f]};
+$('rst').onclick=function(){MM.FRUITS.forEach(function(f){prices[f.id]=f.p});drawPrices()};
+$('modeSel').onchange=function(){$('ntWrap').classList.toggle('hide',this.value!=='teams')};
+MM.api('config').then(function(c){if(c.pin)$('pinWrap').classList.remove('hide');if(!c.configured)$('cerr').textContent='Máy chủ chưa cấu hình bộ nhớ (Redis) — trò chơi tạm chạy ở chế độ thử, không đồng bộ giữa nhiều thiết bị.'}).catch(function(){});
+$('create').onclick=function(){A.unlock();$('cerr').textContent='';
+  MM.api('create',{budget:+$('budget').value,minutes:+$('minutes').value,step:+$('stepSel').value,mode:$('modeSel').value,nTeams:+$('nTeams').value,prices:prices,pin:$('pin').value}).then(function(r){
+    if(r.error){$('cerr').textContent=r.error==='bad_pin'?'Sai mã PIN.':'Không tạo được phòng: '+r.error;return}
+    S.room=r.room;S.host=r.host;try{localStorage.setItem('mm_host',JSON.stringify({room:r.room,host:r.host}))}catch(e){}enter()})};
+function enter(){var u=location.origin+'/games/market/index.html?r='+S.room;$('code').textContent=S.room;$('joinUrl').textContent=u.replace(/^https?:\/\//,'');$('qr').innerHTML=MiaoQR.svg(u,{px:240});$('copy').onclick=function(){try{navigator.clipboard.writeText(u);toast('Đã sao chép')}catch(e){toast(u)}};show('lobby');if(!S.timer)tick()}
+try{var sv=JSON.parse(localStorage.getItem('mm_host')||'null');if(sv&&sv.room&&sv.host){S.room=sv.room;S.host=sv.host;MM.state(sv.room,null,sv.host).then(function(s){if(s&&!s.error){S.st=s;enter()}else try{localStorage.removeItem('mm_host')}catch(e){}})}}catch(e){}
+function tick(){MM.state(S.room,null,S.host).then(function(s){if(s.error){return}S.off=s.now-Date.now();S.st=s;render(s)}).catch(function(){}).then(function(){S.timer=setTimeout(tick,1200)})}
+/* sảnh */
+var lastPh=null;
+function render(s){var ph=s.phase;
+  if(ph!==lastPh){lastPh=ph;if(ph==='lobby')show('lobby');if(ph==='shop'){show('shop');A.music&&A.get().music&&A.music(true)}if(ph==='reveal'){show('reveal');A.ding()}if(ph==='final'){show('final');finalFx(s)}}
+  if(ph==='lobby')lobby(s);else if(ph==='shop')shop(s);else if(ph==='reveal')reveal(s);else if(ph==='final')board(s)}
+var plKey='';
+function lobby(s){$('np').textContent=s.nPlayers;var k=s.players.map(function(p){return p.pid+(S.absent[p.pid]?'0':'1')}).join();if(k===plKey)return;plKey=k;
+  $('plist').innerHTML=s.players.map(function(p){return '<label class="pill" style="cursor:pointer;gap:6px;background:#fff;color:#111;border:3px solid #111"><input type="checkbox" style="width:20px;height:20px;margin:0;padding:0;flex:none" data-p="'+E(p.pid)+'" '+(S.absent[p.pid]?'':'checked')+'> '+E(p.name)+' <button class="rb" data-k="'+E(p.pid)+'" style="width:22px;height:22px;font-size:.8rem" aria-label="Xóa">×</button></label>'}).join('')||'<span class="muted">Chưa có ai…</span>'}
+$('plist').onchange=function(e){var p=e.target.dataset.p;if(p){S.absent[p]=!e.target.checked;plKey=''}};
+$('plist').onclick=function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){e.preventDefault();MM.api('kick',{room:S.room,host:S.host,pid:k});plKey=''}};
+$('start').onclick=function(){A.unlock();A.music(true);audUi();$('serr').textContent='';var ab=Object.keys(S.absent).filter(function(p){return S.absent[p]});
+  MM.api('start',{room:S.room,host:S.host,absent:ab,mode:$('modeSel').value,nTeams:+$('nTeams').value,budget:+$('budget').value,minutes:+$('minutes').value,step:+$('stepSel').value,prices:prices}).then(function(r){
+    if(r.error)$('serr').textContent=r.error==='no_players'?'Chưa có học sinh nào được chọn.':'Lỗi: '+r.error;else A.ding()})};
+/* mua sắm */
+var lastOrd=0;
+function shop(s){var n=s.teams.filter(function(t){return t.ordered}).length;$('orderedN').textContent='Đã thanh toán: '+n+'/'+s.teams.length;if(n>lastOrd)A.pay();lastOrd=n;
+  var rem=Math.max(0,s.endAt-(Date.now()+S.off));$('tmr').classList.remove('hide');$('tmr').textContent='⏱ '+Math.floor(rem/60000)+':'+('0'+Math.floor(rem/1000%60)).slice(-2);$('tb').style.width=Math.max(0,Math.min(100,100*rem/(s.minutes*60000)))+'%';
+  $('teamList').innerHTML=s.teams.map(function(t){return '<div class="card" style="flex:1;min-width:190px"><b>'+E(t.name)+'</b><div class="muted" style="font-size:.85rem">'+E(t.members.join(', '))+'</div><div style="margin-top:6px">'+(t.ordered?'<span class="tag" style="background:#DFF5E1">✅ Đã thanh toán</span>':'<span class="tag">⏳ Đang chọn…</span>')+'</div></div>'}).join('')}
+$('endShop').onclick=function(){if(confirm('Kết thúc mua sắm ngay? Giỏ chưa thanh toán sẽ được chốt tự động.'))MM.api('reveal',{room:S.room,host:S.host})};
+var SP=null;$('spk').onclick=function(){var s=S.st;if(!s||!s.teams.length)return;var t=s.teams[Math.floor(Math.random()*s.teams.length)],f=MM.FRUITS[Math.floor(Math.random()*MM.FRUITS.length)];
+  SP={t:t,f:f};$('spkBox').innerHTML=E(t.name)+'：<b>我买'+f.cn+'。'+f.cn+'一斤多少钱？</b> <span class="py">Wǒ mǎi '+f.py+'. '+f.py+' yì jīn duōshao qián?</span>';$('spkOk').classList.remove('hide')};
+$('spkOk').onclick=function(){A.ding();toast('Giỏi lắm! 👏');$('spkOk').classList.add('hide')};
+/* công bố */
+function reveal(s){$('gcount').textContent='Đã đoán: '+(s.guessed||[]).length+'/'+s.teams.length;var h='';
+  s.baskets.forEach(function(b){h+='<div class="card" style="margin-top:10px"><b>'+E(b.name)+'</b> <span class="muted">'+MM.money(b.total)+'元 · còn '+MM.money(b.left)+'元</span><div class="basket">';var any=0;
+    MM.FRUITS.forEach(function(f){var q=b.items[f.id];if(!q)return;any++;h+='<span class="it"><img src="'+MM.IMG(f.id)+'" alt=""><span class="zh">'+f.cn+'</span> '+MM.jin(q)+'斤</span>'});
+    h+=(any?'':'<span class="muted">Không mua gì</span>')+'</div></div>'});$('baskets').innerHTML=h;$('tmr').classList.add('hide')}
+$('fin').onclick=function(){MM.api('finish',{room:S.room,host:S.host})};
+/* kết quả */
+var done=false;
+function finalFx(s){if(done)return;done=true;A.music(false);A.win();var cv=$('confetti');cv.style.display='block';MiaoFx.confetti(cv,6000);setTimeout(function(){cv.style.display='none'},6200)}
+function board(s){var b=s.board;if(!b||!b.length)return;$('tmr').classList.add('hide');$('fw').textContent='Quán quân: '+b[0].name+' — '+b[0].score+' điểm';
+  var h='<div class="card" style="margin-top:10px"><table class="tbl"><tr><th>#</th><th>Đội</th><th>Đa dạng</th><th>Nhiệm vụ</th><th>Đoán</th><th>Tiền dư</th><th>Tổng</th></tr>';
+  b.forEach(function(r){h+='<tr><td class="rank">'+({1:'🥇',2:'🥈',3:'🥉'}[r.rank]||r.rank)+'</td><td><b>'+E(r.name)+'</b><br><span class="muted" style="font-size:.8rem">'+E(r.members.join(', '))+'</span></td><td>'+r.kinds+' loại<br>+'+r.parts.div+'</td><td>'+r.mOk+'/'+r.missions.length+'<br>+'+r.parts.mis+'</td><td>'+r.gOk+'/'+r.gTotal+'<br>+'+r.parts.gue+'</td><td>'+MM.money(r.left)+'元<br>+'+r.parts.left+'</td><td class="rank">'+r.score+'</td></tr>'});
+  $('board').innerHTML=h+'</table></div>'}
+$('again').onclick=function(){try{localStorage.removeItem('mm_host')}catch(e){}location.reload()};
+})();
+</script></body></html>
