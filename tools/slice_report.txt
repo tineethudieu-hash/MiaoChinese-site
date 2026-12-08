@@ -113,7 +113,7 @@ b14-q22 LOẠI: 这个包是[灰色]的。  (không chắc chỉ có 1 đáp án
 b14-q23 LOẠI: 我的雨伞是[粉红色]的。  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
 b14-q24 LOẠI: 我喝茶，你[呢]？  (không chắc chỉ có 1 đáp án đúng khi chỉ đọc chữ Hán / đáp án pinyin / cần gợi ý tiếng Việt)
 Bài 14: 0/24 câu điền khuyết/ngữ pháp/cụm từ dùng được
-Bài 14: thêm chondungcau=18, chonnghia=42, hinh=40, nghe=42
+Bài 14: thêm chondungcau=18, chonnghia=42, hinh=42, nghe=42
 Bài 17: 15/15 câu điền khuyết/ngữ pháp/cụm từ dùng được
 Bài 17: dưới 3 câu dịch → không có dạng "Chọn câu đúng"
 Bài 17: thêm chonnghia=18, hinh=18, nghe=18

@@ -17832,7 +17832,7 @@ window.SLICE_BANK = [
 "correctAnswer": "bắt đầu kỳ học",
 "distractors": [
 "quản lý, giám đốc",
-"hay là (trong câu hỏi lựa chọn)"
+"hay là"
 ],
 "optLang": "vi",
 "completedText": "开学 = bắt đầu kỳ học",
@@ -18208,7 +18208,7 @@ window.SLICE_BANK = [
 "correctAnswer": "lạnh, thấy lạnh",
 "distractors": [
 "màu xám",
-"ly, cốc, lượng từ cho đồ uống"
+"ly, cốc (đồ uống)"
 ],
 "optLang": "vi",
 "completedText": "冷 = lạnh, thấy lạnh",
@@ -18299,13 +18299,29 @@ window.SLICE_BANK = [
 "level": 1,
 "type": "chonnghia",
 "prompt": "还是",
-"correctAnswer": "hay là (trong câu hỏi lựa chọn)",
+"correctAnswer": "hay là",
 "distractors": [
 "vừa, vừa mới",
 "màu đỏ"
 ],
 "optLang": "vi",
-"completedText": "还是 = hay là (trong câu hỏi lựa chọn)",
+"completedText": "还是 = hay là",
+"source": "lessons/bai14.html WORDS #15"
+},
+{
+"id": "b14-w15-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w44.jpg",
+"prompt": "",
+"correctAnswer": "还是",
+"distractors": [
+"送",
+"渴"
+],
+"optLang": "han",
+"completedText": "还是 (háishi) = hay là",
 "source": "lessons/bai14.html WORDS #15"
 },
 {
@@ -18321,7 +18337,7 @@ window.SLICE_BANK = [
 "渴"
 ],
 "optLang": "han",
-"completedText": "还是 (háishi) = hay là (trong câu hỏi lựa chọn)",
+"completedText": "还是 (háishi) = hay là",
 "source": "lessons/bai14.html WORDS #15"
 },
 {
@@ -18330,13 +18346,29 @@ window.SLICE_BANK = [
 "level": 1,
 "type": "chonnghia",
 "prompt": "杯",
-"correctAnswer": "ly, cốc, lượng từ cho đồ uống",
+"correctAnswer": "ly, cốc (đồ uống)",
 "distractors": [
 "màu cam",
 "màu hồng"
 ],
 "optLang": "vi",
-"completedText": "杯 = ly, cốc, lượng từ cho đồ uống",
+"completedText": "杯 = ly, cốc (đồ uống)",
+"source": "lessons/bai14.html WORDS #16"
+},
+{
+"id": "b14-w16-h",
+"lesson": 14,
+"level": 1,
+"type": "hinh",
+"img": "../img/bai14/w43.jpg",
+"prompt": "",
+"correctAnswer": "杯",
+"distractors": [
+"好久",
+"摩托车"
+],
+"optLang": "han",
+"completedText": "杯 (bēi) = ly, cốc (đồ uống)",
 "source": "lessons/bai14.html WORDS #16"
 },
 {
@@ -18352,7 +18384,7 @@ window.SLICE_BANK = [
 "摩托车"
 ],
 "optLang": "han",
-"completedText": "杯 (bēi) = ly, cốc, lượng từ cho đồ uống",
+"completedText": "杯 (bēi) = ly, cốc (đồ uống)",
 "source": "lessons/bai14.html WORDS #16"
 },
 {
@@ -18596,13 +18628,13 @@ window.SLICE_BANK = [
 "level": 1,
 "type": "chonnghia",
 "prompt": "辆",
-"correctAnswer": "chiếc, lượng từ cho xe",
+"correctAnswer": "chiếc (dùng cho xe)",
 "distractors": [
 "màu đỏ",
 "nó, chỉ đồ vật hoặc con vật"
 ],
 "optLang": "vi",
-"completedText": "辆 = chiếc, lượng từ cho xe",
+"completedText": "辆 = chiếc (dùng cho xe)",
 "source": "lessons/bai14.html WORDS #22"
 },
 {
@@ -18618,7 +18650,7 @@ window.SLICE_BANK = [
 "好骑"
 ],
 "optLang": "han",
-"completedText": "辆 (liàng) = chiếc, lượng từ cho xe",
+"completedText": "辆 (liàng) = chiếc (dùng cho xe)",
 "source": "lessons/bai14.html WORDS #22"
 },
 {
@@ -18634,7 +18666,7 @@ window.SLICE_BANK = [
 "好骑"
 ],
 "optLang": "han",
-"completedText": "辆 (liàng) = chiếc, lượng từ cho xe",
+"completedText": "辆 (liàng) = chiếc (dùng cho xe)",
 "source": "lessons/bai14.html WORDS #22"
 },
 {
@@ -18645,7 +18677,7 @@ window.SLICE_BANK = [
 "prompt": "骑",
 "correctAnswer": "đi xe, cưỡi",
 "distractors": [
-"ly, cốc, lượng từ cho đồ uống",
+"ly, cốc (đồ uống)",
 "hơi, có hơi"
 ],
 "optLang": "vi",
@@ -18834,7 +18866,7 @@ window.SLICE_BANK = [
 "correctAnswer": "bỗng nhiên",
 "distractors": [
 "ô tô",
-"ly, cốc, lượng từ cho đồ uống"
+"ly, cốc (đồ uống)"
 ],
 "optLang": "vi",
 "completedText": "忽然 = bỗng nhiên",
@@ -18928,7 +18960,7 @@ window.SLICE_BANK = [
 "correctAnswer": "nó, chỉ đồ vật hoặc con vật",
 "distractors": [
 "màu đỏ",
-"ly, cốc, lượng từ cho đồ uống"
+"ly, cốc (đồ uống)"
 ],
 "optLang": "vi",
 "completedText": "它 = nó, chỉ đồ vật hoặc con vật",
@@ -19304,7 +19336,7 @@ window.SLICE_BANK = [
 "correctAnswer": "màu xanh dương",
 "distractors": [
 "taxi",
-"ly, cốc, lượng từ cho đồ uống"
+"ly, cốc (đồ uống)"
 ],
 "optLang": "vi",
 "completedText": "蓝色 = màu xanh dương",
