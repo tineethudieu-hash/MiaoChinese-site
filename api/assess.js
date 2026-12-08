@@ -186,6 +186,10 @@ const T = {
     const x = syncPy(checkExam(b.exam), true), im = b.exam.imgs || {}; delete x.imgs;
     const [old] = await R(['GET', 'as:exam:' + x.id]);
     if (old && !b.replace) throw new E(409, 'Đề này đã có. Nạp lại sẽ thay bản đang duyệt (kỳ thi đã tạo không đổi).', { exists: true });
+    if (old) {                                                                   // lời nghe đổi thì bỏ bản ghi âm cũ của câu đó
+      const tr = {}; qsOf(x).forEach(({ q }) => { tr[q.id] = JSON.stringify(q.tr); });
+      const gone = qsOf(J(old)).filter(({ q }) => q.tr && tr[q.id] !== JSON.stringify(q.tr)); if (gone.length) await R(...gone.map(({ q }) => ['HDEL', 'as:aud:' + x.id, q.id]));
+    }
     for (const { q } of qsOf(x)) if (q.st === 'ok') q.st = 'draft';           // đề mới nạp luôn phải duyệt lại
     const ks = Object.keys(im).filter(k => /^i[0-9a-f]{12}$/.test(k) && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(im[k]));
     for (let i = 0; i < ks.length; i += 10) await R(['HSET', 'as:img', ...ks.slice(i, i + 10).flatMap(k => [k, im[k]])]);

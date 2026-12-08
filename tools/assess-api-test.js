@@ -36,5 +36,6 @@ await is('Pinyin: HSK 1–2 bắt buộc đúng vị trí, HSK 3–6 không in, 
   assert.equal((await see(mk('py-3',3,'W1',gap))).r,'你想喝（　）{=chá}吗？');
   for(const lv of [3,4,5,6]){q=await see(mk('py-'+lv,lv,'R2','你{Nǐ}好{hǎo}',O),{'0:0':'all'});assert(q.r==='你好'&&q.o[0].r==='茶')}
   q=await see(mk('py-b',1,undefined,gap,O,'B'));assert(q.r==='你想喝（　）{=chá}吗？'&&q.o[0].r==='茶');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'all'});assert(q.r===gap&&q.o[0].r==='茶{chá}');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'q'});assert(q.r===gap&&q.o[0].r==='茶')});
+await is('Nạp lại đề: lời nghe đổi thì bỏ bản ghi cũ, không đổi thì giữ',async()=>{const x=exam();await T('import',{exam:x,replace:1});assert((await T('audioget',{id:'mau-1',q:'l1'})).data);const y=exam();y.sections[0].groups[0].qs[0].tr=[['f','KHAC']];await T('import',{exam:y,replace:1});assert.equal((await T('audioget',{id:'mau-1',q:'l1'})).data,null)});
 console.log(n+' nhóm kiểm thử đạt');
 })().catch(e=>{console.error(e);process.exit(1)});
