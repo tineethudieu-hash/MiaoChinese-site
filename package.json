@@ -1,0 +1,5 @@
+{
+  "name": "miaochinese-site",
+  "private": true,
+  "dependencies": { "@breezystack/lamejs": "1.2.7" }
+}

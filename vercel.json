@@ -1,6 +1,7 @@
 {
   "functions": {
     "api/assess.js": { "maxDuration": 60 },
+    "api/textlab.js": { "maxDuration": 60 },
     "api/warm.js": { "maxDuration": 60 },
     "api/tts.js": { "maxDuration": 30 }
   },

@@ -106,7 +106,6 @@ body{padding-bottom:env(safe-area-inset-bottom);}
 .ih-tag{margin-top:14px; font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:#111;}
 @media (max-width:760px){ .ih-box{grid-template-columns:1fr; padding:20px;} .ih-logo{max-width:300px; margin:0 auto;} }
 .home-menu{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
-.hm-as{grid-column:1/-1;}
 .hm{display:flex; align-items:center; gap:14px; text-align:left; cursor:pointer; font-family:inherit; background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:var(--radius); padding:16px 20px; min-height:84px; box-shadow:var(--shadow); transition:transform .12s;}
 .hm:active{transform:translateY(2px);}
 .hm .hi{color:#111; font-size:2rem; width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:var(--gold-light); border-radius:14px; flex:0 0 auto;}
@@ -397,6 +396,7 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
   <div class="home-menu" id="homeMenu">
     <button class="hm on" data-view="on"><span class="hi">📘</span><span><b>Ôn tập</b><small>Bài học trên lớp · Level 1 – 6</small></span></button>
     <button class="hm" data-view="game"><span class="hi">🎮</span><span><b>Mini Games</b><small>Vừa chơi vừa ôn từ vựng</small></span></button>
+    <a class="hm" href="/textlab/"><span class="hi">🎧</span><span><b>MIAO TEXT LAB</b><small>Luyện tập bài khóa · 课文精练</small></span></a>
     <a class="hm hm-as" href="/assessment/"><span class="hi">📝</span><span><b>MIAO ASSESSMENT</b><small>Kiểm tra &amp; Đánh giá · 中文水平测评</small></span></a>
   </div>
   <a class="mc-install-banner" href="/cai-dat.html">

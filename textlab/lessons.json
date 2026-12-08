@@ -1,0 +1,1093 @@
+{
+"16": {
+"level": 2,
+"title": "你常去图书馆吗",
+"words": [
+{
+"t": "看书",
+"r": "看书{kàn shū}",
+"vi": "xem sách"
+},
+{
+"t": "借书",
+"r": "借书{jiè shū}",
+"vi": "mượn sách"
+},
+{
+"t": "还书",
+"r": "还书{huán shū}",
+"vi": "trả sách"
+},
+{
+"t": "有时候",
+"r": "有时候{yǒu shíhou}",
+"vi": "có lúc, thỉnh thoảng"
+},
+{
+"t": "常常",
+"r": "常常{chángcháng}",
+"vi": "thường, thường xuyên"
+},
+{
+"t": "总是",
+"r": "总是{zǒngshì}",
+"vi": "luôn luôn"
+},
+{
+"t": "现在",
+"r": "现在{xiànzài}",
+"vi": "bây giờ"
+},
+{
+"t": "上网",
+"r": "上网{shàng wǎng}",
+"vi": "lên mạng"
+},
+{
+"t": "聊天儿",
+"r": "聊天儿{liáotiānr}",
+"vi": "nói chuyện, tán gẫu"
+},
+{
+"t": "查",
+"r": "查{chá}",
+"vi": "tìm kiếm, tra"
+},
+{
+"t": "资料",
+"r": "资料{zīliào}",
+"vi": "tài liệu"
+},
+{
+"t": "查资料",
+"r": "查资料{chá zīliào}",
+"vi": "tra tài liệu"
+},
+{
+"t": "走",
+"r": "走{zǒu}",
+"vi": "đi"
+},
+{
+"t": "宿舍",
+"r": "宿舍{sùshè}",
+"vi": "ký túc xá"
+},
+{
+"t": "休息",
+"r": "休息{xiūxi}",
+"vi": "nghỉ ngơi"
+},
+{
+"t": "安静",
+"r": "安静{ānjìng}",
+"vi": "yên tĩnh"
+},
+{
+"t": "课文",
+"r": "课文{kèwén}",
+"vi": "bài khóa"
+},
+{
+"t": "复习",
+"r": "复习{fùxí}",
+"vi": "ôn tập"
+},
+{
+"t": "生词",
+"r": "生词{shēngcí}",
+"vi": "từ mới"
+},
+{
+"t": "预习",
+"r": "预习{yùxí}",
+"vi": "chuẩn bị trước, xem trước"
+},
+{
+"t": "练习",
+"r": "练习{liànxí}",
+"vi": "luyện tập"
+},
+{
+"t": "邮件",
+"r": "邮件{yóujiàn}",
+"vi": "email"
+},
+{
+"t": "收邮件",
+"r": "收邮件{shōu yóujiàn}",
+"vi": "nhận email"
+},
+{
+"t": "发邮件",
+"r": "发邮件{fā yóujiàn}",
+"vi": "gửi email"
+},
+{
+"t": "电影院",
+"r": "电影院{diànyǐngyuàn}",
+"vi": "rạp chiếu phim"
+},
+{
+"t": "电影",
+"r": "电影{diànyǐng}",
+"vi": "phim điện ảnh"
+},
+{
+"t": "电视",
+"r": "电视{diànshì}",
+"vi": "tivi"
+},
+{
+"t": "电视剧",
+"r": "电视剧{diànshìjù}",
+"vi": "phim truyền hình"
+},
+{
+"t": "公园",
+"r": "公园{gōngyuán}",
+"vi": "công viên"
+},
+{
+"t": "超市",
+"r": "超市{chāoshì}",
+"vi": "siêu thị"
+}
+],
+"ex": [
+{
+"t": "我常去图书馆看书。",
+"r": "我{Wǒ}常{cháng}去{qù}图书馆{túshūguǎn}看书{kàn shū}。",
+"vi": "Tôi thường đến thư viện đọc sách."
+},
+{
+"t": "我总是去图书馆借书。",
+"r": "我{Wǒ}总是{zǒngshì}去{qù}图书馆{túshūguǎn}借书{jiè shū}。",
+"vi": "Tôi luôn đến thư viện mượn sách."
+},
+{
+"t": "我有时候去图书馆还书。",
+"r": "我{Wǒ}有时候{yǒu shíhou}去{qù}图书馆{túshūguǎn}还书{huán shū}。",
+"vi": "Thỉnh thoảng tôi đến thư viện trả sách."
+},
+{
+"t": "我上网买东西。",
+"r": "我{Wǒ}上网{shàng wǎng}买{mǎi}东西{dōngxi}。",
+"vi": "Tôi lên mạng mua đồ."
+},
+{
+"t": "我在网上跟朋友聊天儿。",
+"r": "我{Wǒ}在{zài}网上{wǎngshàng}跟{gēn}朋友{péngyou}聊天儿{liáotiānr}。",
+"vi": "Tôi trò chuyện với bạn trên mạng."
+},
+{
+"t": "我在网上查资料。",
+"r": "我{Wǒ}在{zài}网上{wǎngshàng}查资料{chá zīliào}。",
+"vi": "Tôi tra tài liệu trên mạng."
+},
+{
+"t": "我们走吧！",
+"r": "我们{Wǒmen}走{zǒu}吧{ba}！",
+"vi": "Chúng ta đi thôi!"
+},
+{
+"t": "宿舍很安静。",
+"r": "宿舍{Sùshè}很{hěn}安静{ānjìng}。",
+"vi": "Ký túc xá rất yên tĩnh."
+},
+{
+"t": "我常在宿舍复习课文。",
+"r": "我{Wǒ}常{cháng}在{zài}宿舍{sùshè}复习{fùxí}课文{kèwén}。",
+"vi": "Tôi thường ôn bài khóa ở ký túc xá."
+},
+{
+"t": "我每天练习说中文。",
+"r": "我{Wǒ}每天{měi tiān}练习{liànxí}说{shuō}中文{Zhōngwén}。",
+"vi": "Mỗi ngày tôi luyện nói tiếng Trung."
+},
+{
+"t": "今天晚上我要在家看电视剧。",
+"r": "今天{Jīntiān}晚上{wǎnshang}我{wǒ}要{yào}在{zài}家{jiā}看{kàn}电视剧{diànshìjù}。",
+"vi": "Tối nay tôi sẽ ở nhà xem phim truyền hình."
+}
+],
+"texts": [
+{
+"id": "b16-d1",
+"kind": "d",
+"title": "周末你常做什么",
+"vi": "Cuối tuần bạn thường làm gì",
+"chars": {
+"大明": "m",
+"小雨": "f"
+},
+"lines": [
+{
+"c": "大明",
+"t": "小雨，晚上你常做什么？",
+"r": "小雨{Xiǎoyǔ}，晚上{wǎnshang}你{nǐ}常{cháng}做{zuò}什么{shénme}？",
+"vi": "Tiểu Vũ, buổi tối bạn thường làm gì?"
+},
+{
+"c": "小雨",
+"t": "我常在宿舍复习课文，有时候上网查资料。",
+"r": "我{Wǒ}常{cháng}在{zài}宿舍{sùshè}复习{fùxí}课文{kèwén}，有时候{yǒu shíhou}上网{shàng wǎng}查资料{chá zīliào}。",
+"vi": "Mình thường ôn bài khóa ở ký túc xá, có lúc lên mạng tra tài liệu."
+},
+{
+"c": "大明",
+"t": "你常看电视剧吗？",
+"r": "你{Nǐ}常{cháng}看{kàn}电视剧{diànshìjù}吗{ma}？",
+"vi": "Bạn có thường xem phim truyền hình không?"
+},
+{
+"c": "小雨",
+"t": "我很少看电视剧，常常看中文电影。",
+"r": "我{Wǒ}很少{hěn shǎo}看{kàn}电视剧{diànshìjù}，常常{chángcháng}看{kàn}中文{Zhōngwén}电影{diànyǐng}。",
+"vi": "Mình ít khi xem phim truyền hình, thường xem phim tiếng Trung."
+},
+{
+"c": "大明",
+"t": "星期六你去图书馆还是去公园？",
+"r": "星期六{Xīngqīliù}你{nǐ}去{qù}图书馆{túshūguǎn}还是{háishi}去{qù}公园{gōngyuán}？",
+"vi": "Thứ bảy bạn đi thư viện hay đi công viên?"
+},
+{
+"c": "小雨",
+"t": "上午去图书馆借书，下午去公园或者超市。",
+"r": "上午{Shàngwǔ}去{qù}图书馆{túshūguǎn}借书{jiè shū}，下午{xiàwǔ}去{qù}公园{gōngyuán}或者{huòzhě}超市{chāoshì}。",
+"vi": "Buổi sáng mình đi thư viện mượn sách, buổi chiều đi công viên hoặc siêu thị."
+},
+{
+"c": "大明",
+"t": "我跟你一起去，好吗？",
+"r": "我{Wǒ}跟{gēn}你{nǐ}一起{yìqǐ}去{qù}，好{hǎo}吗{ma}？",
+"vi": "Mình đi cùng bạn, được không?"
+},
+{
+"c": "小雨",
+"t": "好，咱们一起去吧！",
+"r": "好{Hǎo}，咱们{zánmen}一起{yìqǐ}去{qù}吧{ba}！",
+"vi": "Được, chúng mình cùng đi nhé!"
+}
+],
+"qs": [
+{
+"k": "tf",
+"q": "小雨常常看电视剧。",
+"a": false,
+"ex": "小雨说：我很少看电视剧。",
+"r": "小雨{Xiǎoyǔ}常常{chángcháng}看{kàn}电视剧{diànshìjù}。"
+},
+{
+"k": "tf",
+"q": "小雨在宿舍复习课文。",
+"a": true,
+"ex": "小雨说：我常在宿舍复习课文。",
+"r": "小雨{Xiǎoyǔ}在{zài}宿舍{sùshè}复习{fùxí}课文{kèwén}。"
+},
+{
+"k": "mc",
+"q": "星期六上午小雨做什么？",
+"o": [
+"去公园",
+"去图书馆借书",
+"去超市"
+],
+"a": 1,
+"ex": "上午去图书馆借书。",
+"r": "星期六{Xīngqīliù}上午{shàngwǔ}小雨{Xiǎoyǔ}做{zuò}什么{shénme}？"
+},
+{
+"k": "mc",
+"q": "大明想跟谁一起去？",
+"o": [
+"老师",
+"同屋",
+"小雨"
+],
+"a": 2,
+"ex": "大明对小雨说：我跟你一起去，好吗？",
+"r": "大明{Dàmíng}想{xiǎng}跟{gēn}谁{shéi}一起{yìqǐ}去{qù}？"
+},
+{
+"k": "fill",
+"q": "小雨有时候上网＿＿。",
+"a": [
+"查资料"
+],
+"ex": "有时候上网查资料。",
+"r": "小雨{Xiǎoyǔ}有时候{yǒu shíhou}上网{shàng wǎng}＿＿。"
+},
+{
+"k": "open",
+"q": "星期六下午小雨去哪儿？",
+"a": "她去公园或者超市。",
+"r": "星期六{Xīngqīliù}下午{xiàwǔ}小雨{Xiǎoyǔ}去{qù}哪儿{nǎr}？"
+},
+{
+"k": "ord",
+"q": "Sắp xếp theo thứ tự xuất hiện trong bài",
+"o": [
+"大明问小雨晚上做什么。",
+"小雨说她很少看电视剧。",
+"大明想跟小雨一起去。"
+]
+}
+],
+"story": [
+{
+"img": "/img/textlab16/fuxi.jpg",
+"kw": "复习课文",
+"r": "复习{fùxí}课文{kèwén}"
+},
+{
+"img": "/img/textlab16/shangwang.jpg",
+"kw": "上网查资料",
+"r": "上网{shàng wǎng}查资料{chá zīliào}"
+},
+{
+"img": "/img/textlab16/dianying.jpg",
+"kw": "看中文电影",
+"r": "看{kàn}中文{Zhōngwén}电影{diànyǐng}"
+},
+{
+"img": "/img/textlab16/jieshu.jpg",
+"kw": "去图书馆借书",
+"r": "去{qù}图书馆{túshūguǎn}借书{jiè shū}"
+},
+{
+"img": "/img/textlab16/gongyuan.jpg",
+"kw": "去公园",
+"r": "去{qù}公园{gōngyuán}"
+}
+]
+},
+{
+"id": "b16-p1",
+"kind": "p",
+"title": "小雨的星期六",
+"vi": "Thứ bảy của Tiểu Vũ",
+"chars": {
+"旁白": "f"
+},
+"lines": [
+{
+"c": "旁白",
+"t": "星期六上午，小雨去图书馆借书。",
+"r": "星期六{Xīngqīliù}上午{shàngwǔ}，小雨{Xiǎoyǔ}去{qù}图书馆{túshūguǎn}借书{jiè shū}。",
+"vi": "Sáng thứ bảy, Tiểu Vũ đi thư viện mượn sách."
+},
+{
+"c": "旁白",
+"t": "图书馆很安静，她在那儿看书、做练习。",
+"r": "图书馆{Túshūguǎn}很{hěn}安静{ānjìng}，她{tā}在{zài}那儿{nàr}看书{kàn shū}、做练习{zuò liànxí}。",
+"vi": "Thư viện rất yên tĩnh, cô ấy đọc sách và làm bài tập ở đó."
+},
+{
+"c": "旁白",
+"t": "中午她回宿舍休息。",
+"r": "中午{Zhōngwǔ}她{tā}回{huí}宿舍{sùshè}休息{xiūxi}。",
+"vi": "Buổi trưa cô ấy về ký túc xá nghỉ ngơi."
+},
+{
+"c": "旁白",
+"t": "下午她跟朋友一起去公园玩儿。",
+"r": "下午{Xiàwǔ}她{tā}跟{gēn}朋友{péngyou}一起{yìqǐ}去{qù}公园{gōngyuán}玩儿{wánr}。",
+"vi": "Buổi chiều cô ấy cùng bạn đi công viên chơi."
+},
+{
+"c": "旁白",
+"t": "晚上她预习生词，或者上网跟朋友聊天儿。",
+"r": "晚上{Wǎnshang}她{tā}预习{yùxí}生词{shēngcí}，或者{huòzhě}上网{shàng wǎng}跟{gēn}朋友{péngyou}聊天儿{liáotiānr}。",
+"vi": "Buổi tối cô ấy chuẩn bị trước từ mới, hoặc lên mạng trò chuyện với bạn."
+},
+{
+"c": "旁白",
+"t": "她很少看电视，但是常看中文电影。",
+"r": "她{Tā}很少{hěn shǎo}看{kàn}电视{diànshì}，但是{dànshì}常{cháng}看{kàn}中文{Zhōngwén}电影{diànyǐng}。",
+"vi": "Cô ấy ít xem tivi nhưng thường xem phim tiếng Trung."
+}
+],
+"qs": [
+{
+"k": "tf",
+"q": "小雨中午在图书馆休息。",
+"a": false,
+"ex": "中午她回宿舍休息。",
+"r": "小雨{Xiǎoyǔ}中午{zhōngwǔ}在{zài}图书馆{túshūguǎn}休息{xiūxi}。"
+},
+{
+"k": "mc",
+"q": "图书馆怎么样？",
+"o": [
+"很安静",
+"很小",
+"很漂亮"
+],
+"a": 0,
+"ex": "图书馆很安静。",
+"r": "图书馆{Túshūguǎn}怎么样{zěnmeyàng}？"
+},
+{
+"k": "mc",
+"q": "小雨跟谁一起去公园？",
+"o": [
+"老师",
+"妈妈",
+"朋友"
+],
+"a": 2,
+"ex": "下午她跟朋友一起去公园玩儿。",
+"r": "小雨{Xiǎoyǔ}跟{gēn}谁{shéi}一起{yìqǐ}去{qù}公园{gōngyuán}？"
+},
+{
+"k": "fill",
+"q": "晚上她＿＿生词。",
+"a": [
+"预习"
+],
+"ex": "晚上她预习生词。",
+"r": "晚上{Wǎnshang}她{tā}＿＿生词{shēngcí}。"
+},
+{
+"k": "open",
+"q": "小雨常看什么？",
+"a": "她常看中文电影。",
+"r": "小雨{Xiǎoyǔ}常{cháng}看{kàn}什么{shénme}？"
+},
+{
+"k": "ord",
+"q": "Sắp xếp theo thứ tự xuất hiện trong bài",
+"o": [
+"去图书馆借书",
+"回宿舍休息",
+"去公园玩儿",
+"预习生词"
+]
+}
+],
+"story": [
+{
+"img": "/img/textlab16/jieshu.jpg",
+"kw": "去图书馆借书",
+"r": "去{qù}图书馆{túshūguǎn}借书{jiè shū}"
+},
+{
+"img": "/img/textlab16/kanshu.jpg",
+"kw": "看书",
+"r": "看书{kàn shū}"
+},
+{
+"img": "/img/textlab16/sushe.jpg",
+"kw": "回宿舍休息",
+"r": "回{huí}宿舍{sùshè}休息{xiūxi}"
+},
+{
+"img": "/img/textlab16/gongyuan.jpg",
+"kw": "去公园玩儿",
+"r": "去{qù}公园{gōngyuán}玩儿{wánr}"
+},
+{
+"img": "/img/textlab16/fuxi.jpg",
+"kw": "预习生词",
+"r": "预习{yùxí}生词{shēngcí}"
+},
+{
+"img": "/img/textlab16/dianying.jpg",
+"kw": "看中文电影",
+"r": "看{kàn}中文{Zhōngwén}电影{diànyǐng}"
+}
+]
+}
+]
+},
+"22": {
+"level": 2,
+"title": "我打算请老师教我京剧",
+"words": [
+{
+"t": "爱好",
+"r": "爱好{àihào}",
+"vi": "sở thích"
+},
+{
+"t": "京剧",
+"r": "京剧{jīngjù}",
+"vi": "Kinh kịch"
+},
+{
+"t": "电脑",
+"r": "电脑{diànnǎo}",
+"vi": "máy tính"
+},
+{
+"t": "玩",
+"r": "玩{wán}",
+"vi": "chơi"
+},
+{
+"t": "画儿",
+"r": "画儿{huàr}",
+"vi": "bức tranh"
+},
+{
+"t": "画",
+"r": "画{huà}",
+"vi": "vẽ"
+},
+{
+"t": "书法",
+"r": "书法{shūfǎ}",
+"vi": "thư pháp"
+},
+{
+"t": "唱",
+"r": "唱{chàng}",
+"vi": "hát"
+},
+{
+"t": "让",
+"r": "让{ràng}",
+"vi": "để, cho phép, bảo ai làm gì"
+},
+{
+"t": "心情",
+"r": "心情{xīnqíng}",
+"vi": "tâm trạng"
+},
+{
+"t": "大家",
+"r": "大家{dàjiā}",
+"vi": "mọi người, cả lớp"
+},
+{
+"t": "业余",
+"r": "业余{yèyú}",
+"vi": "ngoài giờ làm hoặc giờ học"
+},
+{
+"t": "喜欢",
+"r": "喜欢{xǐhuan}",
+"vi": "thích"
+},
+{
+"t": "感兴趣",
+"r": "感兴趣{gǎn xìngqù}",
+"vi": "có hứng thú, quan tâm"
+},
+{
+"t": "非常",
+"r": "非常{fēicháng}",
+"vi": "rất"
+},
+{
+"t": "特别",
+"r": "特别{tèbié}",
+"vi": "đặc biệt, rất"
+},
+{
+"t": "感到",
+"r": "感到{gǎndào}",
+"vi": "cảm thấy"
+},
+{
+"t": "愉快",
+"r": "愉快{yúkuài}",
+"vi": "vui vẻ, vui thích"
+},
+{
+"t": "以前",
+"r": "以前{yǐqián}",
+"vi": "trước đây, trước khi"
+},
+{
+"t": "自己",
+"r": "自己{zìjǐ}",
+"vi": "bản thân, tự mình"
+},
+{
+"t": "下课",
+"r": "下课{xià kè}",
+"vi": "tan học, kết thúc tiết học"
+},
+{
+"t": "完",
+"r": "完{wán}",
+"vi": "xong, hoàn tất"
+},
+{
+"t": "惊讶",
+"r": "惊讶{jīngyà}",
+"vi": "ngạc nhiên"
+},
+{
+"t": "老外",
+"r": "老外{lǎowài}",
+"vi": "người nước ngoài (khẩu ngữ)"
+},
+{
+"t": "笔记本",
+"r": "笔记本{bǐjìběn}",
+"vi": "sổ tay, vở ghi chép"
+},
+{
+"t": "唱歌",
+"r": "唱歌{chànggē}",
+"vi": "ca hát"
+},
+{
+"t": "希望",
+"r": "希望{xīwàng}",
+"vi": "hy vọng"
+},
+{
+"t": "演出",
+"r": "演出{yǎnchū}",
+"vi": "biểu diễn, buổi biểu diễn"
+},
+{
+"t": "足球",
+"r": "足球{zúqiú}",
+"vi": "bóng đá"
+},
+{
+"t": "比赛",
+"r": "比赛{bǐsài}",
+"vi": "thi đấu, trận đấu"
+},
+{
+"t": "网球",
+"r": "网球{wǎngqiú}",
+"vi": "quần vợt"
+},
+{
+"t": "太极拳",
+"r": "太极拳{tàijíquán}",
+"vi": "thái cực quyền"
+},
+{
+"t": "武术",
+"r": "武术{wǔshù}",
+"vi": "võ thuật"
+},
+{
+"t": "打羽毛球",
+"r": "打羽毛球{dǎ yǔmáoqiú}",
+"vi": "chơi cầu lông"
+},
+{
+"t": "打匹克球",
+"r": "打匹克球{dǎ pǐkèqiú}",
+"vi": "chơi pickleball"
+}
+],
+"ex": [
+{
+"t": "你有什么爱好？",
+"r": "你{Nǐ}有{yǒu}什么{shénme}爱好{àihào}？",
+"vi": "Bạn có sở thích gì?"
+},
+{
+"t": "我的爱好是看书。",
+"r": "我{Wǒ}的{de}爱好{àihào}是{shì}看书{kàn shū}。",
+"vi": "Sở thích của tôi là đọc sách."
+},
+{
+"t": "我妈妈常常看京剧。",
+"r": "我{Wǒ}妈妈{māma}常常{chángcháng}看{kàn}京剧{jīngjù}。",
+"vi": "Mẹ tôi thường xem kinh kịch."
+},
+{
+"t": "我们一起去看京剧吧。",
+"r": "我们{Wǒmen}一起{yìqǐ}去{qù}看{kàn}京剧{jīngjù}吧{ba}。",
+"vi": "Chúng ta cùng đi xem kinh kịch nhé."
+},
+{
+"t": "我喜欢玩电脑。",
+"r": "我{Wǒ}喜欢{xǐhuan}玩{wán}电脑{diànnǎo}。",
+"vi": "Tôi thích chơi máy tính."
+},
+{
+"t": "我正在学书法。",
+"r": "我{Wǒ}正在{zhèngzài}学{xué}书法{shūfǎ}。",
+"vi": "Tôi đang học thư pháp."
+},
+{
+"t": "我还想学唱京剧。",
+"r": "我{Wǒ}还{hái}想{xiǎng}学{xué}唱{chàng}京剧{jīngjù}。",
+"vi": "Tôi còn muốn học hát kinh kịch."
+},
+{
+"t": "老师让我们谈谈爱好。",
+"r": "老师{Lǎoshī}让{ràng}我们{wǒmen}谈谈{tántan}爱好{àihào}。",
+"vi": "Cô giáo bảo chúng tôi nói về sở thích."
+},
+{
+"t": "你今天心情怎么样？",
+"r": "你{Nǐ}今天{jīntiān}心情{xīnqíng}怎么样{zěnmeyàng}？",
+"vi": "Hôm nay tâm trạng bạn thế nào?"
+},
+{
+"t": "你业余时间常常做什么？",
+"r": "你{Nǐ}业余{yèyú}时间{shíjiān}常常{chángcháng}做{zuò}什么{shénme}？",
+"vi": "Thời gian rảnh bạn thường làm gì?"
+},
+{
+"t": "你对京剧感兴趣吗？",
+"r": "你{Nǐ}对{duì}京剧{jīngjù}感兴趣{gǎn xìngqù}吗{ma}？",
+"vi": "Bạn có hứng thú với kinh kịch không?"
+},
+{
+"t": "我对书法非常感兴趣。",
+"r": "我{Wǒ}对{duì}书法{shūfǎ}非常{fēicháng}感兴趣{gǎn xìngqù}。",
+"vi": "Tôi rất hứng thú với thư pháp."
+},
+{
+"t": "我来中国以前就喜欢书法。",
+"r": "我{Wǒ}来{lái}中国{Zhōngguó}以前{yǐqián}就{jiù}喜欢{xǐhuan}书法{shūfǎ}。",
+"vi": "Trước khi đến Trung Quốc tôi đã thích thư pháp."
+},
+{
+"t": "这张画儿是我自己画的。",
+"r": "这{Zhè}张{zhāng}画儿{huàr}是{shì}我{wǒ}自己{zìjǐ}画{huà}的{de}。",
+"vi": "Bức tranh này do tôi tự vẽ."
+},
+{
+"t": "我们今天几点下课？",
+"r": "我们{Wǒmen}今天{jīntiān}几点{jǐ diǎn}下课{xiàkè}？",
+"vi": "Hôm nay mấy giờ chúng ta tan học?"
+},
+{
+"t": "我做完作业了。",
+"r": "我{Wǒ}做{zuò}完{wán}作业{zuòyè}了{le}。",
+"vi": "Tôi làm xong bài tập rồi."
+},
+{
+"t": "老师感到很惊讶。",
+"r": "老师{Lǎoshī}感到{gǎndào}很{hěn}惊讶{jīngyà}。",
+"vi": "Cô giáo rất ngạc nhiên."
+},
+{
+"t": "麦克有一台笔记本电脑。",
+"r": "麦克{Màikè}有{yǒu}一{yì}台{tái}笔记本{bǐjìběn}电脑{diànnǎo}。",
+"vi": "Mike có một chiếc laptop."
+},
+{
+"t": "我希望以后能唱京剧。",
+"r": "我{Wǒ}希望{xīwàng}以后{yǐhòu}能{néng}唱{chàng}京剧{jīngjù}。",
+"vi": "Tôi hy vọng sau này có thể hát kinh kịch."
+},
+{
+"t": "我常常看足球比赛。",
+"r": "我{Wǒ}常常{chángcháng}看{kàn}足球{zúqiú}比赛{bǐsài}。",
+"vi": "Tôi thường xem trận đấu bóng đá."
+},
+{
+"t": "我下课以后常常打网球。",
+"r": "我{Wǒ}下课{xiàkè}以后{yǐhòu}常常{chángcháng}打网球{dǎ wǎngqiú}。",
+"vi": "Sau giờ học tôi thường đánh quần vợt."
+},
+{
+"t": "我对武术特别感兴趣。",
+"r": "我{Wǒ}对{duì}武术{wǔshù}特别{tèbié}感兴趣{gǎn xìngqù}。",
+"vi": "Tôi đặc biệt hứng thú với võ thuật."
+},
+{
+"t": "我也想学打匹克球。",
+"r": "我{Wǒ}也{yě}想{xiǎng}学{xué}打{dǎ}匹克球{pǐkèqiú}。",
+"vi": "Tôi cũng muốn học chơi pickleball."
+}
+],
+"texts": [
+{
+"id": "b22-d1",
+"kind": "d",
+"title": "谈谈自己的爱好",
+"vi": "Nói về sở thích của mình",
+"chars": {
+"王老师": "m",
+"安娜": "f",
+"大明": "m",
+"小雨": "f"
+},
+"lines": [
+{
+"c": "王老师",
+"t": "今天大家谈谈自己的爱好，好吗？",
+"r": "今天{Jīntiān}大家{dàjiā}谈谈{tántan}自己的{zìjǐ de}爱好{àihào}，好{hǎo}吗{ma}？",
+"vi": "Hôm nay mọi người nói về sở thích của mình nhé?"
+},
+{
+"c": "安娜",
+"t": "好！我对中国书法特别感兴趣。",
+"r": "好{Hǎo}！我{Wǒ}对{duì}中国{Zhōngguó}书法{shūfǎ}特别{tèbié}感兴趣{gǎn xìngqù}。",
+"vi": "Vâng! Em đặc biệt hứng thú với thư pháp Trung Quốc."
+},
+{
+"c": "王老师",
+"t": "你来中国以前就喜欢书法吗？",
+"r": "你{Nǐ}来{lái}中国{Zhōngguó}以前{yǐqián}就{jiù}喜欢{xǐhuan}书法{shūfǎ}吗{ma}？",
+"vi": "Trước khi đến Trung Quốc em đã thích thư pháp rồi à?"
+},
+{
+"c": "安娜",
+"t": "对，我打算请一个老师教我。",
+"r": "对{Duì}，我{wǒ}打算{dǎsuàn}请{qǐng}一{yí}个{ge}老师{lǎoshī}教{jiāo}我{wǒ}。",
+"vi": "Đúng ạ, em định mời một thầy giáo dạy em."
+},
+{
+"c": "王老师",
+"t": "大明，你业余时间常做什么？",
+"r": "大明{Dàmíng}，你{nǐ}业余{yèyú}时间{shíjiān}常{cháng}做{zuò}什么{shénme}？",
+"vi": "Đại Minh, thời gian rảnh em thường làm gì?"
+},
+{
+"c": "大明",
+"t": "下课以后，我常跟同学一起打网球。",
+"r": "下课{Xiàkè}以后{yǐhòu}，我{wǒ}常{cháng}跟{gēn}同学{tóngxué}一起{yìqǐ}打网球{dǎ wǎngqiú}。",
+"vi": "Sau giờ học, em thường cùng bạn học chơi quần vợt."
+},
+{
+"c": "王老师",
+"t": "小雨，你呢？",
+"r": "小雨{Xiǎoyǔ}，你{nǐ}呢{ne}？",
+"vi": "Tiểu Vũ, còn em?"
+},
+{
+"c": "小雨",
+"t": "我喜欢唱歌，唱歌让我心情愉快。",
+"r": "我{Wǒ}喜欢{xǐhuan}唱歌{chànggē}，唱歌{chànggē}让{ràng}我{wǒ}心情{xīnqíng}愉快{yúkuài}。",
+"vi": "Em thích ca hát, ca hát làm em thấy vui vẻ."
+},
+{
+"c": "大明",
+"t": "王老师，您有什么爱好？",
+"r": "王老师{Wáng lǎoshī}，您{nín}有{yǒu}什么{shénme}爱好{àihào}？",
+"vi": "Thầy Vương, thầy có sở thích gì ạ?"
+},
+{
+"c": "王老师",
+"t": "我非常喜欢京剧，希望以后能请大家一起去看。",
+"r": "我{Wǒ}非常{fēicháng}喜欢{xǐhuan}京剧{jīngjù}，希望{xīwàng}以后{yǐhòu}能{néng}请{qǐng}大家{dàjiā}一起{yìqǐ}去{qù}看{kàn}。",
+"vi": "Thầy rất thích Kinh kịch, hy vọng sau này có thể mời mọi người cùng đi xem."
+}
+],
+"qs": [
+{
+"k": "tf",
+"q": "安娜来中国以前就喜欢书法。",
+"a": true,
+"ex": "王老师问：你来中国以前就喜欢书法吗？安娜说：对。",
+"r": "安娜{Ānnà}来{lái}中国{Zhōngguó}以前{yǐqián}就{jiù}喜欢{xǐhuan}书法{shūfǎ}。"
+},
+{
+"k": "tf",
+"q": "大明常跟同学一起打羽毛球。",
+"a": false,
+"ex": "大明说：我常跟同学一起打网球。",
+"r": "大明{Dàmíng}常{cháng}跟{gēn}同学{tóngxué}一起{yìqǐ}打{dǎ}羽毛球{yǔmáoqiú}。"
+},
+{
+"k": "mc",
+"q": "什么让小雨心情愉快？",
+"o": [
+"看电影",
+"唱歌",
+"画画儿"
+],
+"a": 1,
+"ex": "唱歌让我心情愉快。",
+"r": "什么{Shénme}让{ràng}小雨{Xiǎoyǔ}心情{xīnqíng}愉快{yúkuài}？"
+},
+{
+"k": "mc",
+"q": "王老师的爱好是什么？",
+"o": [
+"书法",
+"网球",
+"京剧"
+],
+"a": 2,
+"ex": "我非常喜欢京剧。",
+"r": "王老师{Wáng lǎoshī}的{de}爱好{àihào}是{shì}什么{shénme}？"
+},
+{
+"k": "fill",
+"q": "安娜打算请一个＿＿教她书法。",
+"a": [
+"老师"
+],
+"ex": "我打算请一个老师教我。",
+"r": "安娜{Ānnà}打算{dǎsuàn}请{qǐng}一{yí}个{ge}＿＿教她{jiāo tā}书法{shūfǎ}。"
+},
+{
+"k": "open",
+"q": "下课以后大明常做什么？",
+"a": "他常跟同学一起打网球。",
+"r": "下课{Xiàkè}以后{yǐhòu}大明{Dàmíng}常{cháng}做{zuò}什么{shénme}？"
+},
+{
+"k": "ord",
+"q": "Sắp xếp theo thứ tự xuất hiện trong bài",
+"o": [
+"安娜谈书法。",
+"大明谈网球。",
+"小雨谈唱歌。",
+"王老师谈京剧。"
+]
+}
+],
+"story": [
+{
+"img": "/img/bai22/shufa.jpg",
+"kw": "对书法感兴趣",
+"r": "对{duì}书法{shūfǎ}感兴趣{gǎn xìngqù}"
+},
+{
+"img": "/img/bai22/wangqiu.jpg",
+"kw": "打网球",
+"r": "打网球{dǎ wǎngqiú}"
+},
+{
+"img": "/img/bai22/changge.jpg",
+"kw": "喜欢唱歌",
+"r": "喜欢{xǐhuan}唱歌{chànggē}"
+},
+{
+"img": "/img/bai22/jingju.jpg",
+"kw": "喜欢京剧",
+"r": "喜欢{xǐhuan}京剧{jīngjù}"
+}
+]
+},
+{
+"id": "b22-p1",
+"kind": "p",
+"title": "安娜的爱好",
+"vi": "Sở thích của Anna",
+"chars": {
+"旁白": "f"
+},
+"lines": [
+{
+"c": "旁白",
+"t": "安娜的爱好很多。",
+"r": "安娜{Ānnà}的{de}爱好{àihào}很多{hěn duō}。",
+"vi": "Anna có rất nhiều sở thích."
+},
+{
+"c": "旁白",
+"t": "来中国以前，她就喜欢画画儿。",
+"r": "来{Lái}中国{Zhōngguó}以前{yǐqián}，她{tā}就{jiù}喜欢{xǐhuan}画画儿{huà huàr}。",
+"vi": "Trước khi đến Trung Quốc, cô ấy đã thích vẽ tranh."
+},
+{
+"c": "旁白",
+"t": "现在她对书法特别感兴趣，请王老师教她。",
+"r": "现在{Xiànzài}她{tā}对{duì}书法{shūfǎ}特别{tèbié}感兴趣{gǎn xìngqù}，请{qǐng}王老师{Wáng lǎoshī}教她{jiāo tā}。",
+"vi": "Bây giờ cô ấy đặc biệt hứng thú với thư pháp, nhờ thầy Vương dạy."
+},
+{
+"c": "旁白",
+"t": "下课以后，她常常自己练习。",
+"r": "下课{Xiàkè}以后{yǐhòu}，她{tā}常常{chángcháng}自己{zìjǐ}练习{liànxí}。",
+"vi": "Sau giờ học, cô ấy thường tự luyện tập."
+},
+{
+"c": "旁白",
+"t": "周末，她跟朋友一起去看京剧演出。",
+"r": "周末{Zhōumò}，她{tā}跟{gēn}朋友{péngyou}一起{yìqǐ}去{qù}看{kàn}京剧{jīngjù}演出{yǎnchū}。",
+"vi": "Cuối tuần, cô ấy cùng bạn đi xem biểu diễn Kinh kịch."
+},
+{
+"c": "旁白",
+"t": "她说，这些爱好让她感到很愉快。",
+"r": "她{Tā}说{shuō}，这些{zhèxiē}爱好{àihào}让{ràng}她{tā}感到{gǎndào}很{hěn}愉快{yúkuài}。",
+"vi": "Cô ấy nói những sở thích này làm cô ấy thấy rất vui."
+}
+],
+"qs": [
+{
+"k": "tf",
+"q": "安娜来中国以后喜欢画画儿。",
+"a": false,
+"ex": "来中国以前，她就喜欢画画儿。",
+"r": "安娜{Ānnà}来{lái}中国{Zhōngguó}以后{yǐhòu}喜欢{xǐhuan}画画儿{huà huàr}。"
+},
+{
+"k": "mc",
+"q": "谁教安娜书法？",
+"o": [
+"大明",
+"王老师",
+"小雨"
+],
+"a": 1,
+"ex": "她请王老师教她。",
+"r": "谁{Shéi}教{jiāo}安娜{Ānnà}书法{shūfǎ}？"
+},
+{
+"k": "mc",
+"q": "周末安娜做什么？",
+"o": [
+"看京剧演出",
+"打网球",
+"玩电脑"
+],
+"a": 0,
+"ex": "周末，她跟朋友一起去看京剧演出。",
+"r": "周末{Zhōumò}安娜{Ānnà}做{zuò}什么{shénme}？"
+},
+{
+"k": "fill",
+"q": "这些爱好让她感到很＿＿。",
+"a": [
+"愉快"
+],
+"ex": "这些爱好让她感到很愉快。",
+"r": "这些{Zhèxiē}爱好{àihào}让{ràng}她{tā}感到{gǎndào}很{hěn}＿＿。"
+},
+{
+"k": "open",
+"q": "下课以后安娜常常做什么？",
+"a": "她常常自己练习书法。",
+"r": "下课{Xiàkè}以后{yǐhòu}安娜{Ānnà}常常{chángcháng}做{zuò}什么{shénme}？"
+},
+{
+"k": "ord",
+"q": "Sắp xếp theo thứ tự xuất hiện trong bài",
+"o": [
+"喜欢画画儿",
+"请老师教书法",
+"自己练习",
+"看京剧演出"
+]
+}
+],
+"story": [
+{
+"img": "/img/bai22/hua.jpg",
+"kw": "喜欢画画儿",
+"r": "喜欢{xǐhuan}画画儿{huà huàr}"
+},
+{
+"img": "/img/bai22/shufa.jpg",
+"kw": "练习书法",
+"r": "练习{liànxí}书法{shūfǎ}"
+},
+{
+"img": "/img/bai22/yanchu.jpg",
+"kw": "看京剧演出",
+"r": "看{kàn}京剧{jīngjù}演出{yǎnchū}"
+},
+{
+"img": "/img/bai22/yukuai.jpg",
+"kw": "感到很愉快",
+"r": "感到{gǎndào}很{hěn}愉快{yúkuài}"
+}
+]
+}
+]
+}
+}

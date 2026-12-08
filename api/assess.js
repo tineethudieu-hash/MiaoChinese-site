@@ -214,22 +214,10 @@ async function getAud(exId, q) {
 async function audIds(ex) { const [a, o] = await R(['HKEYS', 'as:au'], ['HKEYS', 'as:aud:' + ex.id]); return lisQ(ex).filter(q => a.includes(audKey(q)) || o.includes(q.id)).map(q => q.id); }
 async function moveAud(ex) { const [o] = await R(['HKEYS', 'as:aud:' + ex.id]); for (const q of lisQ(ex)) if (o.includes(q.id)) { const d = await getAud(ex.id, q); await putAud(q, d, 'co'); await R(['HDEL', 'as:aud:' + ex.id, q.id]); } }
 // Giọng chuẩn: nữ Sulafat, nam Charon (Gemini TTS). Nhịp theo tài liệu dự án skill-chi-dan-giong-doc-tieng-trung. Khoá GEMINI_API_KEY chỉ ở biến môi trường.
-const VOICE = { f: 'Sulafat', m: 'Charon' }, TTS = process.env.ASSESS_TTS_MODEL || 'gemini-3.8-flash-tts';
-const CORE = ' Natural spoken Mandarin, crisp articulation, full pitch movement, all four tones clearly audible. Let every tone contour finish before moving to the next syllable.';
-const PACE = { word: 'Speaking slowly and deliberately, like a teacher modeling pronunciation for absolute beginners; every syllable given its full length.', slow: 'Speaking slowly and clearly, unhurried teaching pace, every syllable fully formed, never rushing through a phrase.', mid: 'Measured, natural reading pace, slightly slower than conversation, never rushing.' };
-const styleOf = (q, lv) => (q.tr.length === 1 && !/[。？！，]/.test(q.tr[0][1]) ? PACE.word : lv <= 2 ? PACE.slow : PACE.mid) + CORE;
-const cfgOf = (q, lv) => sha(TTS + JSON.stringify(VOICE) + styleOf(q, lv)).slice(0, 12);
-async function tts(q, lv) {
-  const style = styleOf(q, lv), who = [...new Set(q.tr.map(t => t[0]))], two = who.length > 1;
-  const parts = q.tr.map(t => ({ text: t[1], speech_metadata: { ...(two ? { speaker: t[0] } : {}), style } }));
-  const speechConfig = two ? { multiSpeakerVoiceConfig: { speakerVoiceConfigs: who.map(w => ({ speaker: w, voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[w] } } })) } } : { voiceConfig: { voice: VOICE[who[0]] } };
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + TTS + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY.trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseModalities: ['AUDIO'], speechConfig } }) });
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('TTS ' + r.status + ' ' + String((j.error || {}).status || '').slice(0, 60));
-  const d = (((((j.candidates || [])[0] || {}).content || {}).parts || []).find(p => p.inlineData) || {}).inlineData; if (!d || !d.data) throw new Error('TTS không trả âm thanh');
-  let b = Buffer.from(d.data, 'base64');
-  if (b.slice(0, 4).toString() !== 'RIFF') { const h = Buffer.alloc(44), sr = +((/rate=(\d+)/.exec(d.mimeType || '') || [])[1] || 24000); h.write('RIFF', 0); h.writeUInt32LE(36 + b.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(sr, 24); h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(b.length, 40); b = Buffer.concat([h, b]); }
-  if (b.length < 8000 || b.length > 3000000) throw new Error('TTS trả âm thanh bất thường'); return 'data:audio/wav;base64,' + b.toString('base64');
-}
+const V = require('./_voice.js');
+const styleOf = (q, lv) => q.tr.length === 1 && !/[。？！，]/.test(q.tr[0][1]) ? V.STYLE.w : lv <= 2 ? V.STYLE.e : lv <= 4 ? V.STYLE.d : V.STYLE.l;
+const cfgOf = (q, lv) => sha(V.MODEL + JSON.stringify(V.VOICE) + styleOf(q, lv)).slice(0, 12);
+const tts = async (q, lv) => 'data:audio/wav;base64,' + (await V.tts(q.tr, styleOf(q, lv))).toString('base64');
 // Chỉ tạo câu còn thiếu, hoặc câu giọng máy có cấu hình giọng đã đổi. Không ghi đè bản cô tự thu.
 async function genAudio(ex, ms, only) {
   const lv = (ex.hsk || {}).level || 1, [af, o] = await R(['HGETALL', 'as:au'], ['HKEYS', 'as:aud:' + ex.id]), A = HJ(af), end = Date.now() + ms;
@@ -560,4 +548,4 @@ module.exports = async (req, res) => {
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
 
-Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true) });
+Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL } });
