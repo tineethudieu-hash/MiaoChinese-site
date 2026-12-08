@@ -37,7 +37,7 @@ const T = {
     if (!b.force && (s === 'ok' || s === 'pending')) return { skip: true, st: s };
     const [lock] = await R(['SET', 'tl:lock:' + it.id, '1', 'NX', 'EX', 60]); if (!lock) throw new E(409, 'Câu này đang được tạo.', { busy: 1 });
     try { const w = c.voice === V.VOICE.m ? 'm' : 'f'; return { st: 'pending', new: await store(it, await V.tts([[w, it.t]], c.style), { voice: c.voice, style: c.style, model: V.MODEL, sum: sum(it, c), src: 'ai' }) }; }
-    catch (e) { const m = String(e.message).slice(0, 160); await R(['HSET', 'tl:fail', it.id, m]); throw new E(502, m, { code: e.code, retry: e.code === 429 || e.code >= 500 || e.name === 'TimeoutError' }); } finally { await R(['DEL', 'tl:lock:' + it.id]); }
+    catch (e) { const m = String(e.message).slice(0, 300); await R(['HSET', 'tl:fail', it.id, m]); throw new E(502, m, { code: e.code, retry: e.code === 429 || e.code >= 500 || e.name === 'TimeoutError' }); } finally { await R(['DEL', 'tl:lock:' + it.id]); }
   },
   async upload(b) { const it = await find(b.id); if (!b.data || b.data.length > MAXUP) throw new E(400, 'Tệp quá lớn.'); try { return { new: await store(it, Buffer.from(String(b.data).split(',').pop(), 'base64'), { voice: 'Tệp cô tải lên', src: 'up' }) }; } catch (e) { throw new E(400, e.message); } },
   async config(b) { const it = await find(b.id), v = { ...(Object.values(V.VOICE).includes(b.voice) && b.voice !== V.VOICE[it.w] ? { voice: b.voice } : {}), ...(b.style && b.style.trim() !== V.STYLE[it.type] ? { style: String(b.style).trim().slice(0, 1500) } : {}) }; await R(Object.keys(v).length ? ['HSET', 'tl:o', it.id, JSON.stringify(v)] : ['HDEL', 'tl:o', it.id]); return { ok: true }; },

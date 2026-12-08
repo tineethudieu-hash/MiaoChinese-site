@@ -226,7 +226,7 @@ async function genAudio(ex, ms, only) {
   if (!process.env.GEMINI_API_KEY) return { ...out, reason: 'no_key' };
   const [f, lock] = await R(['GET', 'as:ttsfail'], ['SET', 'as:ttslock', '1', 'NX', 'EX', 70]); if (+f >= 5 && !only) return { ...out, reason: 'paused' }; if (!lock) return { ...out, reason: 'busy' };
   try { for (const q of need) { if (Date.now() > end) break; await putAud(q, await tts(q, lv), 'gemini', cfgOf(q, lv)); if (only) await R(['HDEL', 'as:aud:' + ex.id, q.id]); out.made++; out.missing--; } }
-  catch (e) { out.reason = String(e.message).slice(0, 120); await R(['INCR', 'as:ttsfail'], ['EXPIRE', 'as:ttsfail', 900]); }
+  catch (e) { out.reason = String(e.message).slice(0, 300); await R(['INCR', 'as:ttsfail'], ['EXPIRE', 'as:ttsfail', 900]); }
   finally { await R(['DEL', 'as:ttslock']); }
   if (out.made) await hist(ex.id, 'Hệ thống', ex.ver, 'Tạo giọng đọc cho ' + out.made + ' câu nghe'); return out;
 }
