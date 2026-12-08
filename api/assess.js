@@ -75,12 +75,48 @@ async function loadAtt(sid, pid) {
   for (const k in h) if (/^adv\d+$/.test(k)) o.adv[k.slice(3)] = +h[k]; return o;
 }
 
+/* ---------- quy tắc pinyin ----------
+   Cách ghi: 今天{Jīntiān}真{zhēn}冷{lěng}。   Pinyin là dữ liệu đề (luôn hiện): （　）{=chá}
+   Benchmark: theo 新版HSK（1-6级）考试结构与样题示例 (CTI, 12/2025). q = câu hỏi / bài đọc, o = đáp án / ngân hàng từ. Học viên không bật/tắt được.
+   Lời thoại phần nghe không in trên đề. HSK 3–6 không in pinyin, riêng HSK 3 Viết phần 1 có pinyin ở chỗ trống (dạng {=…}). */
+const N = {}, Q = { q: 1 }, O = { o: 1 }, QO = { q: 1, o: 1 };
+const PINYIN = {
+  1: { L1: N, L2: O, L3: N, L4: O, R1: Q, R2: QO, R3: QO, R4: QO },
+  2: { L1: N, L2: N, L3: O, R1: Q, R2: QO, R3: QO, R4: QO, W1: Q, W2: Q },
+  3: { L1: N, L2: N, L3: N, R1: N, R2: N, R3: N, W1: N, W2: N },
+  4: { L1: N, L2: N, R1: N, R2: N, R3: N, W1: N, W2: N },
+  5: { L1: N, L2: N, R1: N, R2: N, R3: N, W1: N, W2: N },
+  6: { L1: N, L2: N, L3: N, R1: N, R2: N, R3: N, W1: N, W2: N }
+};
+const GAP = { '2W2': 1, '3W1': 1 };                                               // dạng viết chữ theo pinyin: bắt buộc có {=pinyin}
+const MODE = { none: N, q: Q, o: O, all: QO };                                    // Mastery: cô chọn khi tạo kỳ thi, mặc định không pinyin
+const pyRule = (ex, s, g) => s.part === 'A' ? (PINYIN[(ex.hsk || {}).level] || {})[g.fmt] || N : MODE[g.py] || N;
+const hidePy = (r, show) => r && (show ? r : r.replace(/\{[^=][^{}]*\}/g, ''));
+const plain = r => r.replace(/（[\s　]*）\{=([^{}]+)\}/g, '（$1）').replace(/\{[^{}]*\}/g, '');
+const bare = r => /[\u4e00-\u9fff]/.test(String(r || '').replace(/[\u4e00-\u9fff]+\{[^{}]+\}/g, ''));   // còn chữ Hán thiếu pinyin
+function syncPy(x, strict) {
+  for (const s of x.sections) for (const g of s.groups) {
+    if (g.textr) g.text = plain(g.textr);
+    [...(g.bank || []), ...g.qs.flatMap(q => q.o || [])].forEach(o => { if (o.r) o.t = plain(o.r); });
+    g.qs.forEach(q => { if (q.r) q.p = plain(q.r); });
+    if (s.part !== 'A') continue;
+    const lv = (x.hsk || {}).level, rule = (PINYIN[lv] || {})[g.fmt];
+    if (!rule) { if (strict) throw new E(400, 'Đề này chưa theo quy tắc pinyin HSK 3.0 (' + g.title + '). Cô dùng tệp đề bản mới nhất.'); continue; }
+    for (const q of g.qs) {
+      if (rule.q && bare(q.r || q.p)) throw new E(400, 'Câu ' + q.id + ': câu hỏi HSK ' + lv + ' dạng ' + g.fmt + ' phải có pinyin cho mọi chữ Hán.');
+      if (rule.o && (q.o || g.bank || []).some(o => !o.i && bare(o.r || o.t))) throw new E(400, 'Câu ' + q.id + ': đáp án HSK ' + lv + ' dạng ' + g.fmt + ' phải có pinyin cho mọi chữ Hán.');
+      if (GAP[lv + g.fmt] && !/\{=[^{}]+\}/.test(q.r || '')) throw new E(400, 'Câu ' + q.id + ': phần viết chữ phải giữ pinyin ở chỗ trống.');
+    }
+  }
+  return x;
+}
+
 /* ---------- đề gửi cho học viên: không đáp án, không lời thoại ---------- */
 async function paper(ex, i) {
-  const s = ex.sections[i], need = new Set(), opt = o => { if (o.i) need.add(o.i); return { t: o.t, p: o.p, i: o.i }; };
-  const groups = s.groups.map(g => ({ title: g.title, text: g.text, bank: g.bank && g.bank.map(opt), qs: g.qs.map(q => {
+  const s = ex.sections[i], need = new Set(), opt = show => o => { if (o.i) need.add(o.i); return o.r ? { r: hidePy(o.r, show) } : { t: o.t, p: o.p, i: o.i }; };
+  const groups = s.groups.map(g => ({ ...g, ru: pyRule(ex, s, g) })).map(g => ({ title: g.title, ...(g.textr ? { textr: hidePy(g.textr, g.ru.q) } : { text: g.text }), bank: g.bank && g.bank.map(opt(g.ru.o)), qs: g.qs.map(q => {
     if (q.img) need.add(q.img);
-    return { id: q.id, t: q.t, p: q.p, pp: q.pp, img: q.img, o: q.o && q.o.map(opt), w: q.w, pts: q.pts };
+    return { id: q.id, t: q.t, ...(q.r ? { r: hidePy(q.r, g.ru.q) } : { p: q.p, pp: q.pp }), img: q.img, o: q.o && q.o.map(opt(g.ru.o)), w: q.w, wr: q.wr && q.wr.map(w => hidePy(w, g.ru.o)), pts: q.pts };
   }) })).filter(g => g.qs.length);
   const ids = [...need], imgs = {};
   if (ids.length) (await R(['HMGET', 'as:img', ...ids]))[0].forEach((v, k) => { imgs[ids[k]] = v; });
@@ -147,7 +183,7 @@ const T = {
     return { exams: Object.values(HJ(e)), sessions: Object.values(HJ(s)).sort((a, b) => b.created - a.created), roster: J(r) || [] };
   },
   async import(b) {
-    const x = checkExam(b.exam), im = b.exam.imgs || {}; delete x.imgs;
+    const x = syncPy(checkExam(b.exam), true), im = b.exam.imgs || {}; delete x.imgs;
     const [old] = await R(['GET', 'as:exam:' + x.id]);
     if (old && !b.replace) throw new E(409, 'Đề này đã có. Nạp lại sẽ thay bản đang duyệt (kỳ thi đã tạo không đổi).', { exists: true });
     for (const { q } of qsOf(x)) if (q.st === 'ok') q.st = 'draft';           // đề mới nạp luôn phải duyệt lại
@@ -157,7 +193,7 @@ const T = {
   },
   async _put(x) {
     const c = { ok: 0, draft: 0, pending: 0, off: 0 }; qsOf(x).forEach(({ q }) => { c[q.st] = (c[q.st] || 0) + 1; });
-    await R(['SET', 'as:exam:' + x.id, JSON.stringify(x)], ['HSET', 'as:exams', x.id, JSON.stringify({ id: x.id, title: x.title, form: x.form, range: x.range, hsk: x.hsk, ver: x.ver, count: c, mins: x.sections.map(s => ({ name: s.name, min: s.min, kind: s.kind })) })]);
+    await R(['SET', 'as:exam:' + x.id, JSON.stringify(x)], ['HSET', 'as:exams', x.id, JSON.stringify({ id: x.id, title: x.title, form: x.form, range: x.range, hsk: x.hsk, ver: x.ver, count: c, pg: x.sections.flatMap((s, i) => s.part === 'B' ? s.groups.map((g, j) => ({ k: i + ':' + j, title: g.title, py: !!(g.textr || g.qs.some(q => q.r || q.wr || (q.o || []).some(o => o.r))) })).filter(g => g.py) : []), mins: x.sections.map(s => ({ name: s.name, min: s.min, kind: s.kind })) })]);
     return { ok: true, id: x.id };
   },
   async exam(b) {
@@ -172,15 +208,15 @@ const T = {
       if (b.all ? q.st === 'draft' : q.id === b.q) {
         if (b.edit) {
           const d = b.edit;
-          for (const k of ['p', 'pp', 'model', 'ex']) if (typeof d[k] === 'string') q[k] = d[k].slice(0, 2000);
-          if (d.o && q.o) q.o = q.o.map((o, i) => o.i ? o : { t: String((d.o[i] || o).t), p: (d.o[i] || o).p });
+          for (const k of ['r', 'p', 'pp', 'model', 'ex']) if (typeof d[k] === 'string') q[k] = d[k].slice(0, 2000);
+          if (d.o && q.o) q.o = q.o.map((o, i) => o.i ? o : { t: String((d.o[i] || o).t), p: (d.o[i] || o).p, ...((d.o[i] || o).r ? { r: String((d.o[i] || o).r) } : {}) });
           if (d.a != null) q.a = +d.a; if (d.ok) q.ok = d.ok.map(String).filter(Boolean);
           if (d.tr && q.tr) { if (JSON.stringify(q.tr) !== JSON.stringify(d.tr)) await R(['HDEL', 'as:aud:' + b.id, q.id]); q.tr = d.tr.map(t => [t[0] === 'm' ? 'm' : 'f', String(t[1])]); }
           q.st = 'draft';
         } else q.st = ['ok', 'off', 'draft'].includes(b.st) ? b.st : q.st;
       }
     }
-    if (b.edit) { checkExam(x); x.ver++; }
+    if (b.edit) { syncPy(checkExam(x)); x.ver++; }
     return T._put(x);
   },
   async audio(b) {
@@ -193,6 +229,7 @@ const T = {
     const [m, rs] = await R(['GET', 'as:exam:' + b.id], ['GET', 'as:roster']); if (!m) throw new E(404, 'Không có đề.');
     const ex = J(m), left = qsOf(ex).filter(({ q }) => q.st === 'draft').length;
     if (left) throw new E(409, 'Còn ' + left + ' câu chưa duyệt. Cô duyệt hoặc loại hết rồi mới tạo kỳ thi.');
+    ex.sections.forEach((s, i) => s.groups.forEach((g, j) => { if (s.part === 'B') g.py = MODE[(b.py || {})[i + ':' + j]] ? b.py[i + ':' + j] : 'none'; }));
     ex.sections.forEach(s => { s.groups.forEach(g => { g.qs = g.qs.filter(q => q.st === 'ok'); }); s.groups = s.groups.filter(g => g.qs.length); });
     const orig = ex.sections, keep = orig.map((s, i) => i).filter(i => orig[i].groups.length); ex.sections = keep.map(i => orig[i]);
     if (!ex.sections.length) throw new E(409, 'Đề không còn câu nào.');

@@ -4,9 +4,9 @@ global.fetch=async u=>({json:async()=>String(u).includes('pin=ok')?{ok:true,stud
 const api=require('../api/assess.js');let tk='',n=0;
 const call=b=>new Promise(r=>{const res={setHeader(){},end(x){r({s:this.statusCode,...JSON.parse(x)})}};api({method:'POST',headers:{},body:b},res)});
 const T=(a,b)=>call({a:'t.'+a,tk,...b}),is=async(m,f)=>{await f();n++;console.log('✓',m)};
-const exam=()=>({format:'miao-assess-1',id:'mau-1',title:'Mẫu',sections:[
- {name:'Nghe',part:'A',kind:'listen',min:10,groups:[{title:'x',qs:[{id:'l1',t:'mc',o:[{t:'一'},{t:'二'}],a:1,tr:[['f','BIMAT']],pts:5,sk:'nghe',st:'ok'}]}]},
- {name:'Đọc',part:'A',kind:'read',min:10,groups:[{title:'x',qs:[{id:'r1',t:'mc',p:'?',o:[{t:'一'},{t:'二'}],a:0,pts:5,sk:'doc',st:'draft'}]}]},
+const exam=()=>({format:'miao-assess-1',id:'mau-1',title:'Mẫu',hsk:{level:1},sections:[
+ {name:'Nghe',part:'A',kind:'listen',min:10,groups:[{title:'x',fmt:'L2',qs:[{id:'l1',t:'mc',o:[{r:'一{yī}'},{r:'二{èr}'}],a:1,tr:[['f','BIMAT']],pts:5,sk:'nghe',st:'ok'}]}]},
+ {name:'Đọc',part:'A',kind:'read',min:10,groups:[{title:'x',fmt:'R4',qs:[{id:'r1',t:'mc',r:'好{Hǎo}？',o:[{r:'一{yī}'},{r:'二{èr}'}],a:0,pts:5,sk:'doc',st:'draft'}]}]},
  {name:'Mastery',part:'B',kind:'read',min:10,groups:[{title:'x',qs:[{id:'m1',t:'order',b:17,w:['去','我'],ok:['我去'],pts:5,sk:'np',st:'draft'},{id:'m2',t:'open',b:18,p:'dịch',model:'MAUKIN',pts:5,sk:'viet',st:'draft'},{id:'m3',t:'mc',b:16,o:[{t:'a'},{t:'b'}],a:0,pts:5,sk:'np',st:'pending'}]}]}]});
 (async()=>{
 let sid,S,P,k={};const join=async(nm)=>{const r=await call({a:'join',room:S.room,name:nm,cls:'t1'});if(r.key)k[nm]=r.key;return r},st=(nm,x)=>call({a:'state',k:k[nm],...x}),ref=async()=>{const d=await T('session',{sid,full:1});S=d.S;P={};d.rows.forEach(r=>P[r.name]=r);return d};
@@ -25,5 +25,16 @@ await is('Chấm tay, điểm nói, công bố, thu hồi',async()=>{await T('gr
 await is('Sửa ngân hàng không đổi kết quả cũ',async()=>{await T('review',{id:'mau-1',q:'r1',edit:{a:1}});await ref();assert.equal(P.An.res.bench.doc,100)});
 await is('Giao bài tại nhà: cần âm thanh; đúng hạn mới vào; một lượt; chung bảng điểm',async()=>{const iso=m=>new Date(now+m*MIN).toISOString(),b={sid,pids:[P.Chi.pid,P['Dũng'].pid,P.An.pid],openAt:iso(10),closeAt:iso(60)};assert.equal((await T('assign',b)).s,409);await T('audio',{id:'mau-1',q:'l1',data:'data:audio/mp4;base64,AAAA'});const r=await T('assign',b);assert(r.n===2&&r.skip[0]==='An');await ref();k.Chi=P.Chi.key;k['Dũng']=P['Dũng'].key;assert.equal((await st('Chi')).can,'early');assert.equal((await call({a:'begin',k:k.Chi})).s,409);now+=11*MIN;await call({a:'begin',k:k.Chi});assert.equal((await st('Chi')).left,10*MIN);assert((await call({a:'sound',k:k.Chi,q:'l1'})).data);now+=MIN;await call({a:'begin',k:k.Chi});assert.equal((await st('Chi')).left,9*MIN);await call({a:'advance',k:k.Chi,i:0});assert.equal((await st('Chi')).i,1);now+=25*MIN;assert.equal((await st('Dũng')).can,'short');now+=60*MIN;assert.equal((await st('Dũng')).can,'over');assert.equal((await ref()).rows.length,4)});
 await is('Học viên khác không xem được; phân tích lớp và sao lưu',async()=>{assert.equal((await call({a:'result',k:'0'.repeat(24)})).s,401);const a=await T('analysis',{sid});assert(a.n===2);const b=await T('backup',{sid});assert(b.rows.length===4&&!JSON.stringify(b).includes(k.An))});
+await is('Pinyin: HSK 1–2 bắt buộc đúng vị trí, HSK 3–6 không in, pinyin chỗ trống luôn giữ, Mastery theo lựa chọn của cô',async()=>{
+  const mk=(id,lv,fmt,r,o,part='A')=>({format:'miao-assess-1',id,title:id,hsk:{level:lv},sections:[{name:'x',part,kind:'read',min:5,groups:[{title:'x',fmt,qs:[{id:'q1',t:o?'mc':'text',r,o,a:0,ok:['茶'],pts:1,sk:'doc',st:'ok'}]}]}]});
+  const see=async(x,py)=>{const i=await T('import',{exam:x,replace:1});if(i.s!==200)return i.s;await T('review',{id:x.id,all:1,st:'ok'});const pid=(await T('home')).roster[4].pid,c=await T('create',{id:x.id,pids:[pid],py}),d=await T('session',{sid:c.id}),j=await call({a:'join',room:d.S.room,name:'Em',cls:'T1'});await T('control',{sid:c.id,do:'start'});return (await call({a:'state',k:j.key})).paper.groups[0].qs[0]};
+  const O=[{r:'茶{chá}'},{r:'水{shuǐ}'}],gap='你{Nǐ}想{xiǎng}喝{hē}（　）{=chá}吗{ma}？';
+  for(const lv of [1,2]){const q=await see(mk('py-'+lv,lv,'R4','你{Nǐ}好{hǎo}',O));assert(q.r==='你{Nǐ}好{hǎo}'&&q.o[0].r==='茶{chá}')}
+  assert.equal(await see(mk('py-2',2,'R4','你好',O)),400);assert.equal(await see(mk('py-2',2,'R4','你{nǐ}好{hǎo}',[{t:'茶'},{t:'水'}])),400);assert.equal(await see(mk('py-2',2,undefined,'你{nǐ}',O)),400);
+  let q=await see(mk('py-2',2,'L3','你{Nǐ}',O));assert(q.r==='你'&&q.o[0].r==='茶{chá}');
+  assert.equal((await see(mk('py-2',2,'W2',gap))).r,gap);assert.equal(await see(mk('py-2',2,'W2','你{nǐ}（　）')),400);
+  assert.equal((await see(mk('py-3',3,'W1',gap))).r,'你想喝（　）{=chá}吗？');
+  for(const lv of [3,4,5,6]){q=await see(mk('py-'+lv,lv,'R2','你{Nǐ}好{hǎo}',O),{'0:0':'all'});assert(q.r==='你好'&&q.o[0].r==='茶')}
+  q=await see(mk('py-b',1,undefined,gap,O,'B'));assert(q.r==='你想喝（　）{=chá}吗？'&&q.o[0].r==='茶');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'all'});assert(q.r===gap&&q.o[0].r==='茶{chá}');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'q'});assert(q.r===gap&&q.o[0].r==='茶')});
 console.log(n+' nhóm kiểm thử đạt');
 })().catch(e=>{console.error(e);process.exit(1)});

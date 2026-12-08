@@ -7,7 +7,11 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+'
 const when=t=>t?new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'';
 const zh=s=>esc(s).replace(/[\u2026\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g,m=>'<span class="zh">'+m+'</span>');
 const LET='ABCDEFGH';
-const optHTML=(o,im)=>o.i?`<img src="${esc(im[o.i]||'')}" alt="">`:`<span><span class="zh">${esc(o.t)}</span>${o.p?`<span class="py">${esc(o.p)}</span>`:''}</span>`;
+/* 今天{Jīntiān} → chữ Hán trên, pinyin ngay dưới từng từ; （　）{=chá} là pinyin dữ liệu đề */
+const ruby=s=>String(s||'').split('\n').map(l=>l.split(/((?:[\u4e00-\u9fff]+|（[\s　]*）)\{[^{}]+\}[，。？！：、；…）”]*)/).map(x=>{const m=/^([\u4e00-\u9fff]+|（[\s　]*）)\{=?([^{}]+)\}(.*)$/.exec(x);return m?`<span class="nb"><span class="rb"><span class="zh">${esc(m[1])}</span><span class="rp">${esc(m[2])}</span></span><span class="zh">${esc(m[3])}</span></span>`:zh(x)}).join('')).join('<br>');
+const askHTML=q=>q.r?`<div class="p rl">${ruby(q.r)}</div>`:q.p?`<div class="p">${zh(q.p)}${q.pp?`<span class="py">${esc(q.pp)}</span>`:''}</div>`:'';
+const textHTML=g=>g.textr?`<p class="txt rl">${ruby(g.textr)}</p>`:g.text?`<p class="txt zh">${esc(g.text)}</p>`:'';
+const optHTML=(o,im)=>o.r?`<span class="rl">${ruby(o.r)}</span>`:o.i?`<img src="${esc(im[o.i]||'')}" alt="">`:`<span><span class="zh">${esc(o.t)}</span>${o.p?`<span class="py">${esc(o.p)}</span>`:''}</span>`;
 const rank=m=>m>=90?'优秀 – Xuất sắc':m>=80?'良好 – Giỏi':m>=70?'中等 – Khá':m>=60?'合格 – Đạt yêu cầu':'需要加强 – Cần củng cố';
 function reportHTML(r){
   const pc=o=>o&&o.max?Math.round(o.got/o.max*100):null,sk=r.sk||{},sp=r.sp||{};
