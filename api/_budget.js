@@ -8,8 +8,8 @@ const month = (t = Date.now()) => new Date(t + 7 * 36e5).toISOString().slice(0, 
 function est(lines, style) { const han = lines.reduce((n, l) => n + (l[1].match(/[一-鿿]/g) || []).length, 0), sec = han * 0.33 + lines.length * 0.6, p = price(Date.now()); return { sec, usd: Math.ceil((lines.length * style.length / 4 + han * 1.5) * p.i + sec * 25 * p.o) }; }
 function nextPT(now) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(now)).map(x => [x.type, +x.value])); return now + 864e5 - ((p.hour * 60 + p.minute) * 60 + p.second) * 1000 + 3e5; } // hạn mức ngày của Google đặt lại lúc nửa đêm giờ Thái Bình Dương
 module.exports = ({ R, E, J, H }) => {
-  // GRANT: cô đồng ý qua chat ngày 08/12/2026 cho tạo hết audio bài học đang chờ bằng tiền. Dùng một lần: hết hàng đợi thì tự tắt (once), trừ khi cô tự tick.
-  const GRANT = '20261208', set = async () => { const s = { auto: false, cap: 1, expand: false, paid: false, vnd: 150000, ...(J((await R(['GET', 'au:set']))[0]) || {}) }; if (process.env.AU_GRANT !== '0' && s.grant !== GRANT) Object.assign(s, { paid: true, once: true, grant: GRANT }); return s; };
+  // GRANT: cô đồng ý qua chat ngày 08/12/2026 cho tạo hết audio bài học đang chờ bằng tiền (16:09, và 20:10 cho phần còn lại). Dùng một lần: hết hàng đợi thì tự tắt (once), trừ khi cô tự tick.
+  const GRANT = '20261208c', set = async () => { const s = { auto: false, cap: 1, expand: false, paid: false, vnd: 150000, ...(J((await R(['GET', 'au:set']))[0]) || {}) }; if (process.env.AU_GRANT !== '0' && s.grant !== GRANT) Object.assign(s, { paid: true, once: true, grant: GRANT }); return s; };
   const block = async l => { const b = J((await R(['GET', 'au:block:' + l]))[0]); return b && b.until > Date.now() ? b : null; };
   const add = (o, m) => R(...Object.entries(o).map(([k, v]) => ['HINCRBY', 'au:log', m + ':' + k, Math.round(v)]));
   const stop = (l, until, why, x) => R(['SET', 'au:block:' + l, JSON.stringify({ until, why, at: Date.now(), ...x })]);

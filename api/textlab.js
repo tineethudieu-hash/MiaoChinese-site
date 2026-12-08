@@ -1,7 +1,7 @@
 // MIAO AUDIO MANAGER + MIAO TEXT LAB. Khoá Redis "tl:" (tách hẳn kho đề thi "as:"). Học viên chỉ nhận bài đã công bố và audio đã duyệt; không gọi AI khi học viên nghe.
 const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
 const TU = require('./_tune.js'), { site, key: vkey } = require('./_site.js'), CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22];
-const GATE = 'final-16-22-A', GRANT_USD = 240000;                                // GATE: audio bài học chỉ chạy sau khi cô duyệt đủ audio đề này. GRANT_USD: mức tiền tối đa (micro-USD) cho 527 audio bài học cô đã đồng ý ngày 08/12/2026
+const GATE = 'final-16-22-A', GRANT_USD = 800000;                                // GATE: audio bài học chỉ chạy sau khi cô duyệt đủ audio đề này. GRANT_USD: mức tiền tối đa (micro-USD) cho 1.285 audio bài học cô đã đồng ý ngày 08/12/2026, khoảng 21.600 đồng
 async function lessons() {                                                        // dữ liệu Text Lab + bài khóa cô tự nhập + mọi từ, câu mà trang bài học cần đọc (tự rà lessons/bai*.html)
   const [t] = await R(['HGETALL', 'tl:text']), L = JSON.parse(JSON.stringify(DATA)), at = (b, x) => L[b] = L[b] || { level: b <= 15 ? 1 : b <= 30 ? 2 : 3, title: 'Bài ' + b, words: [], ex: [], texts: [], ...x };
   for (const x of Object.values(HJ(t))) at(x.b).texts.push(x);
@@ -13,7 +13,6 @@ function items(L) {                                                             
     l.words.forEach(w => one('w', w.t)); l.ex.forEach(e => one('e', e.t));
     l.texts.forEach(x => x.lines.forEach((n, i) => add(x.kind, x.id + '-' + (i + 1), n.t, x.chars[n.c] || 'f', { text: x.title, who: n.c }))); (l.site || []).forEach(x => one(x.type, x.t, { site: 1 })); } return o;
 }
-const GRANTED = new Set(items(DATA).map(i => i.id));
 const conf = (it, o) => ({ voice: (o && o.voice) || V.VOICE[it.w], style: (o && o.style) || V.STYLE[it.type], cs: o && o.style ? sha(o.style).slice(0, 8) : undefined });
 // Đổi Style chung không làm audio đã có bị coi là cũ; chỉ đổi lời, đổi giọng hoặc Style riêng của câu
 function status(it, a, o, f, q) {
@@ -37,6 +36,7 @@ async function make(it, o, ms, lane) {                                          
   catch (e) { if (!e.hold && !(e.x && e.x.hold)) await R(['HSET', 'tl:fail', it.id, String(e.message).slice(0, 300)]); throw e; } finally { await R(['DEL', 'tl:lock:' + it.id]); }
 }
 /* Gộp nhiều từ hoặc câu vào một lượt gọi rồi cắt theo khoảng lặng (hạn mức Google tính theo lượt). Cắt không chắc chắn thì bỏ, các mục đó được tạo riêng từng câu. */
+const inner = t => /[，。？！、；：].*[一-鿿]/.test(t);                              // câu có chỗ ngắt ở giữa: khoảng nghỉ ngắn dễ cắt nhầm; luồng trả phí tạo riêng để khỏi tốn tiền cho khoảng lặng dài
 const BATCH = { w: 10, e: 5, d: 5, p: 5 };
 function split(x, sr, T) {
   const S = TU.spans(x, sr, 0.12), n = T.length; if (S.length < n) return null; const G = S.slice(1).map((s, i) => ({ i: i + 1, g: (s[0] - S[i][1]) / sr })).sort((a, b) => b.g - a.g), cut = G.slice(0, n - 1), rest = G[n - 1]; if (cut.length && (cut[n - 2].g < 0.3 || (rest && cut[n - 2].g < rest.g * 1.25))) return null;
@@ -44,8 +44,8 @@ function split(x, sr, T) {
   if (V2.some(v => v < 0.08 || v > 0.75 || v < med * 0.5 || v > med * 1.9)) return null; const pad = Math.round(sr * 0.06); return P.map(p => x.slice(Math.max(0, p[0] - pad), Math.min(x.length, p[1] + pad)));
 }
 async function makeBatch(L, ms, lane) {
-  const t = L[0].type, c = conf(L[0]), K = L.map(i => tryKey(i, conf(i))), tag = t === 'w' ? '<short pause>' : '<long pause>', text = L.map(i => /[。？！]$/.test(i.t) ? i.t : i.t + '。').join('\n' + tag + '\n'); let w;
-  try { w = await AU.pay([[L[0].w, text]], c.style + ' Read each line once, in order, as a separate item, with a clear silent pause between lines.', ms, lane, L.length * (t === 'w' ? 0.8 : 2)); } catch (e) { if (!e.hold && !(e.x && e.x.hold)) for (const k of K) await AU.tries.up(k); throw e; }
+  const t = L[0].type, short = t === 'w' || L.every(i => !inner(i.t)), c = conf(L[0]), K = L.map(i => tryKey(i, conf(i))), tag = short ? '<short pause>' : '<long pause>', text = L.map(i => /[。？！]$/.test(i.t) ? i.t : i.t + '。').join('\n' + tag + '\n'); let w;
+  try { w = await AU.pay([[L[0].w, text]], c.style + ' Read each line once, in order, as a separate item, with a clear silent pause between lines.', ms, lane, L.length * (short ? 0.8 : 2)); } catch (e) { if (!e.hold && !(e.x && e.x.hold)) for (const k of K) await AU.tries.up(k); throw e; }
   await spend(L[0].b, w); const r = V.readWav(w), P = split(r.x, r.sr, L.map(i => i.t));
   if (!P) { await R(['INCR', 'au:nosplit'], ...L.map(i => ['HSET', 'au:solo', i.id, 1])); throw new Error('Không cắt chắc chắn được nhóm ' + L.length + ' mục, sẽ tạo riêng từng mục'); }
   await R(['DEL', 'au:nosplit']); let n = 0; for (let i = 0; i < L.length; i++) try { await store(L[i], V.toWav(Buffer.from(Int16Array.from(P[i], v => Math.max(-1, Math.min(1, v)) * 32767).buffer), r.sr), meta(c)); await AU.tries.clear(K[i]); n++; } catch (e) { await AU.tries.up(K[i]); await R(['HSET', 'au:solo', L[i].id, 1]); } return n;
@@ -61,7 +61,7 @@ async function plan() {
   for (const i of items(Ls)) {
     const l = Ls[i.b], x = A[i.id] || {}, c = conf(i, O[i.id]), s = status(i, x, O[i.id]), gk = 'b' + i.b, t = +tr[tryKey(i, c)] || 0, G1 = G[gk] = G[gk] || g('Bài ' + i.b, { b: i.b, level: l.level, title: l.title, usd: +LC[i.b] || 0 }); put(G1, !!x.new && x.new.t === i.t, !!x.cur && x.cur.t === i.t, s === 'none' && F[i.id]);
     if (s === 'ok' || s === 'pending') continue; if (t >= 2) { G1.hold++; continue; } if (!PILOT.includes(i.b) && !rep.set.expand) continue;
-    const lane = own || (gr && GRANTED.has(i.id)) ? 'paid' : 'free', j = { i, lane, p: rank(i.b) + (t ? 0.5 : 0), e: AU.est([[i.w, i.t]], c.style) }, solo = t || SO[i.id] || c.cs || c.voice !== V.VOICE[i.w] || !BATCH[i.type] || +ns >= 3 || process.env.AU_BATCH === '0', k = solo ? i.id : [i.b, i.type, i.w, lane].join(); (grp[k] = grp[k] || []).push(j); if (solo || grp[k].length >= BATCH[i.type]) flush(k);
+    const lane = own || gr ? 'paid' : 'free', j = { i, lane, p: rank(i.b) + (t ? 0.5 : 0), e: AU.est([[i.w, i.t]], c.style) }, solo = t || SO[i.id] || (lane === 'paid' && i.type !== 'w' && inner(i.t)) || c.cs || c.voice !== V.VOICE[i.w] || !BATCH[i.type] || +ns >= 3 || process.env.AU_BATCH === '0', k = solo ? i.id : [i.b, i.type, i.w, lane, i.type !== 'w' && inner(i.t)].join(); (grp[k] = grp[k] || []).push(j); if (solo || grp[k].length >= BATCH[i.type]) flush(k);
   }
   Object.keys(grp).forEach(flush); return { jobs: Q.sort((x, y) => x.p - y.p || (x.b || 0) - (y.b || 0)), G, rep, gate: ex.some(x => x.ex === GATE && !x.ok) };
 }
