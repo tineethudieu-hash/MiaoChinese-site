@@ -1,0 +1,387 @@
+// MIAO ASSESSMENT — máy chủ thi (tách riêng khỏi game). Lưu ở Upstash Redis đang dùng cho MIAOQUIZ, mọi khoá bắt đầu bằng "as:".
+// KHÔNG đặt đề / đáp án vào kho mã (repo công khai). Cô nạp đề bằng tệp .json ở /assessment/teacher.html.
+// Đăng nhập cô: dùng mã PIN báo cáo sẵn có; máy chủ hỏi Apps Script (action=report) rồi lấy luôn danh sách học viên.
+const crypto = require('crypto');
+const SCRIPT_URL = process.env.ASSESS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbxBd1PLGjQsQLbFWhf8cOatvqfm14HnUqXMX8qf0cckuWYq6h8EcBaIo2Yt0CU-kXI6rg/exec';
+const MIN = 60000, GRACE = 10000, MAX_PHOTO = 700000, MAX_AUDIO = 900000;
+
+/* ---------- lưu trữ ---------- */
+const MEM = global.__asMem || (global.__asMem = new Map());
+function mem(c) {
+  const [op, k, ...a] = c, g = d => { if (!MEM.has(k)) MEM.set(k, d); return MEM.get(k); };
+  switch (op) {
+    case 'GET': return MEM.has(k) ? MEM.get(k) : null;
+    case 'SET': if (a.includes('NX') && MEM.has(k)) return null; MEM.set(k, String(a[0])); return 'OK';
+    case 'DEL': return MEM.delete(k) ? 1 : 0;
+    case 'INCR': { const v = +(MEM.get(k) || 0) + 1; MEM.set(k, String(v)); return v; }
+    case 'EXPIRE': return 1;
+    case 'HSET': { const m = g(new Map()); for (let i = 0; i < a.length; i += 2) m.set(String(a[i]), String(a[i + 1])); return 1; }
+    case 'HSETNX': { const m = g(new Map()); if (m.has(a[0])) return 0; m.set(a[0], String(a[1])); return 1; }
+    case 'HGET': return MEM.has(k) && MEM.get(k).has(a[0]) ? MEM.get(k).get(a[0]) : null;
+    case 'HMGET': return a.map(f => MEM.has(k) && MEM.get(k).has(f) ? MEM.get(k).get(f) : null);
+    case 'HKEYS': return MEM.has(k) ? [...MEM.get(k).keys()] : [];
+    case 'HDEL': return MEM.has(k) && MEM.get(k).delete(a[0]) ? 1 : 0;
+    case 'HGETALL': return MEM.has(k) ? [...MEM.get(k)].flat() : [];
+    case 'RPUSH': return g([]).push(a[0]);
+    case 'LRANGE': return (MEM.get(k) || []).slice();
+    default: throw new Error('lệnh ' + op);
+  }
+}
+async function R(...cmds) {
+  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/$/, '');
+  const tk = (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();
+  if (!url || !tk) { if (process.env.VERCEL) throw new E(503, 'Chưa cấu hình Redis.'); return cmds.map(mem); }
+  const r = await fetch(url + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
+  if (!r.ok) throw new Error('redis ' + r.status);
+  return (await r.json()).map(x => { if (x.error) throw new Error('redis: ' + x.error); return x.result; });
+}
+class E extends Error { constructor(s, m, x) { super(m); this.s = s; this.x = x; } }
+const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+const H = f => { const o = {}; for (let i = 0; i < (f || []).length; i += 2) o[f[i]] = f[i + 1]; return o; };
+const HJ = f => { const o = H(f); for (const k in o) o[k] = J(o[k]); return o; };
+const rnd = n => crypto.randomBytes(n).toString('hex');
+const code = () => Array.from(crypto.randomBytes(5), b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join('');
+const norm = s => String(s || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+const pidOf = (n, c) => 'st' + crypto.createHash('sha1').update(norm(n) + '|' + norm(c)).digest('hex').slice(0, 10);
+const K = (s, x) => 'as:s:' + s + ':' + x;
+const qsOf = ex => ex.sections.flatMap(s => s.groups.flatMap(g => g.qs.map(q => ({ q, g, s }))));
+const num = (v, lo, hi) => { v = Number(v); if (!isFinite(v)) throw new E(400, 'Số không hợp lệ.'); return Math.min(hi, Math.max(lo, v)); };
+
+/* ---------- đồng hồ phía máy chủ ---------- */
+// Trả {phase: wait|run|paused|done, i, left, end, starts[]}. Phần nghe phát loa chung chỉ chuyển khi cô bấm hoặc hết giờ.
+function clock(S, p, att, now) {
+  if (p.reopen && now < p.reopen) return { phase: 'run', i: S.mins.length - 1, left: p.reopen - now, reopened: true };
+  const live = p.mode === 'live';
+  const start = live ? (p.claimed || p.free ? S.start : 0) : att.start;
+  if (!start) return { phase: 'wait', i: -1, left: 0 };
+  if (att.sub) return { phase: 'done', i: S.mins.length, left: 0, end: att.sub };
+  let hard = live ? (S.ended || 0) : (p.closeAt || 0), paused = false, t = start;
+  if (live && S.pausedAt && (!hard || S.pausedAt < hard)) { if (!hard) { now = S.pausedAt; paused = true; } }
+  for (let i = 0; i < S.mins.length; i++) {
+    let d = S.mins[i] * MIN + ((p.extra || {})[i] || 0);
+    if (live) { d += ((S.extra || {})[i] || 0) + ((S.pauseMs || {})[i] || 0); }
+    const adv = (live && S.kinds[i] === 'listen' && S.listen === 'class') ? (S.adv || {})[i] : (att.adv || {})[i];
+    const full = t + d, fin = Math.min(adv || Infinity, full, hard || Infinity);
+    if (now < fin) return { phase: paused ? 'paused' : 'run', i, left: Math.min(full, hard || Infinity) - now, prev: t };
+    t = fin;
+  }
+  return { phase: 'done', i: S.mins.length, left: 0, end: t };
+}
+async function loadS(sid) { const [m] = await R(['GET', K(sid, 'meta')]); if (!m) throw new E(404, 'Không tìm thấy kỳ thi.'); return J(m); }
+const saveS = S => R(['SET', K(S.id, 'meta'), JSON.stringify(S)]);
+async function loadExam(S) { const [m] = await R(['GET', K(S.id, 'exam')]); return J(m); }
+async function loadAtt(sid, pid) {
+  const [a] = await R(['HGETALL', K(sid, 't:' + pid)]); const h = H(a), o = { start: +h.start || 0, sub: +h.sub || 0, seen: +h.seen || 0, adv: {}, ev: +h.ev || 0, late: h.late ? J(h.late) : null };
+  for (const k in h) if (/^adv\d+$/.test(k)) o.adv[k.slice(3)] = +h[k]; return o;
+}
+
+/* ---------- đề gửi cho học viên: không đáp án, không lời thoại ---------- */
+async function paper(ex, i) {
+  const s = ex.sections[i], need = new Set(), opt = o => { if (o.i) need.add(o.i); return { t: o.t, p: o.p, i: o.i }; };
+  const groups = s.groups.map(g => ({ title: g.title, text: g.text, bank: g.bank && g.bank.map(opt), qs: g.qs.map(q => {
+    if (q.img) need.add(q.img);
+    return { id: q.id, t: q.t, p: q.p, pp: q.pp, img: q.img, o: q.o && q.o.map(opt), w: q.w, pts: q.pts };
+  }) })).filter(g => g.qs.length);
+  const ids = [...need], imgs = {};
+  if (ids.length) (await R(['HMGET', 'as:img', ...ids]))[0].forEach((v, k) => { imgs[ids[k]] = v; });
+  return { i, name: s.name, kind: s.kind, part: s.part, groups, imgs };
+}
+
+/* ---------- chấm ---------- */
+const han = s => String(s || '').replace(/[\s。，,.！!？?、·]/g, '');
+function score(ex, ans, g) {
+  g = g || {}; const it = {}, agg = () => ({ got: 0, max: 0, n: 0, ok: 0 });
+  const out = { A: { nghe: agg(), doc: agg() }, B: agg(), sk: {}, les: {}, gram: {}, pending: 0, answered: 0, total: 0 };
+  for (const { q, s } of qsOf(ex)) {
+    const a = ans[q.id], has = a != null && a !== '' && !(Array.isArray(a) && !a.length); let got = 0, st;
+    const man = (g.marks || {})[q.id];
+    out.total++; if (has) out.answered++;
+    if (man != null) { got = man; st = 'man'; }
+    else if (!has) st = 'blank';
+    else if (q.t === 'mc') { got = +a === q.a ? q.pts : 0; st = 'auto'; }
+    else if (q.t === 'order') { const v = han((Array.isArray(a) ? a : []).map(k => q.w[k]).join('')); if (q.ok.some(x => han(x) === v)) { got = q.pts; st = 'auto'; } else st = (a.length < q.w.length) ? 'auto' : 'review'; }
+    else if (q.t === 'text') { if (q.ok.some(x => han(x) === han(a))) { got = q.pts; st = 'auto'; } else st = 'review'; }
+    else st = 'review';
+    if (st === 'review') out.pending++;
+    it[q.id] = { got, st };
+    const add = o => { o.got += got; o.max += q.pts; o.n++; if (got === q.pts) o.ok++; };
+    if (s.part === 'A') add(out.A[q.sk] || (out.A[q.sk] = agg())); else { add(out.B); if (q.b) add(out.les[q.b] = out.les[q.b] || agg()); if (q.g) add(out.gram[q.g] = out.gram[q.g] || agg()); }
+    add(out.sk[q.sk] = out.sk[q.sk] || agg());
+  }
+  const pc = o => o.max ? Math.round(o.got / o.max * 100) : null;
+  const bl = pc(out.A.nghe), bd = pc(out.A.doc);
+  out.bench = bl == null || bd == null ? null : { nghe: bl, doc: bd, total: bl + bd, max: 200 };
+  out.mastery = pc(out.B);
+  const sp = g.speak && g.speak.s; out.speak = sp && sp.every(x => x != null) ? sp.reduce((x, y) => x + y, 0) : null;
+  out.items = it; return out;
+}
+const speakPart = g => { const s = g && g.speak && g.speak.s; return s && s.every(x => x != null) ? { phatam: Math.round(s[0] / 25 * 100), khaungu: Math.round((s[3] + s[4]) / 35 * 100) } : {}; };
+
+/* ---------- cô giáo ---------- */
+async function teacherLogin(b, ip) {
+  const fk = 'as:fail:' + ip, [f] = await R(['GET', fk]);
+  if (+f >= 10) throw new E(429, 'Nhập sai quá nhiều lần. Cô thử lại sau 15 phút.');
+  const r = await fetch(SCRIPT_URL + '?' + new URLSearchParams({ action: 'report', pin: String(b.pin || '') }));
+  const j = await r.json().catch(() => null);
+  if (!j) throw new E(502, 'Không đọc được danh sách học viên từ Google Sheet.');
+  if (!j.ok) { await R(['INCR', fk], ['EXPIRE', fk, 900]); throw new E(403, 'Mã PIN không đúng.'); }
+  const roster = (j.students || []).filter(s => s.inRoster !== false && !/^(nghỉ|nghi)$/i.test(norm(s.status))).map(s => ({ name: s.student, cls: s.cls }));
+  const tk = rnd(24); await R(['SET', 'as:tk:' + tk, '1', 'EX', 43200], ['SET', 'as:roster', JSON.stringify(roster)]);
+  return { token: tk };
+}
+function checkExam(x) {
+  if (!x || x.format !== 'miao-assess-1' || !/^[\w-]{3,60}$/.test(x.id || '') || !Array.isArray(x.sections)) throw new E(400, 'Tệp đề không đúng định dạng.');
+  const seen = new Set();
+  for (const { q, g } of qsOf(x)) {
+    if (!/^[\w-]{1,20}$/.test(q.id || '') || seen.has(q.id)) throw new E(400, 'Trùng hoặc thiếu mã câu: ' + q.id); seen.add(q.id);
+    const n = (q.o || g.bank || []).length;
+    if (!['mc', 'order', 'text', 'open'].includes(q.t) || !(q.pts > 0)) throw new E(400, 'Câu ' + q.id + ' sai dạng hoặc điểm.');
+    if (q.t === 'mc' && !(Number.isInteger(q.a) && q.a >= 0 && q.a < n)) throw new E(400, 'Câu ' + q.id + ' chưa có đáp án hợp lệ.');
+    if ((q.t === 'order' || q.t === 'text') && !(q.ok && q.ok.length)) throw new E(400, 'Câu ' + q.id + ' thiếu đáp án.');
+  }
+  return x;
+}
+const T = {
+  async home() {
+    const [e, s, r] = await R(['HGETALL', 'as:exams'], ['HGETALL', 'as:sessions'], ['GET', 'as:roster']);
+    return { exams: Object.values(HJ(e)), sessions: Object.values(HJ(s)).sort((a, b) => b.created - a.created), roster: J(r) || [] };
+  },
+  async import(b) {
+    const x = checkExam(b.exam), im = b.exam.imgs || {}; delete x.imgs;
+    const [old] = await R(['GET', 'as:exam:' + x.id]);
+    if (old && !b.replace) throw new E(409, 'Đề này đã có. Nạp lại sẽ thay bản đang duyệt (kỳ thi đã tạo không đổi).', { exists: true });
+    for (const { q } of qsOf(x)) if (q.st === 'ok') q.st = 'draft';           // đề mới nạp luôn phải duyệt lại
+    const ks = Object.keys(im).filter(k => /^i[0-9a-f]{12}$/.test(k) && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(im[k]));
+    for (let i = 0; i < ks.length; i += 10) await R(['HSET', 'as:img', ...ks.slice(i, i + 10).flatMap(k => [k, im[k]])]);
+    x.ver = ((old && J(old).ver) || 0) + 1; return T._put(x);
+  },
+  async _put(x) {
+    const c = { ok: 0, draft: 0, pending: 0, off: 0 }; qsOf(x).forEach(({ q }) => { c[q.st] = (c[q.st] || 0) + 1; });
+    await R(['SET', 'as:exam:' + x.id, JSON.stringify(x)], ['HSET', 'as:exams', x.id, JSON.stringify({ id: x.id, title: x.title, form: x.form, range: x.range, hsk: x.hsk, ver: x.ver, count: c, mins: x.sections.map(s => ({ name: s.name, min: s.min, kind: s.kind })) })]);
+    return { ok: true, id: x.id };
+  },
+  async exam(b) {
+    const [m, au] = await R(['GET', 'as:exam:' + b.id], ['HKEYS', 'as:aud:' + b.id]); if (!m) throw new E(404, 'Không có đề.');
+    const x = J(m), ids = new Set(); qsOf(x).forEach(({ q, g }) => { [q.img, ...(q.o || []).map(o => o.i), ...(g.bank || []).map(o => o.i)].forEach(i => i && ids.add(i)); }); (x.speaking ? x.speaking.sets : []).forEach(s => s.img && ids.add(s.img));
+    const imgs = {}, L = [...ids]; if (L.length) (await R(['HMGET', 'as:img', ...L]))[0].forEach((v, i) => { imgs[L[i]] = v; });
+    return { exam: x, imgs, audio: au };
+  },
+  async review(b) {                                                             // duyệt / loại / sửa câu
+    const [m] = await R(['GET', 'as:exam:' + b.id]); if (!m) throw new E(404, 'Không có đề.'); const x = J(m);
+    for (const { q, g } of qsOf(x)) {
+      if (b.all ? q.st === 'draft' : q.id === b.q) {
+        if (b.edit) {
+          const d = b.edit;
+          for (const k of ['p', 'pp', 'model', 'ex']) if (typeof d[k] === 'string') q[k] = d[k].slice(0, 2000);
+          if (d.o && q.o) q.o = q.o.map((o, i) => o.i ? o : { t: String((d.o[i] || o).t), p: (d.o[i] || o).p });
+          if (d.a != null) q.a = +d.a; if (d.ok) q.ok = d.ok.map(String).filter(Boolean);
+          if (d.tr && q.tr) { if (JSON.stringify(q.tr) !== JSON.stringify(d.tr)) await R(['HDEL', 'as:aud:' + b.id, q.id]); q.tr = d.tr.map(t => [t[0] === 'm' ? 'm' : 'f', String(t[1])]); }
+          q.st = 'draft';
+        } else q.st = ['ok', 'off', 'draft'].includes(b.st) ? b.st : q.st;
+      }
+    }
+    if (b.edit) { checkExam(x); x.ver++; }
+    return T._put(x);
+  },
+  async audio(b) {
+    if (!/^data:audio\/[\w.+-]+(;[^,]*)?;base64,[A-Za-z0-9+/=]+$/.test(b.data || '') || b.data.length > MAX_AUDIO) throw new E(400, 'Tệp âm thanh không hợp lệ hoặc quá lớn (tối đa khoảng 650 KB).');
+    await R(['HSET', 'as:aud:' + b.id, b.q, b.data]); return { ok: true };
+  },
+  async audioget(b) { const [d] = await R(['HGET', 'as:aud:' + b.id, b.q]); return { data: d }; },
+  async _needAudio(ex) { const [k] = await R(['HKEYS', 'as:aud:' + ex.id]); return ex.sections.filter(s => s.kind === 'listen').flatMap(s => s.groups.flatMap(g => g.qs)).filter(q => !k.includes(q.id)).length; },
+  async create(b) {
+    const [m, rs] = await R(['GET', 'as:exam:' + b.id], ['GET', 'as:roster']); if (!m) throw new E(404, 'Không có đề.');
+    const ex = J(m), left = qsOf(ex).filter(({ q }) => q.st === 'draft').length;
+    if (left) throw new E(409, 'Còn ' + left + ' câu chưa duyệt. Cô duyệt hoặc loại hết rồi mới tạo kỳ thi.');
+    ex.sections.forEach(s => { s.groups.forEach(g => { g.qs = g.qs.filter(q => q.st === 'ok'); }); s.groups = s.groups.filter(g => g.qs.length); });
+    const orig = ex.sections, keep = orig.map((s, i) => i).filter(i => orig[i].groups.length); ex.sections = keep.map(i => orig[i]);
+    if (!ex.sections.length) throw new E(409, 'Đề không còn câu nào.');
+    const listen = b.listen === 'own' ? 'own' : 'class', miss = listen === 'own' ? await T._needAudio(ex) : 0;
+    if (miss) throw new E(409, 'Nghe cá nhân cần có âm thanh: còn ' + miss + ' câu chưa có. Cô ghi âm ở trang duyệt đề, hoặc chọn phát loa chung.');
+    const roster = J(rs) || [], want = new Set(b.pids || []), ps = roster.filter(r => want.has(pidOf(r.name, r.cls)));
+    if (!ps.length) throw new E(400, 'Chưa chọn học viên.');
+    const id = rnd(6); let room; for (let i = 0; i < 9 && !room; i++) { const c = code(); if ((await R(['SET', 'as:room:' + c, id, 'NX', 'EX', 172800]))[0]) room = c; }
+    if (!room) throw new E(500, 'Không tạo được mã phòng, cô thử lại.');
+    const S = { id, room, title: String(b.title || ex.title).slice(0, 120), exam: ex.id, ver: ex.ver, form: ex.form, range: ex.range, hsk: ex.hsk, cls: [...new Set(ps.map(p => p.cls))].join(', '), listen, mins: keep.map((k, i) => num((b.mins || [])[k] || orig[k].min, 1, 240)), kinds: ex.sections.map(s => s.kind), names: ex.sections.map(s => s.name), created: Date.now(), start: 0, ended: 0 };
+    const cmds = [['SET', K(id, 'meta'), JSON.stringify(S)], ['SET', K(id, 'exam'), JSON.stringify(ex)], ['HSET', 'as:sessions', id, JSON.stringify({ id, title: S.title, cls: S.cls, created: S.created, n: ps.length })]];
+    for (const p of ps) { const pid = pidOf(p.name, p.cls), key = rnd(12); cmds.push(['HSET', K(id, 'p'), pid, JSON.stringify({ pid, name: p.name, cls: p.cls, key, mode: 'live' })], ['SET', 'as:k:' + key, id + '|' + pid]); }
+    await R(...cmds); await T._log(id, 'Tạo kỳ thi, ' + ps.length + ' học viên'); return { id };
+  },
+  _log: (id, m) => R(['RPUSH', K(id, 'log'), JSON.stringify({ t: Date.now(), m })]),
+  async session(b) {
+    const S = await loadS(b.sid), now = Date.now(), ex = b.full ? await loadExam(S) : null;
+    const [pf, cf, gf, lg] = await R(['HGETALL', K(S.id, 'p')], ['HGETALL', K(S.id, 'claim')], ['HGETALL', K(S.id, 'g')], ['LRANGE', K(S.id, 'log'), 0, -1]);
+    const P = Object.values(HJ(pf)), C = H(cf), G = HJ(gf), rows = [];
+    const ar = P.length ? await R(...P.flatMap(p => [['HGETALL', K(S.id, 't:' + p.pid)], [b.full ? 'HGETALL' : 'HKEYS', K(S.id, 'a:' + p.pid)]])) : [];
+    P.forEach((p, i) => {
+      const h = H(ar[i * 2]), att = { start: +h.start || 0, sub: +h.sub || 0, adv: {} }; for (const k in h) if (/^adv\d+$/.test(k)) att.adv[k.slice(3)] = +h[k];
+      p.claimed = !!C[p.pid]; const c = clock(S, p, att, now), row = { ...p, clock: c, seen: +h.seen || 0, ready: !!h.ready, ev: +h.ev || 0, late: h.late ? Object.keys(J(h.late)).length : 0, n: b.full ? 0 : ar[i * 2 + 1].length, g: G[p.pid] || {} };
+      if (b.full) { const an = HJ(ar[i * 2 + 1]); row.n = Object.keys(an).length; row.res = c.phase === 'done' && row.n ? score(ex, an, G[p.pid]) : null; row.used = c.end ? c.end - (p.mode === 'live' ? S.start : att.start) : 0; }
+      rows.push(row);
+    });
+    return { S, now, rows, log: lg.map(J), total: ex ? qsOf(ex).length : undefined };
+  },
+  async listening(b) { const S = await loadS(b.sid), ex = await loadExam(S), [k] = await R(['HKEYS', 'as:aud:' + S.exam]); return { secs: ex.sections.map((s, i) => ({ i, name: s.name, kind: s.kind, qs: s.kind === 'listen' ? s.groups.flatMap(g => g.qs.map(q => ({ id: q.id, title: g.title, tr: q.tr, aud: k.includes(q.id) }))) : [] })), exam: S.exam }; },
+  async control(b) {
+    const S = await loadS(b.sid), now = Date.now(), i = Number(b.i) || 0; let m;
+    if (b.do === 'start') { if (S.start) return { ok: true }; S.start = now; m = 'Bắt đầu thi'; }
+    else if (b.do === 'pause') { if (!S.start || S.pausedAt || S.ended) return { ok: true }; S.pausedAt = now; m = 'Tạm dừng'; }
+    else if (b.do === 'resume') {
+      if (!S.pausedAt) return { ok: true };
+      // Lùi mốc: coi như cả phòng bắt đầu muộn hơn đúng khoảng tạm dừng (kể cả mốc chuyển phần đã ghi).
+      const d = now - S.pausedAt, [cf] = await R(['HGETALL', K(S.id, 'claim')]); S.start += d; for (const k in S.adv || {}) S.adv[k] += d; delete S.pausedAt;
+      const ps = Object.keys(H(cf)), hs = ps.length ? await R(...ps.map(p => ['HGETALL', K(S.id, 't:' + p)])) : [], c = [];
+      hs.forEach((f, j) => { const h = H(f); if (h.start) return; for (const k in h) if (/^adv\d+$/.test(k)) c.push(['HSET', K(S.id, 't:' + ps[j]), k, +h[k] + d]); }); if (c.length) await R(...c);
+      m = 'Tiếp tục (dừng ' + Math.round(d / 1000) + ' giây)';
+    }
+    else if (b.do === 'next') { if (S.pausedAt) throw new E(409, 'Phòng đang tạm dừng.'); S.adv = S.adv || {}; if (!S.adv[i]) S.adv[i] = now; m = 'Kết thúc sớm: ' + S.names[i]; }
+    else if (b.do === 'extend') {
+      const ms = num(b.min, 1, 120) * MIN;
+      if (b.pid) { const p = await T._p(S, b.pid); const att = await loadAtt(S.id, b.pid); const [cl] = await R(['HGET', K(S.id, 'claim'), b.pid]); p.claimed = !!cl; const c = clock(S, p, att, now); delete p.claimed;
+        if (c.phase === 'wait') throw new E(409, 'Học viên này chưa bắt đầu làm bài.');
+        if (c.phase === 'done' || c.reopened) { p.reopen = Math.max(now, p.reopen || 0) + ms; await R(['HDEL', K(S.id, 't:' + b.pid), 'sub']); m = 'Mở lại phần cuối ' + b.min + ' phút cho ' + p.name; }
+        else { p.extra = p.extra || {}; p.extra[c.i] = (p.extra[c.i] || 0) + ms; if (p.closeAt) p.closeAt += ms; m = 'Gia hạn ' + b.min + ' phút cho ' + p.name; }
+        await T._sp(S, p); await T._log(S.id, m); return { ok: true }; }
+      if (!S.start || S.ended || !(i >= 0 && i < S.mins.length)) throw new E(409, 'Kỳ thi không ở trạng thái đang làm.');
+      S.extra = S.extra || {}; S.extra[i] = (S.extra[i] || 0) + ms; m = 'Gia hạn cả lớp ' + b.min + ' phút: ' + S.names[i];
+    }
+    else if (b.do === 'lock') { S.locked = !S.locked; m = S.locked ? 'Khoá phòng' : 'Mở khoá phòng'; }
+    else if (b.do === 'end') { if (!S.ended) S.ended = S.pausedAt || now; m = 'Kết thúc phần thi trên lớp'; }
+    else if (b.do === 'release') { const p = await T._p(S, b.pid), old = p.key; p.key = rnd(12); p.free = true; await R(['HDEL', K(S.id, 'claim'), b.pid], ['DEL', 'as:k:' + old], ['SET', 'as:k:' + p.key, S.id + '|' + p.pid]); await T._sp(S, p); await T._log(S.id, 'Cho ' + p.name + ' vào lại bằng thiết bị khác'); return { ok: true }; }
+    else throw new E(400, 'Lệnh không hợp lệ.');
+    await saveS(S); await T._log(S.id, m); return { ok: true };
+  },
+  async _p(S, pid) { const [v] = await R(['HGET', K(S.id, 'p'), String(pid)]); if (!v) throw new E(404, 'Không thấy học viên trong kỳ thi.'); return J(v); },
+  _sp: (S, p) => R(['HSET', K(S.id, 'p'), p.pid, JSON.stringify(p)]),
+  async assign(b) {
+    const S = await loadS(b.sid), ex = await loadExam(S), o = Date.parse(b.openAt), c = Date.parse(b.closeAt), tot = S.mins.reduce((x, y) => x + y, 0) * MIN;
+    if (!(c > o) || c < Date.now()) throw new E(400, 'Thời gian mở / hết hạn chưa đúng.'); if (c - o < tot && !b.allowLate) throw new E(400, 'Khoảng mở bài ngắn hơn thời lượng làm bài.');
+    const miss = await T._needAudio(ex); if (miss) throw new E(409, 'Thi tại nhà cần âm thanh phần nghe: còn ' + miss + ' câu chưa có. Cô ghi âm ở trang duyệt đề trước.');
+    const [rs, cf] = await R(['GET', 'as:roster'], ['HGETALL', K(S.id, 'claim')]), C = H(cf); let n = 0; const skip = [];
+    for (const pid of b.pids || []) {
+      let p; try { p = await T._p(S, pid); } catch (e) { const r = (J(rs) || []).find(r => pidOf(r.name, r.cls) === pid); if (!r) continue; p = { pid, name: r.name, cls: r.cls, key: rnd(12) }; await R(['SET', 'as:k:' + p.key, S.id + '|' + pid]); }
+      const att = await loadAtt(S.id, pid); if (att.start || (p.mode === 'live' && (C[pid] || p.free) && S.start)) { skip.push(p.name); continue; }
+      Object.assign(p, { mode: 'assigned', openAt: o, closeAt: c, allowLate: !!b.allowLate }); await T._sp(S, p); n++;
+    }
+    await T._log(S.id, 'Giao bài tại nhà cho ' + n + ' học viên'); return { n, skip };
+  },
+  async work(b) {
+    const S = await loadS(b.sid), ex = await loadExam(S), p = await T._p(S, b.pid), [a, g, ph] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HGET', K(S.id, 'g'), p.pid], ['HGETALL', K(S.id, 'ph:' + p.pid)]), an = HJ(a), att = await loadAtt(S.id, p.pid);
+    const ids = new Set(); qsOf(ex).forEach(({ q, g }) => [q.img, ...(q.o || g.bank || []).map(o => o.i)].forEach(i => i && ids.add(i))); ((ex.speaking || {}).sets || []).forEach(s => s.img && ids.add(s.img));
+    const L = [...ids], imgs = {}; if (L.length) (await R(['HMGET', 'as:img', ...L]))[0].forEach((v, i) => { imgs[L[i]] = v; });
+    return { S, p, exam: ex, ans: an, g: J(g) || {}, photos: H(ph), late: att.late, res: score(ex, an, J(g)), imgs };
+  },
+  async late(b) { const att = await loadAtt(b.sid, b.pid); if (att.late) { const k = Object.keys(att.late); await R(...k.map(q => ['HSET', K(b.sid, 'a:' + b.pid), q, JSON.stringify(att.late[q])]), ['HDEL', K(b.sid, 't:' + b.pid), 'late']); await T._log(b.sid, 'Chấp nhận ' + k.length + ' câu gửi muộn do mất mạng'); } return { ok: true }; },
+  async grade(b) {
+    const S = await loadS(b.sid), p = await T._p(S, b.pid), ex = await loadExam(S), g = b.g || {}, [old] = await R(['HGET', K(S.id, 'g'), p.pid]), o = J(old) || {}, by = {}; qsOf(ex).forEach(({ q }) => { by[q.id] = q; });
+    if (g.marks) { o.marks = {}; for (const k in g.marks) if (by[k] && g.marks[k] !== '' && g.marks[k] != null) o.marks[k] = num(g.marks[k], 0, by[k].pts); }
+    if (g.speak) o.speak = { set: String(g.speak.set || ''), s: [25, 20, 20, 20, 15].map((m, i) => (g.speak.s || [])[i] === '' || (g.speak.s || [])[i] == null ? null : num(g.speak.s[i], 0, m)), err: (g.speak.err || []).slice(0, 4).map(x => String(x).slice(0, 600)) };
+    for (const k of ['level', 'comment', 'strong', 'weak', 'next', 'place']) if (typeof g[k] === 'string') o[k] = g[k].slice(0, 1500);
+    await R(['HSET', K(S.id, 'g'), p.pid, JSON.stringify(o)]); return { ok: true };
+  },
+  async publish(b) {
+    const S = await loadS(b.sid), p = await T._p(S, b.pid), ex = await loadExam(S), [a, g, cl] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HGET', K(S.id, 'g'), p.pid], ['HGET', K(S.id, 'claim'), p.pid]), o = J(g) || {}, an = HJ(a);
+    if (b.on) {
+      p.claimed = !!cl; if (clock(S, p, await loadAtt(S.id, p.pid), Date.now()).phase !== 'done') throw new E(409, 'Học viên chưa nộp bài.');
+      if (!Object.keys(an).length) throw new E(409, 'Bài không có câu trả lời nào. Có thể do lỗi kỹ thuật, cô kiểm tra trước; hệ thống không tự chấm 0.');
+      const r = score(ex, an, o), miss = []; if (r.pending) miss.push(r.pending + ' câu chờ chấm'); if (r.speak == null) miss.push('chưa có điểm nói'); if (!o.level) miss.push('chưa xác nhận trình độ');
+      if (miss.length && !b.partial) throw new E(409, 'Chưa đủ: ' + miss.join(', ') + '.', { partial: true });
+      o.pub = miss.length ? 'partial' : 'full'; o.pubAt = Date.now();
+    } else delete o.pub;
+    await R(['HSET', K(S.id, 'g'), p.pid, JSON.stringify(o)]); await T._log(S.id, (b.on ? 'Công bố kết quả: ' : 'Thu hồi kết quả: ') + p.name); return { ok: true, pub: o.pub || null };
+  },
+  async analysis(b) {
+    const S = await loadS(b.sid), ex = await loadExam(S), d = await T.session({ sid: b.sid, full: 1 }), rs = d.rows.filter(r => r.res);
+    return { n: rs.length, items: qsOf(ex).map(({ q, s, g }) => ({ id: q.id, part: s.part, b: q.b, g: q.g, title: g.title, p: q.p || (q.tr || []).map(t => t[1]).join(' '), key: q.t === 'mc' ? ((q.o || g.bank)[q.a].t || 'hình ' + 'ABCDE'[q.a]) : (q.ok || [q.model])[0], ok: rs.filter(r => r.res.items[q.id].got === q.pts).length, wait: rs.filter(r => r.res.items[q.id].st === 'review').length })) };
+  },
+  async backup(b) { const S = await loadS(b.sid), d = await T.session({ sid: b.sid, full: 1 }), ex = await loadExam(S), out = []; for (const r of d.rows) { const [a] = await R(['HGETALL', K(S.id, 'a:' + r.pid)]); const { key, ...x } = r; out.push({ ...x, ans: HJ(a) }); } return { S, exam: ex, rows: out, log: d.log }; }
+};
+
+/* ---------- học viên ---------- */
+async function me(k) {
+  if (!/^[0-9a-f]{24}$/.test(k || '')) throw new E(401, 'Link không hợp lệ.');
+  const [v] = await R(['GET', 'as:k:' + k]); if (!v) throw new E(401, 'Phiên này đã được chuyển sang thiết bị khác hoặc không còn hiệu lực.');
+  const [sid, pid] = v.split('|'), S = await loadS(sid), [pv, cl] = await R(['HGET', K(sid, 'p'), pid], ['HGET', K(sid, 'claim'), pid]), p = J(pv); p.claimed = !!cl;
+  return { S, p, att: await loadAtt(sid, pid) };
+}
+const U = {
+  async join(b) {
+    const room = String(b.room || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), [sid] = await R(['GET', 'as:room:' + room]); if (!sid) throw new E(404, 'Không thấy phòng thi này. Em kiểm tra lại mã.');
+    const S = await loadS(sid); if (S.ended) throw new E(409, 'Kỳ thi trên lớp đã kết thúc.');
+    const [pf] = await R(['HGETALL', K(sid, 'p')]), p = Object.values(HJ(pf)).find(p => norm(p.name) === norm(b.name) && norm(p.cls) === norm(b.cls));
+    if (!p) throw new E(403, 'Tên và lớp này không có trong danh sách dự thi. Em gõ đúng họ tên như khi vào web ôn tập, hoặc báo cô.');
+    if (p.mode !== 'live') throw new E(409, 'Em được giao bài làm tại nhà. Em mở link riêng cô đã gửi nhé.');
+    const [cl] = await R(['HGET', K(sid, 'claim'), p.pid]); if (S.locked && !cl && !p.free) throw new E(409, 'Phòng thi đã khoá. Em báo cô nhé.');
+    const [ok] = await R(['HSETNX', K(sid, 'claim'), p.pid, Date.now()]); if (!ok) throw new E(409, 'Tên này đã vào phòng ở một thiết bị khác. Nếu là em, nhờ cô bấm “Cho vào lại”.');
+    return { key: p.key };
+  },
+  async state(b) {
+    const { S, p, att } = await me(b.k), now = Date.now(), c = clock(S, p, att, now);
+    const cm = [['HSET', K(S.id, 't:' + p.pid), 'seen', now, ...(b.ready ? ['ready', 1] : []), ...(b.ev ? ['ev', att.ev + 1] : [])]]; await R(...cm);
+    if (p.mode === 'live' && !p.claimed && !S.start) await R(['HSETNX', K(S.id, 'claim'), p.pid, now]);
+    const tot = S.mins.reduce((x, y) => x + y, 0) * MIN;
+    const out = { now, title: S.title, range: S.range, name: p.name, cls: p.cls, mode: p.mode, listen: p.mode === 'live' ? S.listen : 'own', secs: S.names.map((n, i) => ({ name: n, min: S.mins[i], kind: S.kinds[i] })), phase: c.phase, i: c.i, left: c.left, openAt: p.openAt, closeAt: p.closeAt };
+    if (p.mode === 'assigned' && c.phase === 'wait') out.can = now < p.openAt ? 'early' : now >= p.closeAt ? 'over' : (now + tot > p.closeAt && !p.allowLate) ? 'short' : 'ok';
+    if (p.mode === 'live' && c.phase === 'wait' && S.ended) out.absent = true;
+    if (c.phase === 'run' && b.have !== c.i) { const ex = await loadExam(S); out.paper = await paper(ex, c.i); const [a, ph] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HKEYS', K(S.id, 'ph:' + p.pid)]); out.ans = HJ(a); out.photos = ph; }
+    if (c.phase === 'done') { const [g] = await R(['HGET', K(S.id, 'g'), p.pid]); out.pub = (J(g) || {}).pub || null; }
+    return out;
+  },
+  async begin(b) {
+    const { S, p } = await me(b.k), s = await U.state({ k: b.k, have: -9 }); if (p.mode !== 'assigned') throw new E(409, 'Em chờ cô bắt đầu nhé.');
+    if (s.phase === 'wait') { if (s.can !== 'ok') throw new E(409, 'Hiện chưa thể bắt đầu bài thi.'); await R(['HSETNX', K(S.id, 't:' + p.pid), 'start', Date.now()]); } return { ok: true };
+  },
+  async save(b) {
+    const { S, p, att } = await me(b.k), now = Date.now(), ex = await loadExam(S), c = clock(S, p, att, now), c0 = clock(S, p, { ...att, sub: 0 }, now - GRACE);
+    const cur = new Set(), ok = [], late = {}; [c, c0].forEach(x => { if (x.phase === 'run' || x.phase === 'paused') (ex.sections[x.i] || { groups: [] }).groups.forEach(g => g.qs.forEach(q => cur.add(q.id))); }); if (att.sub) cur.clear();
+    const all = {}; qsOf(ex).forEach(({ q }) => { all[q.id] = q; });
+    for (const id in b.ans || {}) { const q = all[id]; let v = b.ans[id]; if (!q) continue;
+      if (q.t === 'mc') { v = Number(v); if (!Number.isInteger(v) || v < 0 || v > 9) continue; } else if (q.t === 'order') { if (!Array.isArray(v) || new Set(v).size !== v.length || v.some(x => !(Number.isInteger(x) && x >= 0 && x < q.w.length))) continue; } else v = String(v).slice(0, 2000);
+      if (cur.has(id)) ok.push(id, JSON.stringify(v)); else late[id] = v; }
+    const cm = []; if (ok.length) cm.push(['HSET', K(S.id, 'a:' + p.pid), ...ok]);
+    if (Object.keys(late).length && !att.sub && c.phase !== 'wait') cm.push(['HSET', K(S.id, 't:' + p.pid), 'late', JSON.stringify({ ...(att.late || {}), ...late })]);
+    if (cm.length) await R(...cm); return { saved: ok.filter((x, i) => !(i % 2)), late: Object.keys(late), phase: c.phase, i: c.i, left: c.left };
+  },
+  async photo(b) {
+    const { S, p, att } = await me(b.k), ex = await loadExam(S), e = qsOf(ex).find(x => x.q.id === b.q), open = [0, GRACE].some(d => { const c = clock(S, p, att, Date.now() - d); return (c.phase === 'run' || c.phase === 'paused') && e && ex.sections[c.i] === e.s; });
+    if (att.sub || !open || e.q.t !== 'open') throw new E(409, 'Phần này đã hết giờ.');
+    if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.data || '') || b.data.length > MAX_PHOTO) throw new E(400, 'Ảnh không hợp lệ hoặc quá lớn.');
+    const [old] = await R(['HGET', K(S.id, 'a:' + p.pid), b.q]); await R(['HSET', K(S.id, 'ph:' + p.pid), b.q, b.data], ['HSET', K(S.id, 'a:' + p.pid), b.q, JSON.stringify(J(old) || '[ảnh]')]); return { ok: true };
+  },
+  async advance(b) {
+    const { S, p, att } = await me(b.k), now = Date.now(), c = clock(S, p, att, now); if (c.phase !== 'run' || c.i !== b.i) return { ok: true };
+    const last = c.i === S.mins.length - 1; if (!last && p.mode === 'live' && S.kinds[c.i] === 'listen' && S.listen === 'class') throw new E(409, 'Phần nghe do cô điều khiển.');
+    if (last) { if (p.reopen) { const q = await T._p(S, p.pid); delete q.reopen; await T._sp(S, q); } await R(['HSETNX', K(S.id, 't:' + p.pid), 'sub', now]); } else await R(['HSETNX', K(S.id, 't:' + p.pid), 'adv' + c.i, now]);
+    return { ok: true };
+  },
+  async sound(b) {
+    const { S, p, att } = await me(b.k), ex = await loadExam(S), c = clock(S, p, att, Date.now()), e = qsOf(ex).find(x => x.q.id === b.q);
+    if (c.phase !== 'run' || !e || ex.sections[c.i] !== e.s || (p.mode === 'live' && S.listen === 'class')) throw new E(409, 'Chưa tới phần nghe này.');
+    const [d] = await R(['HGET', 'as:aud:' + S.exam, b.q]); if (!d) throw new E(404, 'Thiếu âm thanh, em báo cô nhé.'); return { data: d };
+  },
+  async result(b) {
+    const { S, p, att } = await me(b.k), [a, gv] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HGET', K(S.id, 'g'), p.pid]), g = J(gv) || {}; if (!g.pub) throw new E(403, 'Cô chưa công bố kết quả.');
+    return report(S, p, await loadExam(S), HJ(a), g, att);
+  }
+};
+function report(S, p, ex, an, g, att) {
+  const r = score(ex, an, g); return { title: S.title, name: p.name, cls: p.cls, code: p.pid, date: (p.mode === 'live' ? S.start : att.start) || S.created, range: S.range, mode: p.mode, hsk: S.hsk, bench: r.bench, mastery: r.mastery, pending: r.pending, speak: r.speak, sk: r.sk, sp: speakPart(g), les: r.les, gram: r.gram, pub: g.pub, level: g.level, comment: g.comment, strong: g.strong, weak: g.weak, next: g.next, place: g.place, err: (g.speak || {}).err };
+}
+T.report = async b => { const w = await T.work(b); return report(w.S, w.p, w.exam, w.ans, w.g, await loadAtt(b.sid, b.pid)); };
+
+module.exports = async (req, res) => {
+  const send = (s, o) => { res.statusCode = s; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };
+  try {
+    if (req.method !== 'POST') return send(405, { error: 'POST' });
+    let b = req.body; if (typeof b === 'string') b = J(b); b = b || {};
+    const a = String(b.a || ''), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) && k[0] !== '_';
+    if (a === 'tlogin') return send(200, await teacherLogin(b, String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'x').split(',')[0].trim()));
+    if (a[0] === 't' && a[1] === '.') {
+      const tk = String(b.tk || ''); if (!/^[0-9a-f]{48}$/.test(tk) || !(await R(['GET', 'as:tk:' + tk]))[0]) return send(401, { error: 'Cô đăng nhập lại nhé.' });
+      const f = a.slice(2); if (!own(T, f)) return send(400, { error: 'Lệnh không hợp lệ.' });
+      const out = await T[f](b); if (f === 'home') out.roster = out.roster.map(r => ({ ...r, pid: pidOf(r.name, r.cls) })); return send(200, out);
+    }
+    if (own(U, a)) return send(200, await U[a](b));
+    send(400, { error: 'Lệnh không hợp lệ.' });
+  } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
+};
