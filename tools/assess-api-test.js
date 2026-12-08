@@ -37,5 +37,25 @@ await is('Pinyin: HSK 1–2 bắt buộc đúng vị trí, HSK 3–6 không in, 
   for(const lv of [3,4,5,6]){q=await see(mk('py-'+lv,lv,'R2','你{Nǐ}好{hǎo}',O),{'0:0':'all'});assert(q.r==='你好'&&q.o[0].r==='茶')}
   q=await see(mk('py-b',1,undefined,gap,O,'B'));assert(q.r==='你想喝（　）{=chá}吗？'&&q.o[0].r==='茶');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'all'});assert(q.r===gap&&q.o[0].r==='茶{chá}');q=await see(mk('py-b',1,undefined,gap,O,'B'),{'0:0':'q'});assert(q.r===gap&&q.o[0].r==='茶')});
 await is('Nạp lại đề: lời nghe đổi thì bỏ bản ghi cũ, không đổi thì giữ',async()=>{const x=exam();await T('import',{exam:x,replace:1});assert((await T('audioget',{id:'mau-1',q:'l1'})).data);const y=exam();y.sections[0].groups[0].qs[0].tr=[['f','KHAC']];await T('import',{exam:y,replace:1});assert.equal((await T('audioget',{id:'mau-1',q:'l1'})).data,null)});
+await is('Nạp tự động: mã hoá, chờ duyệt, huỷ khoá, không nạp trùng; chỉ câu đổi phải duyệt lại; giữ câu cô sửa; so sánh, khôi phục',async()=>{
+  const get=a=>new Promise(r=>{const res={setHeader(){},end(x){r({s:this.statusCode,...JSON.parse(x)})}};api({method:'GET',url:'/api/assess?a='+a,headers:{}},res)});
+  const mk=f=>{const x=exam();x.id='auto-1';x.sections[2].groups[0].qs[2].st='draft';f&&f(Object.fromEntries(x.sections.flatMap(s=>s.groups.flatMap(g=>g.qs.map(q=>[q.id,q])))));return x},send=async items=>{const k=await get('key');return [api.seal(k.pub,JSON.stringify(items)),k]};
+  const st=async()=>Object.fromEntries((await T('exam',{id:'auto-1'})).exam.sections.flatMap(s=>s.groups.flatMap(g=>g.qs.map(q=>[q.id,q]))));
+  const [m,k1]=await send([{exam:{...mk(q=>{q.r1.a=1}),rev:3},archive:true},{exam:{...mk(),rev:4}}]);assert(!JSON.stringify(m).includes('BIMAT'));
+  let r=await api.syncDrop([m]);assert(r[0].res[0].archived===3&&r[0].res[1].ver===4);assert.notEqual((await get('key')).pub,k1.pub);await api.syncDrop([m]);
+  let q=await st();assert(Object.values(q).every(x=>x.st==='draft'));assert.deepEqual((await T('versions',{id:'auto-1'})).vers,[4,3]);assert.equal((await T('versions',{id:'auto-1'})).hist.length,2);
+  await T('review',{id:'auto-1',all:1,st:'ok'});await T('review',{id:'auto-1',q:'m2',edit:{p:'cô sửa'}});await T('review',{id:'auto-1',q:'m2',st:'ok'});
+  const pid=(await T('home')).roster[0].pid,c=await T('create',{id:'auto-1',pids:[pid]});
+  r=await api.syncDrop([(await send([{exam:mk(q=>{q.r1.a=1})}]))[0]]);assert.deepEqual([r[0].res[0].changed,r[0].res[0].kept],[1,1]);q=await st();assert(q.r1.st==='draft'&&q.l1.st==='ok'&&q.m1.st==='ok'&&q.m2.st==='ok'&&q.m2.p==='cô sửa');
+  assert.equal((await T('backup',{sid:c.id})).exam.sections[1].groups[0].qs[0].a,0);
+  const cm=await T('compare',{id:'auto-1',ver:4});assert.deepEqual(cm.changed.sort(),['m2','r1']);await T('restore',{id:'auto-1',ver:4});q=await st();assert(q.r1.a===0&&q.r1.st==='draft'&&q.l1.st==='ok'&&q.m2.p==='dịch');
+  assert((await api.syncDrop([{...m,d:m.d.slice(4)}]))[0].error);assert((await api.syncDrop([(await send([{exam:{...mk(),sections:[]}},{exam:{format:'x'}}]))[0]]))[0].error);
+  assert(!/BIMAT|MAUKIN/.test(JSON.stringify(await get('sync'))))});
+await is('Giọng đọc: tự tạo câu thiếu bằng Sulafat/Charon, không tạo lại, không ghi đè bản cô thu, kỳ thi cũ giữ âm thanh cũ',async()=>{
+  const F=global.fetch;let calls=[];process.env.GEMINI_API_KEY='k';global.fetch=async(u,o)=>{calls.push(JSON.parse(o.body));return{ok:true,json:async()=>({candidates:[{content:{parts:[{inlineData:{mimeType:'audio/l16;rate=24000',data:Buffer.alloc(900000,calls.length).toString('base64')}}]}}]})}};
+  await T('review',{id:'auto-1',q:'l1',edit:{tr:[['f','你好？'],['m','好。']]}});let g=await T('genaudio',{id:'auto-1'});assert(g.made===1&&g.missing===0);assert(/Charon/.test(JSON.stringify(calls[0]))&&/Sulafat/.test(JSON.stringify(calls[0])));
+  const d=(await T('audioget',{id:'auto-1',q:'l1'})).data;assert(Buffer.from(d.split(',')[1],'base64').length===900044);assert.equal((await T('genaudio',{id:'auto-1'})).made,0);
+  await T('audio',{id:'auto-1',q:'l1',data:'data:audio/mp4;base64,CCCC'});assert.equal((await T('genaudio',{id:'auto-1'})).made,0);assert(/CCCC/.test((await T('audioget',{id:'auto-1',q:'l1'})).data));
+  delete process.env.GEMINI_API_KEY;await T('review',{id:'auto-1',q:'l1',edit:{tr:[['f','再见']]}});g=await T('genaudio',{id:'auto-1'});assert(g.reason==='no_key'&&g.missing===1);global.fetch=F});
 console.log(n+' nhóm kiểm thử đạt');
 })().catch(e=>{console.error(e);process.exit(1)});
