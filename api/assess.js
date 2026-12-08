@@ -225,14 +225,17 @@ const cfgOf = (q, lv) => sha(V.MODEL + JSON.stringify(V.VOICE) + styleOf(q, lv))
 async function audState(one) {
   const [l, af] = await R(one ? ['GET', 'as:exam:' + one] : ['HKEYS', 'as:exams'], ['HGETALL', 'as:au']), A = HJ(af), exs = one ? [J(l)] : l.length ? (await R(...l.map(i => ['GET', 'as:exam:' + i]))).map(J) : [], seen = {}, out = [];
   for (const ex of exs.filter(Boolean)) { const [o] = await R(['HKEYS', 'as:aud:' + ex.id]), lv = lvOf(ex); for (const q of lisQ(ex)) { const k = audKey(q), cfg = cfgOf(q, lv), p = pendOf(A, k), m = A[k]; if (q.st === 'off' || seen[k]) continue; seen[k] = 1;
-    const ok = good(m) || o.includes(q.id), same = m && m.src === 'gemini' && m.cfg !== cfg; out.push({ ex: ex.id, lv, q, try: k.slice(0, 16) + cfg, ok, pend: !!p, dur: (A[p || k] || {}).dur, need: p ? A[p].cfg !== cfg : !ok || !!same, est: AU.est(q.tr, styleOf(q, lv)) }); } }
+    const ok = good(m) || o.includes(q.id), same = m && m.src === 'gemini' && m.cfg !== cfg; out.push({ ex: ex.id, lv, q, try: k.slice(0, 16) + cfg, ok, pend: !!p, dur: (A[p || k] || {}).dur, au: A[p || k], need: p ? A[p].cfg !== cfg : !ok || !!same, est: AU.est(q.tr, styleOf(q, lv)) }); } }
   return out;
 }
 async function makeAud(x, ms) {                                                   // tạo một câu, luôn lưu dạng chờ duyệt
   const lock = 'as:ttslock:' + audKey(x.q); if (!(await R(['SET', lock, '1', 'NX', 'EX', 70]))[0]) throw new E(409, 'Câu này đang được tạo.', { hold: 1, busy: 1 });
   try { await AU.once(x.try, async () => {
-    const m = V.master(await AU.pay(x.q.tr, styleOf(x.q, x.lv), ms)), n = x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0); if (m.dur < 0.25 || m.dur > Math.max(6, n * 1.6 + x.q.tr.length * 3)) throw new Error('Độ dài bất thường (' + m.dur.toFixed(1) + ' giây)');
-    const e = await V.encode(m); await putAud(x.q, 'data:' + e.type + ';base64,' + e.buf.toString('base64'), 'gemini', { cfg: cfgOf(x.q, x.lv), dur: Math.round(m.dur * 10) / 10 }); }); }
+    const i = x.q.tr.findIndex(t => /^问/.test(t[1])), P = i > 0 ? [x.q.tr.slice(0, i), x.q.tr.slice(i)] : [x.q.tr], M = [], n = x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0), t0 = Date.now();
+    for (const p of P) M.push(V.master(await AU.pay(p, styleOf(x.q, x.lv), ms && Math.max(10000, ms - (Date.now() - t0)))));
+    const m = M[0]; if (M[1]) { const gap = Math.round(m.sr * 1.2), s = new Int16Array(m.s.length + gap + M[1].s.length); s.set(m.s); s.set(M[1].s, m.s.length + gap); m.s = s; m.dur = s.length / m.sr; m.clip += M[1].clip; }
+    if (m.dur < 0.25 || m.dur > Math.max(6, n * 1.6 + x.q.tr.length * 3)) throw new Error('Độ dài bất thường (' + m.dur.toFixed(1) + ' giây)');
+    const e = await V.encode(m); await putAud(x.q, 'data:' + e.type + ';base64,' + e.buf.toString('base64'), 'gemini', { cfg: cfgOf(x.q, x.lv), dur: Math.round(m.dur * 10) / 10, lufs: m.lufs, clip: m.clip }); }); }
   finally { await R(['DEL', lock]); }
 }
 

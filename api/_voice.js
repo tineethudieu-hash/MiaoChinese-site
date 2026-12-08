@@ -9,11 +9,11 @@ const STYLE = {
 };
 function quota(e) { const D = (e || {}).details || [], v = D.flatMap(d => d.violations || []), x = v.find(q => /PerDay/i.test(q.quotaId)) || v[0] || {}; return { quota: x.quotaId, limit: x.quotaValue, wait: 1000 * parseFloat((D.find(d => d.retryDelay) || {}).retryDelay || 0) }; }
 // lines: [['f'|'m', câu]] → WAV (Buffer). Không gọi thẳng: đi qua pay() trong _budget.js
-async function tts(lines, style, ms) {
+async function tts(lines, style, ms, key) {
   const who = [...new Set(lines.map(t => t[0]))], two = who.length > 1;
   const parts = lines.map(t => ({ text: t[1], speech_metadata: { ...(two ? { speaker: t[0] } : {}), style } }));
   const speechConfig = two ? { multiSpeakerVoiceConfig: { speakerVoiceConfigs: who.map(w => ({ speaker: w, voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[w] } } })) } } : { voiceConfig: { voice: VOICE[who[0]] } };
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent', { method: 'POST', signal: AbortSignal.timeout(ms || 45000), headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY.trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 1, responseModalities: ['AUDIO'], speechConfig } }) });
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent', { method: 'POST', signal: AbortSignal.timeout(ms || 45000), headers: { 'x-goog-api-key': (key || process.env.GEMINI_API_KEY).trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 1, responseModalities: ['AUDIO'], speechConfig } }) });
   const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error('Google TTS ' + r.status + ' ' + String((j.error || {}).status || '').slice(0, 60) + ' ' + ((((j.error || {}).details || []).flatMap(d => d.violations || []).map(v => (v.quotaId || v.quotaMetric || '') + '=' + (v.quotaValue || 0)).join(', ')) || String((j.error || {}).message || '').replace(/AIza[\w-]+/g, '***')).slice(0, 220)), { code: r.status, ...quota(j.error) });
   const d = (((((j.candidates || [])[0] || {}).content || {}).parts || []).find(p => p.inlineData) || {}).inlineData; if (!d || !d.data) throw new Error('Google TTS không trả âm thanh');
   const b = Buffer.from(d.data, 'base64'), w = b.slice(0, 4).toString() === 'RIFF' ? b : toWav(b, +((/rate=(\d+)/.exec(d.mimeType || '') || [])[1] || 24000));

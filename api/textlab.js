@@ -27,35 +27,46 @@ async function store(it, wav, meta) {                                           
   await R(['HSET', 'tl:a', it.id, JSON.stringify(a)], ['HDEL', 'tl:fail', it.id]); await drop(old); return a.new;
 }
 const tryKey = (it, c) => 'tl' + it.id + sum(it, c);
-async function make(it, o, ms) {                                                  // tạo một câu; lỗi chung của Google (hết lượt, ngân sách) không ghi là lỗi của câu
+async function make(it, o, ms, lane) {                                                  // tạo một câu; lỗi chung của Google (hết lượt, ngân sách) không ghi là lỗi của câu
   const c = conf(it, o), w = c.voice === V.VOICE.m ? 'm' : 'f', [lock] = await R(['SET', 'tl:lock:' + it.id, '1', 'NX', 'EX', 60]); if (!lock) throw new E(409, 'Câu này đang được tạo.', { hold: 1, busy: 1 });
-  try { return await AU.once(tryKey(it, c), async () => store(it, await AU.pay([[w, it.t]], c.style, ms), { voice: c.voice, style: c.style, model: V.MODEL, sum: sum(it, c), src: 'ai' })); }
+  try { return await AU.once(tryKey(it, c), async () => store(it, await AU.pay([[w, it.t]], c.style, ms, lane), { voice: c.voice, style: c.style, model: V.MODEL, sum: sum(it, c), src: 'ai' })); }
   catch (e) { if (!e.hold && !(e.x && e.x.hold)) await R(['HSET', 'tl:fail', it.id, String(e.message).slice(0, 300)]); throw e; } finally { await R(['DEL', 'tl:lock:' + it.id]); }
 }
 /* ---------- hàng đợi tự động: 1. đề thi  2. Text Lab bài thử nghiệm  3. bài còn lại (khi cô cho mở rộng) ---------- */
 async function plan() {
   const ex = await audState(), [a, o, f] = await R(['HGETALL', 'tl:a'], ['HGETALL', 'tl:o'], ['HGETALL', 'tl:fail']), A = HJ(a), O = HJ(o), F = H(f), tr = await AU.tries.all(), rep = await AU.report(), J2 = [];
   const g = n => ({ name: n, total: 0, made: 0, pending: 0, approved: 0, missing: 0, hold: 0 }), G = { exam: g('Đề thi'), pilot: g('Text Lab bài thử nghiệm (' + PILOT.join(', ') + ')'), rest: g('Text Lab các bài khác') };
-  const put = (grp, pend, ok, need, k, e, go) => { const x = G[grp]; x.total++; if (pend || ok) x.made++; else x.missing++; if (pend) x.pending++; else if (ok) x.approved++; if (!need) return; if (+tr[k] >= 2) x.hold++; else if (grp !== 'rest' || rep.set.expand) J2.push({ p: ['exam', 'pilot', 'rest'].indexOf(grp) + (+tr[k] > 0 ? 0.5 : 0), e, go }); };
-  for (const x of ex) put('exam', x.pend, x.ok, x.need, x.try, x.est, ms => makeAud(x, ms));
-  for (const i of items(await lessons())) { const x = A[i.id] || {}, c = conf(i, O[i.id]), s = status(i, x, O[i.id]); put(PILOT.includes(i.b) ? 'pilot' : 'rest', !!x.new && x.new.t === i.t, !!x.cur && x.cur.t === i.t, s !== 'ok' && s !== 'pending', tryKey(i, c), AU.est([[i.w, i.t]], c.style), ms => make(i, O[i.id], ms)); }
+  const put = (grp, pend, ok, need, k, e, go, lane = rep.set.paid ? 'paid' : 'free') => { const x = G[grp]; x.total++; if (pend || ok) x.made++; else x.missing++; if (pend) x.pending++; else if (ok) x.approved++; if (!need) return; if (+tr[k] >= 2) x.hold++; else if (grp !== 'rest' || rep.set.expand) J2.push({ p: ['exam', 'pilot', 'rest'].indexOf(grp) + (+tr[k] > 0 ? 0.5 : 0), e, lane, lab: grp !== 'exam', go: ms => go(ms, lane) }); };
+  for (const x of ex) put('exam', x.pend, x.ok, x.need, x.try, x.est, ms => makeAud(x, ms), 'paid');
+  for (const i of items(await lessons())) { const x = A[i.id] || {}, c = conf(i, O[i.id]), s = status(i, x, O[i.id]); put(PILOT.includes(i.b) ? 'pilot' : 'rest', !!x.new && x.new.t === i.t, !!x.cur && x.cur.t === i.t, s !== 'ok' && s !== 'pending', tryKey(i, c), AU.est([[i.w, i.t]], c.style), (ms, l) => make(i, O[i.id], ms, l)); }
   return { jobs: J2.sort((x, y) => x.p - y.p), G, rep };
 }
-const capped = p => !!p.jobs.length && p.rep.month.usd + p.jobs[0].e.usd * 1.5 > p.rep.set.cap * 1e6;
+const capped = (p, j) => p.rep.room < (j ? j.e.usd : 0) * 1.5 || p.rep.room <= 0, ready = (p, j) => p.rep[j.lane].key && !p.rep[j.lane].block && !(j.lane === 'paid' && capped(p, j));
+function alerts(p) {                                                              // trang quản lý và tác vụ nhắc hằng ngày cùng đọc danh sách này
+  const r = p.rep, o = [], add = (id, text) => o.push({ id, text }), lab = p.jobs.filter(j => j.lane === 'free').length, t = k => Object.values(p.G).reduce((s, g) => s + g[k], 0);
+  if (r.spent.pct >= 90) add('p90', 'Đã dùng ' + r.spent.pct + '% tổng ngân sách.'); else if (r.spent.pct >= 70) add('p70', 'Đã dùng ' + r.spent.pct + '% tổng ngân sách.');
+  const nx = p.jobs.find(j => j.lane === 'paid'); if (nx && capped(p, nx)) add('stop', 'Tác vụ trả phí đã dừng vì chạm giới hạn ngân sách.');
+  for (const l of ['paid', 'free']) { const b = r[l].block; if (b && ['key', 'credit'].includes(b.why)) add(l + b.why, (l === 'paid' ? 'Khóa trả phí: ' : 'Khóa miễn phí: ') + b.text); } if (r.paid.block && r.paid.block.free) add('notier', 'Google vẫn tính khóa trả phí là gói miễn phí: Billing chưa gắn đúng project của khóa, hoặc chưa cập nhật xong.');
+  if (lab && !r.free.key) add('nofree', lab + ' audio bài học đang chờ khóa miễn phí.');
+  if (p.G.exam.total && !p.G.exam.missing && !p.G.exam.hold && !p.jobs.some(j => j.lane === 'paid')) add('examdone', 'Audio đề thi đã tạo đủ. Chưa có việc nào khác cần Billing.'); if (t('total') && !t('missing') && !p.jobs.length) add('alldone', 'Đã tạo đủ toàn bộ audio. Cô có thể cân nhắc tắt Billing.'); return o;
+}
 async function dash(p) {
-  p = p || await plan(); const t = k => Object.values(p.G).reduce((s, g) => s + g[k], 0), [l] = await R(['GET', 'au:lock']), usd = p.jobs.reduce((s, j) => s + j.e.usd, 0);
-  return { capped: capped(p), key: !!process.env.GEMINI_API_KEY, running: !!l, ...Object.fromEntries(['total', 'made', 'pending', 'approved', 'missing', 'hold'].map(k => [k, t(k)])), groups: Object.values(p.G), queue: { left: p.jobs.length, sec: Math.round(p.jobs.reduce((s, j) => s + j.e.sec, 0)), usd: usd / 1e6 }, ...p.rep };
+  p = p || await plan(); const t = k => Object.values(p.G).reduce((s, g) => s + g[k], 0), [l] = await R(['GET', 'au:lock']), sum = (L, k) => L.reduce((s, j) => s + j.e[k], 0), Z = p.jobs.filter(j => j.lane === 'paid'), W = p.jobs.filter(j => j.lane === 'free');
+  return { running: !!l, ...Object.fromEntries(['total', 'made', 'pending', 'approved', 'missing', 'hold'].map(k => [k, t(k)])), groups: Object.values(p.G), queue: { left: p.jobs.length, ready: p.jobs.filter(j => ready(p, j)).length, sec: Math.round(sum(p.jobs, 'sec')), paid: Z.length, paidUsd: sum(Z, 'usd'), free: W.length, freeUsd: sum(W, 'usd'), days: Math.ceil(W.length / p.rep.free.limit) }, alerts: alerts(p), ...p.rep };
 }
 async function run(ms) {                                                          // một lượt chạy; gọi lại bao nhiêu lần cũng không tạo trùng
-  const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || p.rep.block || !p.jobs.length || capped(p) || !process.env.GEMINI_API_KEY) return { ...out, ...(await dash(p)) };
+  const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || !p.jobs.some(j => ready(p, j))) return { ...out, ...(await dash(p)) };
   const [lock] = await R(['SET', 'au:lock', '1', 'NX', 'EX', 75]); if (!lock) return { ...out, busy: true, ...(await dash(p)) };
-  try { const q = (await plan()).jobs; for (const j of q) { const used = Date.now() - t0; if (used > ms || !(await AU.set()).auto) break; try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (x.cap) out.cap = true; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); break; } out.failed++; if (await AU.block()) break; } } }
+  try { const q = await plan(), down = {}; for (const j of q.jobs) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
+    try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } }
   finally { await R(['DEL', 'au:lock']); } return { ...out, ...(await dash()) };
 }
 // Chạy một lượt rồi tự gọi lượt kế tiếp; chuỗi đứt thì lịch hẹn trên Vercel (vercel.json) hoặc trang Audio Manager chạy tiếp
 async function tick(n) {
-  const r = await run(33000); if (process.env.VERCEL && n < 40 && r.done && !r.stop && !r.block && r.queue.left && r.set.auto) await fetch('https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app') + '/api/audio-run?n=' + (n + 1), { signal: AbortSignal.timeout(1500) }).catch(() => {}); return r;
+  const r = await run(33000); if (process.env.VERCEL && n < 40 && r.done && r.queue.ready && r.set.auto) await fetch('https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app') + '/api/audio-run?n=' + (n + 1), { signal: AbortSignal.timeout(1500) }).catch(() => {}); return r;
 }
+// Số đo từng câu nghe để kiểm tra kỹ thuật, không có nội dung
+const exam = async () => ({ exam: (await audState()).map(x => [x.q.id, x.ok ? 'ok' : x.pend ? 'pending' : 'none', x.dur, x.au && x.au.lufs, x.au && x.au.clip, x.dur && Math.round(x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0) / x.dur * 10) / 10].join(' ')) });
 const find = async id => { const it = items(await lessons()).find(i => i.id === id); if (!it) throw new E(404, 'Không có nội dung này.'); return it; };
 const T = {
   async list() {
@@ -63,9 +74,9 @@ const T = {
     return { items: items(L).map(i => ({ ...i, ...conf(i, O[i.id]), st: status(i, A[i.id], O[i.id], F[i.id]), err: F[i.id], cur: (A[i.id] || {}).cur, new: (A[i.id] || {}).new, prev: (A[i.id] || {}).prev })), lessons: Object.keys(L).map(b => ({ b: +b, level: L[b].level, title: L[b].title, live: !!H(p)[b], texts: L[b].texts.map(x => ({ id: x.id, title: x.title, own: t.includes(x.id) })) })), key: !!process.env.GEMINI_API_KEY, mp3: !!(await V.lame()), model: V.MODEL };
   },
   async gen(b) {
-    if (!process.env.GEMINI_API_KEY) throw new E(409, 'Chưa có khoá GEMINI_API_KEY trên Vercel.'); const it = await find(b.id), [o, a] = await R(['HGET', 'tl:o', it.id], ['HGET', 'tl:a', it.id]), c = conf(it, J(o)), s = status(it, J(a), J(o));
+    const it = await find(b.id), [o, a] = await R(['HGET', 'tl:o', it.id], ['HGET', 'tl:a', it.id]), c = conf(it, J(o)), s = status(it, J(a), J(o));
     if (!b.force && (s === 'ok' || s === 'pending')) return { skip: true, st: s };
-    try { return { st: 'pending', new: await make(it, J(o)) }; } catch (e) { if (e instanceof E) throw e; throw new E(e.hold ? 409 : 502, String(e.message).slice(0, 300), { hold: !!e.hold }); }
+    try { return { st: 'pending', new: await make(it, J(o), 0, b.paid || (await AU.set()).paid ? 'paid' : 'free') }; } catch (e) { const ask = !b.paid && !(e.x || {}).busy && (e.hold || (e.x || {}).hold); if (e instanceof E) throw new E(e.s, e.message, { ...e.x, ask }); throw new E(e.hold ? 409 : 502, String(e.message).slice(0, 300), { hold: !!e.hold, ask }); }   // ask: luồng miễn phí không chạy được, cô tự quyết có dùng tiền cho câu này không
   },
   dash: () => dash(),
   async set(b) { await AU.save(b); if (b.resume) await AU.resume(); return dash(); },
@@ -78,7 +89,7 @@ const T = {
   async reject(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (a && a.new) { const n = a.new; delete a.new; if (n.sum) await AU.tries.hold('tl' + b.id + n.sum); await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); await drop(n); } return { ok: true }; },
   async restore(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (!a || !a.prev) throw new E(404, 'Không có bản cũ.'); const c = a.cur; a.cur = a.prev; a.prev = c; await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); return { ok: true }; },
   async file(b) { const x = await getBlob(String(b.f)); if (!x) throw new E(404, 'Không có tệp.'); return { data: 'data:' + x.type + ';base64,' + x.buf.toString('base64') }; },
-  async live(b) { const n = String(+b.b); if (!(await lessons())[n]) throw new E(404, 'Không có bài.'); await R(b.on ? ['HSET', 'tl:live', n, Date.now()] : ['HDEL', 'tl:live', n]); return { ok: true }; },
+  async live(b) { const n = String(+b.b), L = (await lessons())[n]; if (!L) throw new E(404, 'Không có bài.'); if (b.on && !L.texts.length) throw new E(409, 'Bài này mới có từ vựng, chưa có bài khóa.'); await R(b.on ? ['HSET', 'tl:live', n, Date.now()] : ['HDEL', 'tl:live', n]); return { ok: true }; },
   async text(b) {                                                                 // cô tự nhập bài khóa: lines [{c,t,r,vi}]
     if (b.del) { await R(['HDEL', 'tl:text', String(b.del)]); return { ok: true }; }
     const x = b.text || {}, n = +x.b; if (!(n >= 1 && n <= 200) || !x.title || !(x.lines || []).length || x.lines.length > 60) throw new E(400, 'Thiếu số bài, tên bài hoặc nội dung.');
@@ -121,4 +132,4 @@ const main = async (req, res) => {
     if (own(U, a)) return send(200, await U[a](b)); send(400, { error: 'Lệnh không hợp lệ.' });
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
-module.exports = Object.assign(main, { tick });
+module.exports = Object.assign(main, { tick, exam });
