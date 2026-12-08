@@ -7,16 +7,17 @@ const STYLE = {
   p: 'Measured, natural reading pace, slightly slower than conversation. Standard spoken Mandarin, crisp articulation, accurate tones, natural tone sandhi and neutral tones. Warm and expressive storytelling with natural sentence stress and meaningful pauses. Read the whole passage in one continuous take without repeating, omitting or adding any sentence.',
   l: 'Natural spoken Mandarin at an authentic conversational pace. Clear articulation, accurate tones and natural sentence rhythm. Use realistic sentence stress, tone sandhi and neutral tones. Avoid exaggerated teaching pronunciation. Maintain natural pauses and conversational intonation.'
 };
-// lines: [['f'|'m', câu]] → WAV (Buffer)
-async function tts(lines, style) {
+function quota(e) { const D = (e || {}).details || [], v = D.flatMap(d => d.violations || []), x = v.find(q => /PerDay/i.test(q.quotaId)) || v[0] || {}; return { quota: x.quotaId, limit: x.quotaValue, wait: 1000 * parseFloat((D.find(d => d.retryDelay) || {}).retryDelay || 0) }; }
+// lines: [['f'|'m', câu]] → WAV (Buffer). Không gọi thẳng: đi qua pay() trong _budget.js
+async function tts(lines, style, ms) {
   const who = [...new Set(lines.map(t => t[0]))], two = who.length > 1;
   const parts = lines.map(t => ({ text: t[1], speech_metadata: { ...(two ? { speaker: t[0] } : {}), style } }));
   const speechConfig = two ? { multiSpeakerVoiceConfig: { speakerVoiceConfigs: who.map(w => ({ speaker: w, voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[w] } } })) } } : { voiceConfig: { voice: VOICE[who[0]] } };
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent', { method: 'POST', signal: AbortSignal.timeout(45000), headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY.trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 1, responseModalities: ['AUDIO'], speechConfig } }) });
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error('Google TTS ' + r.status + ' ' + String((j.error || {}).status || '').slice(0, 60) + ' ' + ((((j.error || {}).details || []).flatMap(d => d.violations || []).map(v => (v.quotaId || v.quotaMetric || '') + '=' + (v.quotaValue || 0)).join(', ')) || String((j.error || {}).message || '').replace(/AIza[\w-]+/g, '***')).slice(0, 220)), { code: r.status });
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent', { method: 'POST', signal: AbortSignal.timeout(ms || 45000), headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY.trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 1, responseModalities: ['AUDIO'], speechConfig } }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error('Google TTS ' + r.status + ' ' + String((j.error || {}).status || '').slice(0, 60) + ' ' + ((((j.error || {}).details || []).flatMap(d => d.violations || []).map(v => (v.quotaId || v.quotaMetric || '') + '=' + (v.quotaValue || 0)).join(', ')) || String((j.error || {}).message || '').replace(/AIza[\w-]+/g, '***')).slice(0, 220)), { code: r.status, ...quota(j.error) });
   const d = (((((j.candidates || [])[0] || {}).content || {}).parts || []).find(p => p.inlineData) || {}).inlineData; if (!d || !d.data) throw new Error('Google TTS không trả âm thanh');
   const b = Buffer.from(d.data, 'base64'), w = b.slice(0, 4).toString() === 'RIFF' ? b : toWav(b, +((/rate=(\d+)/.exec(d.mimeType || '') || [])[1] || 24000));
-  if (w.length < 8000 || w.length > 3000000) throw new Error('Google TTS trả âm thanh bất thường'); return w;
+  if (w.length < 8000 || w.length > 3000000) throw new Error('Google TTS trả âm thanh bất thường'); w.usage = j.usageMetadata; return w;
 }
 function toWav(pcm, sr) {
   const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(sr, 24); h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40); return Buffer.concat([h, pcm]);

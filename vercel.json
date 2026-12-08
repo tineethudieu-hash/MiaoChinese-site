@@ -1,7 +1,22 @@
 {
+  "crons": [
+    { "path": "/api/audio-run", "schedule": "10 0 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 2 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 4 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 6 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 8 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 10 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 12 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 14 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 16 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 18 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 20 * * *" },
+    { "path": "/api/audio-run", "schedule": "10 22 * * *" }
+  ],
   "functions": {
     "api/assess.js": { "maxDuration": 60 },
     "api/textlab.js": { "maxDuration": 60 },
+    "api/audio-run.js": { "maxDuration": 60 },
     "api/warm.js": { "maxDuration": 60 },
     "api/tts.js": { "maxDuration": 30 }
   },

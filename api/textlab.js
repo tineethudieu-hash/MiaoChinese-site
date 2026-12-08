@@ -1,6 +1,6 @@
 // MIAO AUDIO MANAGER + MIAO TEXT LAB. Khoá Redis "tl:" (tách hẳn kho đề thi "as:"). Học viên chỉ nhận bài đã công bố và audio đã duyệt; không gọi AI khi học viên nghe.
-const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
-const CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'];
+const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
+const CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22]; // PILOT: bài thử nghiệm; bài khác chỉ tự tạo audio khi cô bật “mở rộng” (au:set.expand)
 async function lessons() {                                                        // dữ liệu bài + bài khóa cô tự nhập
   const [t] = await R(['HGETALL', 'tl:text']), L = JSON.parse(JSON.stringify(DATA));
   for (const x of Object.values(HJ(t))) { L[x.b] = L[x.b] || { level: x.b <= 15 ? 1 : 2, title: 'Bài ' + x.b, words: [], ex: [], texts: [] }; L[x.b].texts.push(x); } return L;
@@ -26,6 +26,36 @@ async function store(it, wav, meta) {                                           
   a.new = { t: it.t, ...meta, f: await putBlob(e.buf, e.type), wav: e.type === 'audio/wav' ? null : await putBlob(wav, 'audio/wav'), type: e.type, dur: Math.round(sec * 100) / 100, lufs: m.lufs, clip: m.clip, at: Date.now(), ver: Math.max((a.cur || {}).ver || 0, (a.prev || {}).ver || 0, (old || {}).ver || 0) + 1 };
   await R(['HSET', 'tl:a', it.id, JSON.stringify(a)], ['HDEL', 'tl:fail', it.id]); await drop(old); return a.new;
 }
+const tryKey = (it, c) => 'tl' + it.id + sum(it, c);
+async function make(it, o, ms) {                                                  // tạo một câu; lỗi chung của Google (hết lượt, ngân sách) không ghi là lỗi của câu
+  const c = conf(it, o), w = c.voice === V.VOICE.m ? 'm' : 'f', [lock] = await R(['SET', 'tl:lock:' + it.id, '1', 'NX', 'EX', 60]); if (!lock) throw new E(409, 'Câu này đang được tạo.', { hold: 1, busy: 1 });
+  try { return await AU.once(tryKey(it, c), async () => store(it, await AU.pay([[w, it.t]], c.style, ms), { voice: c.voice, style: c.style, model: V.MODEL, sum: sum(it, c), src: 'ai' })); }
+  catch (e) { if (!e.hold && !(e.x && e.x.hold)) await R(['HSET', 'tl:fail', it.id, String(e.message).slice(0, 300)]); throw e; } finally { await R(['DEL', 'tl:lock:' + it.id]); }
+}
+/* ---------- hàng đợi tự động: 1. đề thi  2. Text Lab bài thử nghiệm  3. bài còn lại (khi cô cho mở rộng) ---------- */
+async function plan() {
+  const ex = await audState(), [a, o, f] = await R(['HGETALL', 'tl:a'], ['HGETALL', 'tl:o'], ['HGETALL', 'tl:fail']), A = HJ(a), O = HJ(o), F = H(f), tr = await AU.tries.all(), rep = await AU.report(), J2 = [];
+  const g = n => ({ name: n, total: 0, made: 0, pending: 0, approved: 0, missing: 0, hold: 0 }), G = { exam: g('Đề thi'), pilot: g('Text Lab bài thử nghiệm (' + PILOT.join(', ') + ')'), rest: g('Text Lab các bài khác') };
+  const put = (grp, pend, ok, need, k, e, go) => { const x = G[grp]; x.total++; if (pend || ok) x.made++; else x.missing++; if (pend) x.pending++; else if (ok) x.approved++; if (!need) return; if (+tr[k] >= 2) x.hold++; else if (grp !== 'rest' || rep.set.expand) J2.push({ p: ['exam', 'pilot', 'rest'].indexOf(grp) + (+tr[k] > 0 ? 0.5 : 0), e, go }); };
+  for (const x of ex) put('exam', x.pend, x.ok, x.need, x.try, x.est, ms => makeAud(x, ms));
+  for (const i of items(await lessons())) { const x = A[i.id] || {}, c = conf(i, O[i.id]), s = status(i, x, O[i.id]); put(PILOT.includes(i.b) ? 'pilot' : 'rest', !!x.new && x.new.t === i.t, !!x.cur && x.cur.t === i.t, s !== 'ok' && s !== 'pending', tryKey(i, c), AU.est([[i.w, i.t]], c.style), ms => make(i, O[i.id], ms)); }
+  return { jobs: J2.sort((x, y) => x.p - y.p), G, rep };
+}
+const capped = p => !!p.jobs.length && p.rep.month.usd + p.jobs[0].e.usd * 1.5 > p.rep.set.cap * 1e6;
+async function dash(p) {
+  p = p || await plan(); const t = k => Object.values(p.G).reduce((s, g) => s + g[k], 0), [l] = await R(['GET', 'au:lock']), usd = p.jobs.reduce((s, j) => s + j.e.usd, 0);
+  return { capped: capped(p), key: !!process.env.GEMINI_API_KEY, running: !!l, ...Object.fromEntries(['total', 'made', 'pending', 'approved', 'missing', 'hold'].map(k => [k, t(k)])), groups: Object.values(p.G), queue: { left: p.jobs.length, sec: Math.round(p.jobs.reduce((s, j) => s + j.e.sec, 0)), usd: usd / 1e6 }, ...p.rep };
+}
+async function run(ms) {                                                          // một lượt chạy; gọi lại bao nhiêu lần cũng không tạo trùng
+  const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || p.rep.block || !p.jobs.length || capped(p) || !process.env.GEMINI_API_KEY) return { ...out, ...(await dash(p)) };
+  const [lock] = await R(['SET', 'au:lock', '1', 'NX', 'EX', 75]); if (!lock) return { ...out, busy: true, ...(await dash(p)) };
+  try { const q = (await plan()).jobs; for (const j of q) { const used = Date.now() - t0; if (used > ms || !(await AU.set()).auto) break; try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (x.cap) out.cap = true; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); break; } out.failed++; if (await AU.block()) break; } } }
+  finally { await R(['DEL', 'au:lock']); } return { ...out, ...(await dash()) };
+}
+// Chạy một lượt rồi tự gọi lượt kế tiếp; chuỗi đứt thì lịch hẹn trên Vercel (vercel.json) hoặc trang Audio Manager chạy tiếp
+async function tick(n) {
+  const r = await run(33000); if (process.env.VERCEL && n < 40 && r.done && !r.stop && !r.block && r.queue.left && r.set.auto) await fetch('https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app') + '/api/audio-run?n=' + (n + 1), { signal: AbortSignal.timeout(1500) }).catch(() => {}); return r;
+}
 const find = async id => { const it = items(await lessons()).find(i => i.id === id); if (!it) throw new E(404, 'Không có nội dung này.'); return it; };
 const T = {
   async list() {
@@ -35,17 +65,17 @@ const T = {
   async gen(b) {
     if (!process.env.GEMINI_API_KEY) throw new E(409, 'Chưa có khoá GEMINI_API_KEY trên Vercel.'); const it = await find(b.id), [o, a] = await R(['HGET', 'tl:o', it.id], ['HGET', 'tl:a', it.id]), c = conf(it, J(o)), s = status(it, J(a), J(o));
     if (!b.force && (s === 'ok' || s === 'pending')) return { skip: true, st: s };
-    const [lock] = await R(['SET', 'tl:lock:' + it.id, '1', 'NX', 'EX', 60]); if (!lock) throw new E(409, 'Câu này đang được tạo.', { busy: 1 });
-    try { const w = c.voice === V.VOICE.m ? 'm' : 'f'; return { st: 'pending', new: await store(it, await V.tts([[w, it.t]], c.style), { voice: c.voice, style: c.style, model: V.MODEL, sum: sum(it, c), src: 'ai' }) }; }
-    catch (e) { const m = String(e.message).slice(0, 300); await R(['HSET', 'tl:fail', it.id, m]); throw new E(502, m, { code: e.code, retry: e.code === 429 || e.code >= 500 || e.name === 'TimeoutError' }); } finally { await R(['DEL', 'tl:lock:' + it.id]); }
+    try { return { st: 'pending', new: await make(it, J(o)) }; } catch (e) { if (e instanceof E) throw e; throw new E(e.hold ? 409 : 502, String(e.message).slice(0, 300), { hold: !!e.hold }); }
   },
+  dash: () => dash(),
+  async set(b) { await AU.save(b); if (b.resume) await AU.resume(); return dash(); },
   async upload(b) { const it = await find(b.id); if (!b.data || b.data.length > MAXUP) throw new E(400, 'Tệp quá lớn.'); try { return { new: await store(it, Buffer.from(String(b.data).split(',').pop(), 'base64'), { voice: 'Tệp cô tải lên', src: 'up' }) }; } catch (e) { throw new E(400, e.message); } },
   async config(b) { const it = await find(b.id), v = { ...(Object.values(V.VOICE).includes(b.voice) && b.voice !== V.VOICE[it.w] ? { voice: b.voice } : {}), ...(b.style && b.style.trim() !== V.STYLE[it.type] ? { style: String(b.style).trim().slice(0, 1500) } : {}) }; await R(Object.keys(v).length ? ['HSET', 'tl:o', it.id, JSON.stringify(v)] : ['HDEL', 'tl:o', it.id]); return { ok: true }; },
   async approve(b) {
     const all = items(await lessons()), out = { n: 0 }; for (const id of (b.ids || []).slice(0, 300)) { const it = all.find(i => i.id === id), [av] = await R(['HGET', 'tl:a', id]), a = J(av); if (!it || !a || !a.new || a.new.t !== it.t) continue;
       const old = a.prev; a.prev = a.cur; a.cur = a.new; delete a.new; const wav = a.cur.wav; a.cur.wav = null; await R(['HSET', 'tl:a', id, JSON.stringify(a)], ['HSET', 'tl:pub', a.cur.f, 1]); await delBlob(wav); await drop(old); out.n++; } return out;
   },
-  async reject(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (a && a.new) { const n = a.new; delete a.new; await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); await drop(n); } return { ok: true }; },
+  async reject(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (a && a.new) { const n = a.new; delete a.new; if (n.sum) await AU.tries.hold('tl' + b.id + n.sum); await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); await drop(n); } return { ok: true }; },
   async restore(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (!a || !a.prev) throw new E(404, 'Không có bản cũ.'); const c = a.cur; a.cur = a.prev; a.prev = c; await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); return { ok: true }; },
   async file(b) { const x = await getBlob(String(b.f)); if (!x) throw new E(404, 'Không có tệp.'); return { data: 'data:' + x.type + ';base64,' + x.buf.toString('base64') }; },
   async live(b) { const n = String(+b.b); if (!(await lessons())[n]) throw new E(404, 'Không có bài.'); await R(b.on ? ['HSET', 'tl:live', n, Date.now()] : ['HDEL', 'tl:live', n]); return { ok: true }; },
@@ -78,7 +108,7 @@ const U = {
     p.ms += Math.min(7200000, Math.max(0, +b.ms || 0)); p.at = Date.now(); await R(['HSET', 'tl:prog', k, JSON.stringify(p)]); return { acts: p.acts };
   }
 };
-module.exports = async (req, res) => {
+const main = async (req, res) => {
   const send = (s, o) => { res.statusCode = s; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };
   try {
     if (req.method === 'GET') {
@@ -91,3 +121,4 @@ module.exports = async (req, res) => {
     if (own(U, a)) return send(200, await U[a](b)); send(400, { error: 'Lệnh không hợp lệ.' });
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
+module.exports = Object.assign(main, { tick });
