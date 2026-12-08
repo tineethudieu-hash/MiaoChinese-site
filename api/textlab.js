@@ -54,11 +54,13 @@ async function dash(p) {
   p = p || await plan(); const t = k => Object.values(p.G).reduce((s, g) => s + g[k], 0), [l] = await R(['GET', 'au:lock']), sum = (L, k) => L.reduce((s, j) => s + j.e[k], 0), Z = p.jobs.filter(j => j.lane === 'paid'), W = p.jobs.filter(j => j.lane === 'free');
   return { running: !!l, ...Object.fromEntries(['total', 'made', 'pending', 'approved', 'missing', 'hold'].map(k => [k, t(k)])), groups: Object.values(p.G), queue: { left: p.jobs.length, ready: p.jobs.filter(j => ready(p, j)).length, sec: Math.round(sum(p.jobs, 'sec')), paid: Z.length, paidUsd: sum(Z, 'usd'), free: W.length, freeUsd: sum(W, 'usd'), days: Math.ceil(W.length / p.rep.free.limit) }, alerts: alerts(p), ...p.rep };
 }
+// Google giới hạn 10 lượt mỗi phút (gói trả phí bậc 1): các lượt bắt đầu cách nhau 6,7 giây
 async function run(ms) {                                                          // một lượt chạy; gọi lại bao nhiêu lần cũng không tạo trùng
   const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || !p.jobs.some(j => ready(p, j))) return { ...out, ...(await dash(p)) };
   const [lock] = await R(['SET', 'au:lock', '1', 'NX', 'EX', 75]); if (!lock) return { ...out, busy: true, ...(await dash(p)) };
-  try { const q = await plan(), down = {}, jobs = q.jobs.slice(); const work = async () => { for (let j; (j = jobs.shift());) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
-    try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } };
+  try { const q = await plan(), down = {}, jobs = q.jobs.slice(), GAP = process.env.VERCEL ? 6700 : 0; let next = +(await R(['GET', 'au:next']))[0] || 0; const work = async () => { for (let j; (j = jobs.shift());) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
+    if (GAP) { const at = Math.max(Date.now(), next); next = at + GAP; if (at - t0 > ms) break; await new Promise(r => setTimeout(r, at - Date.now())); await R(['SET', 'au:next', next]); if (down[j.lane]) continue; }
+    try { await j.go(Math.min(45000, 55000 - (Date.now() - t0))); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } };
     await Promise.all(Array.from({ length: jobs[0].lane === 'paid' ? 3 : 1 }, work)); const s = await AU.set(); if (s.paid && s.once && !(await plan()).jobs.some(j => j.lab)) await AU.save({ paid: false }); }
   finally { await R(['DEL', 'au:lock']); } return { ...out, ...(await dash()) };
 }
