@@ -204,14 +204,26 @@ function merge(old, x, force, patch) {
 
 /* ---------- âm thanh: lưu theo nội dung lời nghe, dùng chung giữa các bản đề; riêng tư trong Redis ----------
    as:au[k] = bản đang dùng (giọng AI phải có ok: cô đã duyệt), as:au[k#n] = bản mới chờ duyệt. Học viên và kỳ thi chỉ dùng bản đã duyệt. */
-const V = require('./_voice.js'), AU = require('./_budget.js')({ R, E, J, H });
+const V = require('./_voice.js'), AU = require('./_budget.js')({ R, E, J, H }), TU = require('./_tune.js');
 const audKey = q => sha(JSON.stringify(q.tr)), lisQ = ex => qsOf(ex).filter(({ q }) => q.tr).map(e => e.q), good = m => !!m && (m.src !== 'gemini' || !!m.ok);
 const pendOf = (A, k) => A[k + '#n'] ? k + '#n' : A[k] && !good(A[k]) ? k : null;
 const chunks = (f, m) => Array.from({ length: m.n }, (_, i) => (m.c || f) + ':' + i);
-const rmAud = async (f, m) => { if (m) await R(['HDEL', 'as:au', f], ...chunks(f, m).map(c => ['HDEL', 'as:auc', c])); };
+// Bản bị thay hoặc bị bỏ được cất ở as:auv[k] để khôi phục: tối đa 6 bản, luôn giữ bản gốc (chưa chỉnh tốc độ) mới nhất
+async function keepAud(f, m) { if (!m) return; const k = f.replace('#n', ''), [v] = await R(['HGET', 'as:auv', k]), L = J(v) || []; L.push({ ...m, c: m.c || f }); while (L.length > 6) { const b = L.map(x => !x.rate).lastIndexOf(true), i = L.findIndex((x, i) => i !== b); await R(...chunks('', L[i]).map(c => ['HDEL', 'as:auc', c])); L.splice(i, 1); } await R(['HSET', 'as:auv', k, JSON.stringify(L)], ['HDEL', 'as:au', f]); }
+const readAud = async (f, m) => (await R(...chunks(f, m).map(c => ['HGET', 'as:auc', c]))).join(''), asks = q => q.tr.findIndex(t => /^问/.test(t[1])) > 0;
+async function tuneAud(x, rate) {                                                 // chỉnh tốc độ từ bản gốc, không gọi API; bản mới chờ duyệt, bản cũ giữ nguyên
+  const k = audKey(x.q), [a, b, v] = await R(['HGET', 'as:au', k], ['HGET', 'as:au', k + '#n'], ['HGET', 'as:auv', k]), cur = J(b) || J(a), o = [...(J(v) || []), J(a), J(b)].filter(m => m && m.src === 'gemini' && !m.rate).sort((p, q) => q.t - p.t)[0]; if (!o || !cur || cur.src !== 'gemini') return null; if (cur.rate === rate) return cur;
+  const s = await TU.decode(Buffer.from((await readAud(k, o)).split(',').pop(), 'base64')), m = TU.tune(s.x, s.sr, rate, asks(x.q)), e = await V.encode(m), r = { cfg: o.cfg, rate, from: o.dur, dur: Math.round(m.dur * 10) / 10, lufs: m.lufs, clip: m.clip, gap: m.gap };
+  await putAud(x.q, 'data:' + e.type + ';base64,' + e.buf.toString('base64'), 'gemini', r); return r;
+}
+const SAMPLE = { key: 'as:tune:20261208', ex: 'final-16-22-A', rate: 1.18, ids: ['a2', 'a7', 'm4'] };  // ba câu mẫu cô yêu cầu: từ đơn, câu đơn, hội thoại. Chạy một lần.
+async function sample() {
+  if (!(await R(['SET', SAMPLE.key, '1', 'NX']))[0]) return; const out = {}; try { for (const x of await audState(SAMPLE.ex)) if (SAMPLE.ids.includes(x.q.id)) { const r = await tuneAud(x, SAMPLE.rate); out[x.q.id] = r && [r.from, r.dur, r.lufs, r.gap].join(' '); } if (Object.keys(out).length) await hist(SAMPLE.ex, 'Hệ thống', undefined, 'Chỉnh mẫu tốc độ 1,18 cho ' + SAMPLE.ids.join(', ')); }
+  catch (e) { out.error = String(e.message).slice(0, 200); await R(['DEL', SAMPLE.key]); } return out;
+}
 async function putAud(q, data, src, x) {                                          // giọng AI → chờ duyệt; bản cô tự thu → dùng ngay
   const k = audKey(q), f = src === 'gemini' ? k + '#n' : k, c = rnd(8), n = Math.ceil(data.length / 700000), [o] = await R(['HGET', 'as:au', f]); for (let i = 0; i < n; i++) await R(['HSET', 'as:auc', c + ':' + i, data.slice(i * 700000, (i + 1) * 700000)]);
-  await rmAud(f, J(o)); await R(['HSET', 'as:au', f, JSON.stringify({ n, c, src, ...x, t: Date.now() })]);
+  await keepAud(f, J(o)); await R(['HSET', 'as:au', f, JSON.stringify({ n, c, src, ...x, t: Date.now() })]);
 }
 async function getAud(exId, q, pend) {
   const k = audKey(q), [a, b, old] = await R(['HGET', 'as:au', k], ['HGET', 'as:au', k + '#n'], ['HGET', 'as:aud:' + exId, q.id]), A = { [k]: J(a), [k + '#n']: J(b) }, f = pend ? pendOf(A, k) : good(A[k]) ? k : null;
@@ -219,13 +231,13 @@ async function getAud(exId, q, pend) {
 }
 async function audIds(ex) { const [a, o] = await R(['HGETALL', 'as:au'], ['HKEYS', 'as:aud:' + ex.id]), A = HJ(a); return lisQ(ex).filter(q => good(A[audKey(q)]) || o.includes(q.id)).map(q => q.id); }
 async function moveAud(ex) { const [o] = await R(['HKEYS', 'as:aud:' + ex.id]); for (const q of lisQ(ex)) if (o.includes(q.id)) { const d = await getAud(ex.id, q); await putAud(q, d, 'co'); await R(['HDEL', 'as:aud:' + ex.id, q.id]); } }
-const styleOf = (q, lv) => q.tr.length === 1 && !/[。？！，]/.test(q.tr[0][1]) ? V.STYLE.w : lv <= 2 ? V.STYLE.e : lv <= 4 ? V.STYLE.d : V.STYLE.l, lvOf = ex => (ex.hsk || {}).level || 1;
+const styleOf = (q, lv) => lv <= 2 ? V.STYLE.x : q.tr.length === 1 && !/[。？！，]/.test(q.tr[0][1]) ? V.STYLE.w : lv <= 4 ? V.STYLE.d : V.STYLE.l, lvOf = ex => (ex.hsk || {}).level || 1;
 const cfgOf = (q, lv) => sha(V.MODEL + JSON.stringify(V.VOICE) + styleOf(q, lv)).slice(0, 12);
-// Trạng thái từng câu nghe của mọi đề: need = cần tạo (chưa có bản nào đúng cấu hình). Câu trùng lời nghe chỉ tính một lần.
+// Trạng thái từng câu nghe của mọi đề: need = chưa có bản nào. Đổi Style không tự tạo lại audio đề đã có. Câu trùng lời nghe chỉ tính một lần.
 async function audState(one) {
   const [l, af] = await R(one ? ['GET', 'as:exam:' + one] : ['HKEYS', 'as:exams'], ['HGETALL', 'as:au']), A = HJ(af), exs = one ? [J(l)] : l.length ? (await R(...l.map(i => ['GET', 'as:exam:' + i]))).map(J) : [], seen = {}, out = [];
   for (const ex of exs.filter(Boolean)) { const [o] = await R(['HKEYS', 'as:aud:' + ex.id]), lv = lvOf(ex); for (const q of lisQ(ex)) { const k = audKey(q), cfg = cfgOf(q, lv), p = pendOf(A, k), m = A[k]; if (q.st === 'off' || seen[k]) continue; seen[k] = 1;
-    const ok = good(m) || o.includes(q.id), same = m && m.src === 'gemini' && m.cfg !== cfg; out.push({ ex: ex.id, lv, q, try: k.slice(0, 16) + cfg, ok, pend: !!p, dur: (A[p || k] || {}).dur, au: A[p || k], need: p ? A[p].cfg !== cfg : !ok || !!same, est: AU.est(q.tr, styleOf(q, lv)) }); } }
+    const ok = good(m) || o.includes(q.id); out.push({ ex: ex.id, lv, q, try: k.slice(0, 16) + cfg, ok, pend: !!p, dur: (A[p || k] || {}).dur, au: A[p || k], need: !p && !ok, est: AU.est(q.tr, styleOf(q, lv)) }); } }
   return out;
 }
 async function makeAud(x, ms) {                                                   // tạo một câu, luôn lưu dạng chờ duyệt
@@ -233,7 +245,7 @@ async function makeAud(x, ms) {                                                 
   try { await AU.once(x.try, async () => {
     const i = x.q.tr.findIndex(t => /^问/.test(t[1])), P = i > 0 ? [x.q.tr.slice(0, i), x.q.tr.slice(i)] : [x.q.tr], M = [], n = x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0), t0 = Date.now();
     for (const p of P) M.push(V.master(await AU.pay(p, styleOf(x.q, x.lv), ms && Math.max(10000, ms - (Date.now() - t0)))));
-    const m = M[0]; if (M[1]) { const gap = Math.round(m.sr * 1.2), s = new Int16Array(m.s.length + gap + M[1].s.length); s.set(m.s); s.set(M[1].s, m.s.length + gap); m.s = s; m.dur = s.length / m.sr; m.clip += M[1].clip; }
+    const sr = M[0].sr, gap = Math.round(sr * 1.2), s = new Float32Array(M.reduce((t, p) => t + p.s.length + gap, -gap)); let at = 0; for (const p of M) { for (let k = 0; k < p.s.length; k++) s[at + k] = p.s[k] / 32767; at += p.s.length + gap; } const m = TU.tune(s, sr, 1, M.length > 1);
     if (m.dur < 0.25 || m.dur > Math.max(6, n * 1.6 + x.q.tr.length * 3)) throw new Error('Độ dài bất thường (' + m.dur.toFixed(1) + ' giây)');
     const e = await V.encode(m); await putAud(x.q, 'data:' + e.type + ';base64,' + e.buf.toString('base64'), 'gemini', { cfg: cfgOf(x.q, x.lv), dur: Math.round(m.dur * 10) / 10, lufs: m.lufs, clip: m.clip }); }); }
   finally { await R(['DEL', lock]); }
@@ -321,9 +333,18 @@ const T = {
     await R(['HSETNX', 'as:ver:' + x.id, String(old.ver), c], ['HSET', 'as:ver:' + x.id, String(x.ver), JSON.stringify(x)]); await T._put(x); await hist(x.id, 'Cô', x.ver, 'Khôi phục từ bản ' + b.ver, d); return { ok: true, ver: x.ver };
   },
   async genaudio(b) { const x = (await audState(b.id)).find(x => x.q.id === b.q); if (!x) throw new E(404, 'Không có câu nghe này, hoặc câu trùng lời với câu khác trong đề.'); try { await makeAud(x); } catch (e) { if (e instanceof E) throw e; throw new E(502, String(e.message).slice(0, 300)); } await hist(b.id, 'Cô', undefined, 'Tạo giọng câu ' + b.q + ' (chờ duyệt)'); return { made: 1 }; },
+  // Chỉnh tốc độ: b.q một câu, hoặc tất cả (gọi lại tới khi left = 0)
+  async tune(b) {
+    const rate = num(b.rate, 1, 1.4), end = Date.now() + 25000; let n = 0, left = 0; for (const x of (await audState(b.id)).filter(x => !b.q || x.q.id === b.q)) { if (!x.au || x.au.src !== 'gemini' || x.au.rate === rate) continue; if (Date.now() > end) { left++; continue; } if (await tuneAud(x, rate)) n++; }
+    if (n) await hist(b.id, 'Cô', undefined, 'Chỉnh tốc độ ' + rate + ' cho ' + n + ' câu nghe (chờ duyệt)'); return { n, left };
+  },
+  async audback(b) {                                                            // khôi phục bản đã cất (b.t = thời điểm tạo) → chờ duyệt
+    const x = (await audState(b.id)).find(x => x.q.id === b.q), k = x && audKey(x.q), [v] = await R(['HGET', 'as:auv', k || '']), L = J(v) || [], i = L.findIndex(m => m.t === b.t); if (i < 0) throw new E(404, 'Không có bản này.');
+    const [m] = L.splice(i, 1), [o] = await R(['HGET', 'as:au', k + '#n'], ['HSET', 'as:auv', k, JSON.stringify(L)]); delete m.ok; if (o) await keepAud(k + '#n', J(o)); await R(['HSET', 'as:au', k + '#n', JSON.stringify({ ...m, ...(m.src === 'gemini' ? {} : { back: 1 }) })]); await hist(b.id, 'Cô', undefined, 'Khôi phục giọng cũ câu ' + b.q + ' (chờ duyệt)'); return { ok: true };
+  },
   async audiook(b) {                                                            // duyệt: bản mới thay bản cũ. b.no = bỏ bản mới, hệ thống không tự tạo lại
     const st = (await audState(b.id)).filter(x => x.pend && (b.all || x.q.id === b.q)), [af] = await R(['HGETALL', 'as:au']), A = HJ(af); let n = 0;
-    for (const x of st) { const k = audKey(x.q), f = pendOf(A, k), m = A[f]; n++; if (b.no) { await rmAud(f, m); await AU.tries.hold(x.try); continue; } if (f !== k && A[k]) await rmAud(k, A[k]); await R(['HSET', 'as:au', k, JSON.stringify({ ...m, c: m.c || f, ok: Date.now() })], ...(f === k ? [] : [['HDEL', 'as:au', f]])); }
+    for (const x of st) { const k = audKey(x.q), f = pendOf(A, k), m = A[f]; n++; if (b.no) { await keepAud(f, m); await AU.tries.hold(x.try); continue; } if (f !== k && A[k]) await keepAud(k, A[k]); await R(['HSET', 'as:au', k, JSON.stringify({ ...m, c: m.c || f, ok: Date.now() })], ...(f === k ? [] : [['HDEL', 'as:au', f]])); }
     if (n) await hist(b.id, 'Cô', undefined, (b.no ? 'Bỏ ' : 'Duyệt ') + n + ' giọng đọc'); return { n };
   },
   async _put(x) {
@@ -332,10 +353,11 @@ const T = {
     return { ok: true, id: x.id };
   },
   async exam(b) {
-    const [m, af] = await R(['GET', 'as:exam:' + b.id], ['HGETALL', 'as:au']); if (!m) throw new E(404, 'Không có đề.');
+    const [m, af, vf] = await R(['GET', 'as:exam:' + b.id], ['HGETALL', 'as:au'], ['HGETALL', 'as:auv']), VS = HJ(vf); if (!m) throw new E(404, 'Không có đề.');
     const x = J(m), au = await audIds(x), A = HJ(af), ai = lisQ(x).filter(q => (A[audKey(q)] || {}).src === 'gemini').map(q => q.id), pend = lisQ(x).filter(q => pendOf(A, audKey(q))).map(q => q.id), ids = new Set(); qsOf(x).forEach(({ q, g }) => { [q.img, ...(q.o || []).map(o => o.i), ...(g.bank || []).map(o => o.i)].forEach(i => i && ids.add(i)); }); (x.speaking ? x.speaking.sets : []).forEach(s => s.img && ids.add(s.img));
     const imgs = {}, L = [...ids]; if (L.length) (await R(['HMGET', 'as:img', ...L]))[0].forEach((v, i) => { imgs[L[i]] = v; });
-    return { exam: x, imgs, audio: au, pend, ai, tts: !!process.env.GEMINI_API_KEY };
+    const au1 = m => m && { t: m.t, rate: m.rate, dur: m.dur, src: m.src }, av = Object.fromEntries(lisQ(x).map(q => { const k = audKey(q); return [q.id, { cur: good(A[k]) ? au1(A[k]) : null, pend: au1(A[pendOf(A, k)]), old: (VS[k] || []).map(au1) }]; }));
+    return { exam: x, imgs, audio: au, pend, av, ai, tts: !!process.env.GEMINI_API_KEY };
   },
   async review(b) {                                                             // duyệt / loại / sửa câu
     const [m] = await R(['GET', 'as:exam:' + b.id]); if (!m) throw new E(404, 'Không có đề.'); const x = J(m); if (b.edit) { await moveAud(x); await R(['HSETNX', 'as:ver:' + x.id, String(x.ver), m]); }
@@ -358,9 +380,11 @@ const T = {
   async audio(b) {
     if (!/^data:audio\/[\w.+-]+(;[^,]*)?;base64,[A-Za-z0-9+/=]+$/.test(b.data || '') || b.data.length > MAX_AUDIO) throw new E(400, 'Tệp âm thanh không hợp lệ hoặc quá lớn (tối đa khoảng 650 KB).');
     const q = lisQ(J((await R(['GET', 'as:exam:' + b.id]))[0]) || { sections: [] }).find(q => q.id === b.q); if (!q) throw new E(404, 'Không có câu nghe này.');
-    await putAud(q, b.data, 'co'); const f = audKey(q) + '#n', [p] = await R(['HGET', 'as:au', f], ['HDEL', 'as:aud:' + b.id, b.q]); await rmAud(f, J(p)); return { ok: true };
+    await putAud(q, b.data, 'co'); const f = audKey(q) + '#n', [p] = await R(['HGET', 'as:au', f], ['HDEL', 'as:aud:' + b.id, b.q]); await keepAud(f, J(p)); return { ok: true };
   },
-  async audioget(b) { const ex = b.sid ? await loadExam({ id: b.sid }) : J((await R(['GET', 'as:exam:' + b.id]))[0]), q = ex && lisQ(ex).find(q => q.id === b.q); return { data: q ? await getAud(b.id, q, !!b.pend) : null }; },
+  async audioget(b) {
+    if (b.t) { const q = lisQ(J((await R(['GET', 'as:exam:' + b.id]))[0]) || { sections: [] }).find(q => q.id === b.q), m = q && (J((await R(['HGET', 'as:auv', audKey(q)]))[0]) || []).find(m => m.t === b.t); return { data: m ? await readAud('', m) : null }; }
+    const ex = b.sid ? await loadExam({ id: b.sid }) : J((await R(['GET', 'as:exam:' + b.id]))[0]), q = ex && lisQ(ex).find(q => q.id === b.q); return { data: q ? await getAud(b.id, q, !!b.pend) : null }; },
   async _needAudio(ex) { const k = await audIds(ex); return ex.sections.filter(s => s.kind === 'listen').flatMap(s => s.groups.flatMap(g => g.qs)).filter(q => !k.includes(q.id)).length; },
   async create(b) {
     const [m, rs] = await R(['GET', 'as:exam:' + b.id], ['GET', 'as:roster']); if (!m) throw new E(404, 'Không có đề.');
@@ -563,4 +587,4 @@ module.exports = async (req, res) => {
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
 
-Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud } });
+Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } });

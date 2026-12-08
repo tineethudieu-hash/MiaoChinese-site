@@ -1,5 +1,5 @@
 // MIAO AUDIO MANAGER + MIAO TEXT LAB. Khoá Redis "tl:" (tách hẳn kho đề thi "as:"). Học viên chỉ nhận bài đã công bố và audio đã duyệt; không gọi AI khi học viên nghe.
-const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
+const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
 const CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22]; // PILOT: bài thử nghiệm; bài khác chỉ tự tạo audio khi cô bật “mở rộng” (au:set.expand)
 async function lessons() {                                                        // dữ liệu bài + bài khóa cô tự nhập
   const [t] = await R(['HGETALL', 'tl:text']), L = JSON.parse(JSON.stringify(DATA));
@@ -23,7 +23,7 @@ const drop = async r => { if (r) { await delBlob(r.f); await delBlob(r.wav); } }
 async function store(it, wav, meta) {                                             // kiểm tra → xử lý → lưu dạng chờ duyệt; không đụng bản đang dùng
   const m = V.master(wav), sec = m.dur, n = (it.t.match(/[一-鿿]/g) || []).length; if (sec < 0.25 || sec > Math.max(6, n * 1.6 + 4)) throw new Error('Độ dài bất thường (' + sec.toFixed(1) + ' giây), có thể đọc thiếu hoặc thừa');
   const e = await V.encode(m), [av] = await R(['HGET', 'tl:a', it.id]), a = J(av) || {}, old = a.new;
-  a.new = { t: it.t, ...meta, f: await putBlob(e.buf, e.type), wav: e.type === 'audio/wav' ? null : await putBlob(wav, 'audio/wav'), type: e.type, dur: Math.round(sec * 100) / 100, lufs: m.lufs, clip: m.clip, at: Date.now(), ver: Math.max((a.cur || {}).ver || 0, (a.prev || {}).ver || 0, (old || {}).ver || 0) + 1 };
+  a.new = { t: it.t, ...meta, f: await putBlob(e.buf, e.type), wav: e.type === 'audio/wav' || !PILOT.includes(it.b) ? null : await putBlob(wav, 'audio/wav'), type: e.type, dur: Math.round(sec * 100) / 100, lufs: m.lufs, clip: m.clip, at: Date.now(), ver: Math.max((a.cur || {}).ver || 0, (a.prev || {}).ver || 0, (old || {}).ver || 0) + 1 };
   await R(['HSET', 'tl:a', it.id, JSON.stringify(a)], ['HDEL', 'tl:fail', it.id]); await drop(old); return a.new;
 }
 const tryKey = (it, c) => 'tl' + it.id + sum(it, c);
@@ -57,16 +57,17 @@ async function dash(p) {
 async function run(ms) {                                                          // một lượt chạy; gọi lại bao nhiêu lần cũng không tạo trùng
   const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || !p.jobs.some(j => ready(p, j))) return { ...out, ...(await dash(p)) };
   const [lock] = await R(['SET', 'au:lock', '1', 'NX', 'EX', 75]); if (!lock) return { ...out, busy: true, ...(await dash(p)) };
-  try { const q = await plan(), down = {}; for (const j of q.jobs) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
-    try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } }
+  try { const q = await plan(), down = {}, jobs = q.jobs.slice(); const work = async () => { for (let j; (j = jobs.shift());) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
+    try { await j.go(Math.min(45000, 55000 - used)); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } };
+    await Promise.all(Array.from({ length: jobs[0].lane === 'paid' ? 3 : 1 }, work)); const s = await AU.set(); if (s.paid && s.once && !(await plan()).jobs.some(j => j.lab)) await AU.save({ paid: false }); }
   finally { await R(['DEL', 'au:lock']); } return { ...out, ...(await dash()) };
 }
 // Chạy một lượt rồi tự gọi lượt kế tiếp; chuỗi đứt thì lịch hẹn trên Vercel (vercel.json) hoặc trang Audio Manager chạy tiếp
 async function tick(n) {
-  const r = await run(33000); if (process.env.VERCEL && n < 40 && r.done && r.queue.ready && r.set.auto) await fetch('https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app') + '/api/audio-run?n=' + (n + 1), { signal: AbortSignal.timeout(1500) }).catch(() => {}); return r;
+  const tu = await sample(), r = { tune: tu, ...(await run(33000)) }; if (process.env.VERCEL && n < 200 && r.done && r.queue.ready && r.set.auto) await fetch('https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app') + '/api/audio-run?n=' + (n + 1), { signal: AbortSignal.timeout(1500) }).catch(() => {}); return r;
 }
 // Số đo từng câu nghe để kiểm tra kỹ thuật, không có nội dung
-const exam = async () => ({ exam: (await audState()).map(x => [x.q.id, x.ok ? 'ok' : x.pend ? 'pending' : 'none', x.dur, x.au && x.au.lufs, x.au && x.au.clip, x.dur && Math.round(x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0) / x.dur * 10) / 10].join(' ')) });
+const exam = async () => ({ exam: (await audState()).map(x => [x.q.id, x.ok ? 'ok' : x.pend ? 'pending' : 'none', x.dur, x.au && x.au.lufs, x.au && x.au.clip, 'x' + ((x.au || {}).rate || 1), 'nghỉ ' + ((x.au || {}).gap || ''), x.dur && Math.round(x.q.tr.reduce((s, t) => s + (t[1].match(/[一-鿿]/g) || []).length, 0) / x.dur * 10) / 10].join(' ')) });
 const find = async id => { const it = items(await lessons()).find(i => i.id === id); if (!it) throw new E(404, 'Không có nội dung này.'); return it; };
 const T = {
   async list() {

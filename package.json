@@ -1,5 +1,5 @@
 {
   "name": "miaochinese-site",
   "private": true,
-  "dependencies": { "@breezystack/lamejs": "1.2.7" }
+  "dependencies": { "@breezystack/lamejs": "1.2.7", "mpg123-decoder": "1.0.3" }
 }
