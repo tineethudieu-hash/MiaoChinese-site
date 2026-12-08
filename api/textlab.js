@@ -26,6 +26,7 @@ async function store(it, wav, meta) {                                           
   a.new = { t: it.t, ...meta, f: await putBlob(e.buf, e.type), wav: e.type === 'audio/wav' || !PILOT.includes(it.b) ? null : await putBlob(wav, 'audio/wav'), type: e.type, dur: Math.round(sec * 100) / 100, lufs: m.lufs, clip: m.clip, at: Date.now(), ver: Math.max((a.cur || {}).ver || 0, (a.prev || {}).ver || 0, (old || {}).ver || 0) + 1 };
   await R(['HSET', 'tl:a', it.id, JSON.stringify(a)], ['HDEL', 'tl:fail', it.id]); await drop(old); return a.new;
 }
+const PAUSE = true;                                                               // tạm dừng trong lúc đổi nhịp đọc
 const tryKey = (it, c) => 'tl' + it.id + sum(it, c);
 async function make(it, o, ms, lane) {                                                  // tạo một câu; lỗi chung của Google (hết lượt, ngân sách) không ghi là lỗi của câu
   const c = conf(it, o), w = c.voice === V.VOICE.m ? 'm' : 'f', [lock] = await R(['SET', 'tl:lock:' + it.id, '1', 'NX', 'EX', 60]); if (!lock) throw new E(409, 'Câu này đang được tạo.', { hold: 1, busy: 1 });
@@ -56,9 +57,9 @@ async function dash(p) {
 }
 // Google giới hạn 10 lượt mỗi phút (gói trả phí bậc 1): các lượt bắt đầu cách nhau 6,7 giây
 async function run(ms) {                                                          // một lượt chạy; gọi lại bao nhiêu lần cũng không tạo trùng
-  const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (!p.rep.set.auto || !p.jobs.some(j => ready(p, j))) return { ...out, ...(await dash(p)) };
+  const t0 = Date.now(), p = await plan(), out = { done: 0, failed: 0 }; if (PAUSE || !p.rep.set.auto || !p.jobs.some(j => ready(p, j))) return { ...out, ...(await dash(p)) };
   const [lock] = await R(['SET', 'au:lock', '1', 'NX', 'EX', 75]); if (!lock) return { ...out, busy: true, ...(await dash(p)) };
-  try { const q = await plan(), down = {}, jobs = q.jobs.slice(), GAP = process.env.VERCEL ? 6700 : 0; let next = +(await R(['GET', 'au:next']))[0] || 0; const work = async () => { for (let j; (j = jobs.shift());) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
+  try { const q = await plan(), down = {}, jobs = q.jobs.slice(), GAP = process.env.VERCEL ? 6700 : 0; let next = +(await R(['GET', 'au:next']))[0] || 0; const work = async () => { for (let j; (j = jobs.shift());) { if (down[j.lane] || !ready(q, j)) continue; const used = Date.now() - t0, s = await AU.set(); if (used > ms || !s.auto || PAUSE) break; if (j.lab && j.lane === 'paid' && !s.paid) continue;
     if (GAP) { const at = Math.max(Date.now(), next); next = at + GAP; if (at - t0 > ms) break; await new Promise(r => setTimeout(r, at - Date.now())); await R(['SET', 'au:next', next]); if (down[j.lane]) continue; }
     try { await j.go(Math.min(45000, 55000 - (Date.now() - t0))); out.done++; } catch (e) { const x = e.x || {}; if (x.busy) continue; if (e.hold || x.hold) { out.stop = String(e.message).slice(0, 300); down[j.lane] = 1; continue; } out.failed++; out.err = String(e.message).slice(0, 200); if (await AU.block(j.lane)) down[j.lane] = 1; } } };
     await Promise.all(Array.from({ length: jobs[0].lane === 'paid' ? 3 : 1 }, work)); const s = await AU.set(); if (s.paid && s.once && !(await plan()).jobs.some(j => j.lab)) await AU.save({ paid: false }); }
