@@ -216,7 +216,7 @@ async function tuneAud(x, rate) {                                               
   const s = await TU.decode(Buffer.from((await readAud(k, o)).split(',').pop(), 'base64')), m = TU.tune(s.x, s.sr, rate, asks(x.q)), e = await V.encode(m), r = { cfg: o.cfg, rate, from: o.dur, dur: Math.round(m.dur * 10) / 10, lufs: m.lufs, clip: m.clip, gap: m.gap };
   await putAud(x.q, 'data:' + e.type + ';base64,' + e.buf.toString('base64'), 'gemini', r); return r;
 }
-const SAMPLE = { key: 'as:tune:20261208', ex: 'final-16-22-A', rate: 1.18, ids: ['a2', 'a7', 'm4'] };  // ba câu mẫu cô yêu cầu: từ đơn, câu đơn, hội thoại. Chạy một lần.
+const SAMPLE = { key: 'as:tune:20261208b', ex: 'final-16-22-A', rate: 1.18, ids: ['m2', 'm3'] };  // hai câu còn sót khi cô bấm áp dụng cho cả đề. Chạy một lần.
 async function sample() {
   if (!(await R(['SET', SAMPLE.key, '1', 'NX']))[0]) return; const out = {}; try { for (const x of await audState(SAMPLE.ex)) if (SAMPLE.ids.includes(x.q.id)) { const r = await tuneAud(x, SAMPLE.rate); out[x.q.id] = r && [r.from, r.dur, r.lufs, r.gap].join(' '); } if (Object.keys(out).length) await hist(SAMPLE.ex, 'Hệ thống', undefined, 'Chỉnh mẫu tốc độ 1,18 cho ' + SAMPLE.ids.join(', ')); }
   catch (e) { out.error = String(e.message).slice(0, 200); await R(['DEL', SAMPLE.key]); } return out;

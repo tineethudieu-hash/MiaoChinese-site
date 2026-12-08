@@ -20,15 +20,15 @@ module.exports = ({ R, E, J, H }) => {
     if ([401, 403, 404].includes(e.code) || (e.code === 400 && /API.?key|billing/i.test(e.message))) { await stop(l, FAR, 'key', { msg: e.message.slice(0, 300) }); return true; }
     if (n >= 3) await stop(l, now + 36e5, 'err', { msg: String(e.message).slice(0, 300) }); return false;
   }
-  async function pay(lines, style, ms, l = 'paid') {
+  async function pay(lines, style, ms, l = 'paid', gap = 0) {
     const key = keyOf(l), m = month(), now = Date.now(); if (!key) throw new E(409, l === 'free' ? 'Chưa có khoá miễn phí GEMINI_API_KEY_FREE trên Vercel.' : 'Chưa có khoá GEMINI_API_KEY trên Vercel.', { hold: 1 });
     const b = await block(l); if (b) throw new E(409, why(b), { hold: 1 }); let r = 0; const tot = usd => R(['HINCRBY', 'au:tot', 'usd', usd], ['HINCRBY', 'au:log', m + ':usd', usd]);
     if (l === 'free') { const [n] = await R(['HINCRBY', 'au:day', dayPT(now), 1]); if (n > FREE_DAY) { await stop(l, nextPT(now), 'day', { limit: String(FREE_DAY), free: true }); throw new E(409, 'Đã dùng hết lượt miễn phí hôm nay, hệ thống tự chạy tiếp ngày mai.', { hold: 1 }); } }
-    else { const s = await set(); r = Math.ceil(est(lines, style).usd * 1.5); const [t, u] = await tot(r); if (u > s.cap * 1e6 || t > s.vnd / RATE * SAFE * 1e6) { await tot(-r); throw new E(409, u > s.cap * 1e6 ? 'Đã chạm giới hạn ' + s.cap + ' USD của tháng này, hệ thống tự dừng.' : 'Đã gần chạm tổng ngân sách ' + s.vnd.toLocaleString('vi-VN') + ' đồng, hệ thống tự dừng.', { hold: 1, cap: 1 }); } }
+    else { const s = await set(); r = Math.ceil((est(lines, style).usd + gap * 25 * price(now).o) * 1.5); const [t, u] = await tot(r); if (u > s.cap * 1e6 || t > s.vnd / RATE * SAFE * 1e6) { await tot(-r); throw new E(409, u > s.cap * 1e6 ? 'Đã chạm giới hạn ' + s.cap + ' USD của tháng này, hệ thống tự dừng.' : 'Đã gần chạm tổng ngân sách ' + s.vnd.toLocaleString('vi-VN') + ' đồng, hệ thống tự dừng.', { hold: 1, cap: 1 }); } }
     await add({ calls: 1, ...(l === 'free' ? { free: 1 } : {}) }, m); let w;
     try { w = await V.tts(lines, style, ms, key); } catch (e) { if (e.code && r) await tot(-r); e.hold = await fail(l, e); throw e; }  // lỗi HTTP không bị tính tiền; quá giờ hoặc không có âm thanh thì vẫn giữ khoản dự trù
     const p = price(Date.now()), sec = (w.length - 44) / 48000, g = w.usage || {}, i = g.promptTokenCount || 0, o = Math.max(g.candidatesTokenCount || 0, sec * 25);
-    if (r) await tot(Math.ceil((i || lines.length * style.length / 4) * p.i + o * p.o) - r); await add({ ok: 1, ms: sec * 1000 }, m); await R(['DEL', 'au:err:' + l]); return w;
+    if (r) { w.cost = Math.ceil((i || lines.length * style.length / 4) * p.i + o * p.o); await tot(w.cost - r); } await add({ ok: 1, ms: sec * 1000 }, m); await R(['DEL', 'au:err:' + l]); return w;
   }
   const why = b => b.why === 'credit' ? 'Google báo tài khoản hết tiền trả trước. Hệ thống dừng, không tự nạp thêm.' : b.why === 'day' ? 'Đã hết lượt tạo audio trong ngày của Google. Hệ thống tự chạy tiếp khi có lượt mới.' : b.why === 'rate' ? 'Google đang giới hạn tốc độ hoặc mức chi của tài khoản. Hệ thống tự thử lại sau.' : b.why === 'key' ? 'Google từ chối khoá API. Cần kiểm tra khoá hoặc thanh toán.' : 'Google lỗi nhiều lần liên tiếp, tạm nghỉ một giờ.';
   async function report() {

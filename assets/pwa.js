@@ -2,6 +2,7 @@
    Nạp ở mọi trang (defer). Lời mời cài đặt chỉ hiện ở trang chủ trên điện thoại/máy tính bảng. */
 (function () {
   'use strict';
+  if (/^\/(lessons|games)\//.test(location.pathname)) { var ma = document.createElement('script'); ma.src = '/assets/miao-audio.js'; document.head.appendChild(ma); }
   var ua = navigator.userAgent || '';
   var DISMISS_KEY = 'mc_install_dismissed_v1';
   var SNOOZE_DAYS = 14;

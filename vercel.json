@@ -15,8 +15,8 @@
   ],
   "functions": {
     "api/assess.js": { "maxDuration": 60 },
-    "api/textlab.js": { "maxDuration": 60 },
-    "api/audio-run.js": { "maxDuration": 60 },
+    "api/textlab.js": { "maxDuration": 60, "includeFiles": "lessons/*.html" },
+    "api/audio-run.js": { "maxDuration": 60, "includeFiles": "lessons/*.html" },
     "api/warm.js": { "maxDuration": 60 },
     "api/tts.js": { "maxDuration": 30 }
   },
