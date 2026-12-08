@@ -1,0 +1,4 @@
+/* Classroom Games trong từng bài học: mở game đúng bài. Nạp tự động qua pwa.js nên bài mới cũng có. */
+(function(){var m=/bai(\d+)\.html/.exec(location.pathname),w=document.querySelector('.wrap');if(!m||!w||m[1]==='1'||document.getElementById('mcGames'))return;
+var d=document.createElement('div');d.id='mcGames';d.style.cssText='margin:18px 0;padding:14px 16px;border-radius:14px;background:#fff;border:2px solid #F4C542;text-align:center';
+d.innerHTML='<b style="display:block;margin-bottom:10px">Classroom Games · Bài '+m[1]+'</b>'+[['float','MIAO FLOAT 连词成句',1],['chem-hoa-qua','MIAO SLICE'],['nghieng-dau','MIAO TILT']].map(function(g){return '<a href="/games/'+g[0]+'.html?lesson='+m[1]+'" style="display:inline-block;margin:4px;padding:10px 18px;border:2px solid #111;border-radius:12px;font-weight:800;color:#111;text-decoration:none;background:'+(g[2]?'#F4C542':'#fff')+'">'+g[1]+'</a>'}).join('');w.appendChild(d)})();

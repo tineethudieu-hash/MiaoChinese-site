@@ -1,12 +1,14 @@
 // MIAO AUDIO MANAGER + MIAO TEXT LAB. Khoá Redis "tl:" (tách hẳn kho đề thi "as:"). Học viên chỉ nhận bài đã công bố và audio đã duyệt; không gọi AI khi học viên nghe.
 const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
-const TU = require('./_tune.js'), { site, key: vkey } = require('./_site.js'), CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22];
+const TU = require('./_tune.js'), FL = require('./_float.js'), { site, key: vkey } = require('./_site.js'), CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22];
 const GATE = 'final-16-22-A', GRANT_USD = 800000;                                // GATE: audio bài học chỉ chạy sau khi cô duyệt đủ audio đề này. GRANT_USD: mức tiền tối đa (micro-USD) cho 1.285 audio bài học cô đã đồng ý ngày 08/12/2026, khoảng 21.600 đồng
 async function lessons() {                                                        // dữ liệu Text Lab + bài khóa cô tự nhập + mọi từ, câu mà trang bài học cần đọc (tự rà lessons/bai*.html)
-  const [t] = await R(['HGETALL', 'tl:text']), L = JSON.parse(JSON.stringify(DATA)), at = (b, x) => L[b] = L[b] || { level: b <= 15 ? 1 : b <= 30 ? 2 : 3, title: 'Bài ' + b, words: [], ex: [], texts: [], ...x };
+  const [t, fo] = await R(['HGETALL', 'tl:text'], ['HGETALL', 'fl:o']), L = JSON.parse(JSON.stringify(DATA)), at = (b, x) => L[b] = L[b] || { level: b <= 15 ? 1 : b <= 30 ? 2 : 3, title: 'Bài ' + b, words: [], ex: [], texts: [], ...x };
   for (const x of Object.values(HJ(t))) at(x.b).texts.push(x);
   const have = new Set(), S = site(); for (const b in L) { [...L[b].words, ...L[b].ex].forEach(x => have.add(vkey(x.t))); L[b].texts.forEach(x => x.lines.forEach(n => have.add(vkey(n.t)))); }
-  for (const b in S) { const l = at(+b, { title: S[b].title }); l.site = S[b].items.filter(x => { const k = vkey(x.t); return have.has(k) ? false : have.add(k); }); } return L;
+  for (const b in S) { const l = at(+b, { title: S[b].title }); l.site = S[b].items.filter(x => { const k = vkey(x.t); return have.has(k) ? false : have.add(k); }); }
+  for (const q of FL.extra(HJ(fo))) { const k = vkey(q.s), l = at(q.b); if (!have.has(k)) { have.add(k); (l.site = l.site || []).push({ type: 'e', t: q.s }); } }                  // câu MIAO FLOAT cô đã duyệt
+  return L;
 }
 function items(L) {                                                               // mỗi từ / câu / lượt thoại là một audio riêng; mã theo nội dung nên không tạo trùng
   const o = []; for (const b in L) { const l = L[b], add = (type, id, t, w, x) => o.push({ id, b: +b, level: l.level, type, t, w, ...x }), one = (type, t, x) => add(type, 'b' + b + '-' + type + '-' + sha(t).slice(0, 8), t, 'f', x);

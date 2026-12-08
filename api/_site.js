@@ -20,4 +20,4 @@ let CACHE; function site(dir) {
   }
   return dir ? out : CACHE = out;
 }
-module.exports = { site, key };
+module.exports = { site, key, lit };

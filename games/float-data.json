@@ -1,0 +1,662 @@
+{
+"py": {
+"王": "Wáng",
+"查": "chá",
+"资料": "zīliào",
+"美元": "Měiyuán",
+"汉字": "Hànzì",
+"进": "jìn",
+"客气": "kèqi",
+"法国": "Fǎguó",
+"张东": "Zhāng Dōng",
+"我的": "wǒ de",
+"英文": "Yīngwén",
+"一些": "yìxiē",
+"在家": "zài jiā",
+"吃早饭": "chī zǎofàn",
+"去食堂": "qù shítáng",
+"吃午饭": "chī wǔfàn",
+"爸爸妈妈": "bàba māma",
+"吃晚饭": "chī wǎnfàn",
+"在学校": "zài xuéxiào",
+"吃饺子": "chī jiǎozi",
+"吃面条": "chī miàntiáo",
+"一斤": "yì jīn",
+"三块五": "sān kuài wǔ",
+"两块": "liǎng kuài",
+"五斤": "wǔ jīn",
+"两斤": "liǎng jīn",
+"一公斤": "yì gōngjīn",
+"多少钱": "duōshao qián",
+"十六块五": "shíliù kuài wǔ",
+"一个": "yí gè",
+"三十四块": "sānshísì kuài",
+"十六块": "shíliù kuài",
+"三斤": "sān jīn",
+"两块五": "liǎng kuài wǔ",
+"两公斤": "liǎng gōngjīn",
+"哪里": "nǎlǐ",
+"换": "huàn",
+"一百": "yìbǎi",
+"一会儿": "yíhuìr",
+"马上": "mǎshàng",
+"那位": "nà wèi",
+"存": "cún",
+"一万": "yíwàn",
+"五十": "wǔshí",
+"三千": "sānqiān",
+"日元": "Rìyuán",
+"用": "yòng",
+"港币": "Gǎngbì",
+"支付": "zhīfù",
+"欧元": "Ōuyuán",
+"张先生": "Zhāng xiānsheng",
+"房间号": "fángjiān hào",
+"你的": "nǐ de",
+"他的": "tā de",
+"胡志明市": "Húzhìmíng Shì",
+"这位": "zhè wèi",
+"王教授": "Wáng jiàoshòu",
+"马校长": "Mǎ xiàozhǎng",
+"王老师": "Wáng lǎoshī",
+"林老师": "Lín lǎoshī",
+"林": "Lín",
+"他们俩": "tāmen liǎ",
+"中国人": "Zhōngguórén",
+"韩国人": "Hánguórén",
+"日本人": "Rìběnrén",
+"我爸爸": "wǒ bàba",
+"我家": "wǒ jiā",
+"我们俩": "wǒmen liǎ",
+"咖啡店": "kāfēidiàn",
+"喝点儿": "hē diǎnr",
+"哪个": "nǎge",
+"慢": "màn",
+"一点": "yìdiǎn",
+"药": "yào",
+"一件": "yí jiàn",
+"两件": "liǎng jiàn",
+"一把": "yì bǎ",
+"两把": "liǎng bǎ",
+"一瓶": "yì píng",
+"一张": "yì zhāng",
+"一支": "yì zhī",
+"一本": "yì běn",
+"厕所": "cèsuǒ",
+"这件": "zhè jiàn",
+"新的": "xīn de",
+"旧的": "jiù de",
+"这辆": "zhè liàng",
+"田芳": "Tián Fāng",
+"回答": "huídá",
+"借": "jiè",
+"《汉英词典》": "Hàn-Yīng Cídiǎn",
+"好吗": "hǎo ma",
+"坐车": "zuò chē",
+"挤": "jǐ",
+"两张": "liǎng zhāng",
+"一份": "yí fèn",
+"帮": "bāng",
+"浇": "jiāo",
+"花": "huā",
+"聊天": "liáotiān",
+"外贸": "wàimào",
+"看看": "kànkan",
+"不大不小": "bú dà bù xiǎo",
+"这种": "zhè zhǒng",
+"八折": "bā zhé",
+"只要": "zhǐ yào",
+"游泳": "yóuyǒng",
+"进来": "jìnlái",
+"接": "jiē",
+"八点": "bā diǎn",
+"年": "nián",
+"二零二六": "èr líng èr liù",
+"几月": "jǐ yuè",
+"几号": "jǐ hào",
+"十二月": "shí'èr yuè",
+"十八号": "shíbā hào",
+"晚饭": "wǎnfàn",
+"好好": "hǎohāo",
+"多大": "duō dà",
+"早饭": "zǎofàn",
+"上": "shàng",
+"课": "kè",
+"回家": "huí jiā",
+"门口": "ménkǒu",
+"锻炼": "duànliàn",
+"教学楼": "jiàoxuélóu",
+"记得": "jìde",
+"伞": "sǎn",
+"午饭": "wǔfàn",
+"这儿": "zhèr",
+"大概": "dàgài",
+"七八百": "qī-bābǎi",
+"一座": "yí zuò",
+"大楼": "dàlóu",
+"屋子": "wūzi",
+"桌子": "zhuōzi",
+"很近": "hěn jìn",
+"东": "dōng",
+"就是": "jiù shì",
+"二百米": "èrbǎi mǐ",
+"一下儿": "yíxiàr",
+"一下": "yíxià",
+"一起": "yìqǐ",
+"一定": "yídìng",
+"一共": "yígòng",
+"一刻": "yí kè",
+"一直": "yìzhí",
+"一点儿": "yìdiǎnr",
+"地方": "dìfang",
+"知道": "zhīdào",
+"早上": "zǎoshang",
+"晚上": "wǎnshang",
+"时候": "shíhou",
+"东西": "dōngxi",
+"多少": "duōshao",
+"漂亮": "piàoliang",
+"便宜": "piányi",
+"衣服": "yīfu",
+"麦克": "Màikè",
+"玛丽": "Mǎlì",
+"为什么": "wèi shénme",
+"不用": "búyòng",
+"的": "de",
+"了": "le",
+"和": "hé",
+"还": "hái",
+"长": "cháng",
+"种": "zhǒng",
+"台": "tái",
+"没": "méi",
+"说": "shuō",
+"得": "de",
+"教": "jiāo",
+"要": "yào",
+"地": "de",
+"大夫": "dàifu",
+"还是": "háishi",
+"只": "zhǐ",
+"好": "hǎo",
+"会": "huì",
+"行": "xíng",
+"中文": "Zhōngwén",
+"看书": "kàn shū",
+"看": "kàn",
+"正": "zhèng",
+"在": "zài",
+"里": "lǐ",
+"上课": "shàng kè",
+"前": "qián",
+"画儿": "huàr",
+"给": "gěi",
+"当": "dāng",
+"往": "wǎng",
+"离": "lí",
+"几": "jǐ",
+"爱好": "àihào",
+"发": "fā",
+"号码": "hàomǎ",
+"电话": "diànhuà",
+"先生": "xiānsheng",
+"什么": "shénme",
+"名字": "míngzi",
+"朋友": "péngyou",
+"喜欢": "xǐhuan",
+"怎么样": "zěnmeyàng",
+"怎么": "zěnme",
+"我们": "wǒmen",
+"谢谢": "xièxie",
+"哥哥": "gēge",
+"爸爸": "bàba",
+"妈妈": "māma",
+"青年报": "Qīngnián Bào",
+"打电话": "dǎ diànhuà",
+"没有": "méiyǒu",
+"有没有": "yǒu méiyǒu",
+"做": "zuò",
+"对": "duì",
+"邮件": "yóujiàn",
+"电影院": "diànyǐngyuàn"
+},
+"vi": {
+"2:妈妈不忙": "Mẹ không bận.",
+"3:我学英语": "Tôi học tiếng Anh.",
+"3:英语很难": "Tiếng Anh rất khó.",
+"3:你学英语吗": "Bạn học tiếng Anh không?",
+"3:我不学日语": "Tôi không học tiếng Nhật.",
+"3:你去不去": "Bạn có đi không?",
+"3:我去银行": "Tôi đi ngân hàng.",
+"3:你去邮局吗": "Bạn đi bưu điện không?",
+"3:你去北京吗": "Bạn đi Bắc Kinh không?",
+"4:昨天我不学汉语": "Hôm qua tôi không học tiếng Hán.",
+"4:星期一我去银行取钱": "Thứ hai tôi đi ngân hàng rút tiền.",
+"4:我去那儿": "Tôi đến đó.",
+"4:我回学校": "Tôi về trường.",
+"4:你回不回": "Bạn có về không?",
+"4:你去不去": "Bạn có đi không?",
+"4:你在哪儿学汉语": "Bạn học tiếng Hán ở đâu?",
+"4:我在那儿学汉语": "Tôi học tiếng Hán ở đó.",
+"4:你去哪儿取钱": "Bạn đi đâu rút tiền?",
+"5:这是王老师": "Đây là thầy/cô Vương.",
+"5:请进请坐": "Mời vào, mời ngồi!",
+"5:谢谢您": "Cảm ơn thầy/cô!",
+"5:工作不好": "Công việc không tốt.",
+"5:你工作忙吗": "Công việc của bạn bận không?",
+"5:你身体好吗": "Bạn có khỏe không?",
+"5:你最近工作忙吗": "Dạo này công việc của bạn bận không?",
+"5:你喝咖啡吗": "Bạn uống cà phê không?",
+"5:我不喝酒": "Tôi không uống rượu.",
+"5:我喝白水": "Tôi uống nước lọc.",
+"9:请问图书馆在哪里": "Xin hỏi, thư viện ở đâu?",
+"9:下午我要去图书馆你去不去": "Buổi chiều tôi sẽ đi thư viện, bạn có đi không?",
+"9:上午我去学校你去不去": "Buổi sáng tôi đến trường, bạn có đi không?",
+"9:下午我去邮局寄信": "Buổi chiều tôi đi bưu điện gửi thư.",
+"9:你要换什么钱": "Bạn muốn đổi tiền gì?",
+"9:我要换一百美元": "Tôi muốn đổi 100 đô la Mỹ.",
+"9:请等一会儿我马上回来": "Xin đợi một lát, tôi quay lại ngay.",
+"9:先生您要买什么": "Thưa ông, ông muốn mua gì?",
+"9:小姐你想喝什么": "Cô ơi, cô muốn uống gì?",
+"9:那位小姐很漂亮": "Cô gái kia rất xinh đẹp.",
+"9:营业员很热情": "Nhân viên giao dịch rất nhiệt tình.",
+"9:我问了营业员": "Tôi đã hỏi nhân viên giao dịch.",
+"9:我有一百块钱": "Tôi có 100 đồng.",
+"9:他存了一万块钱": "Anh ấy đã gửi tiết kiệm 10.000 đồng.",
+"9:我换了五十美元": "Tôi đã đổi 50 đô la Mỹ.",
+"9:我换了三千日元": "Tôi đã đổi 3.000 yên Nhật.",
+"9:你可以用港币支付": "Bạn có thể thanh toán bằng đô la Hồng Kông.",
+"9:我用欧元买了礼物": "Tôi đã dùng euro mua quà.",
+"9:张先生是我的老师": "Ông Trương là thầy giáo của tôi.",
+"9:不去我要去银行换钱": "Không đi, tôi phải đi ngân hàng đổi tiền.",
+"10:这是办公室吗": "Đây là văn phòng phải không?",
+"10:你找谁": "Bạn tìm ai?",
+"10:王老师在吗": "Thầy/cô Vương có ở đây không?",
+"10:他不在": "Anh ấy không có ở đây.",
+"10:他在家呢": "Anh ấy đang ở nhà.",
+"10:房间号是多少": "Số phòng là bao nhiêu?",
+"10:你的电话号码是多少": "Số điện thoại của bạn là bao nhiêu?",
+"10:他住在胡志明市": "Anh ấy sống ở Thành phố Hồ Chí Minh.",
+"10:我的书呢": "Sách của tôi đâu rồi?",
+"11:我先介绍一下儿": "Tôi xin giới thiệu trước một chút.",
+"11:这位是王教授": "Vị này là giáo sư Vương.",
+"11:这是马校长": "Đây là hiệu trưởng Mã.",
+"11:你是留学生吗": "Bạn là lưu học sinh phải không?",
+"11:她也是留学生": "Cô ấy cũng là lưu học sinh.",
+"11:我们都是留学生": "Chúng tôi đều là lưu học sinh.",
+"11:他们俩不是留学生": "Hai người họ không phải là lưu học sinh.",
+"11:他们都是中国学生": "Họ đều là học sinh Trung Quốc.",
+"11:他是中国人吗": "Anh ấy là người Trung Quốc phải không?",
+"11:我是韩国人": "Tôi là người Hàn Quốc.",
+"11:他是校长吗": "Ông ấy là hiệu trưởng phải không?",
+"11:我们俩去咖啡店喝点儿东西吧": "Hai chúng mình đi quán cà phê uống chút gì nhé.",
+"12:你学习什么": "Bạn học gì?",
+"12:我学习汉语": "Tôi học tiếng Hán.",
+"12:你们的老师是谁": "Thầy/cô giáo của các bạn là ai?",
+"12:我们的老师是林老师": "Thầy/cô giáo của chúng tôi là thầy/cô Lâm.",
+"12:你觉得汉语的语法怎么样": "Bạn thấy ngữ pháp tiếng Hán thế nào?",
+"12:我觉得听和说比较容易": "Tôi thấy nghe và nói tương đối dễ.",
+"12:读和写很难": "Đọc và viết rất khó.",
+"12:我很喜欢中国菜但是我不会做": "Tôi rất thích món ăn Trung Quốc nhưng tôi không biết nấu.",
+"12:她是玛丽的同学": "Cô ấy là bạn học của Mary.",
+"12:他们都是很好的人": "Họ đều là những người rất tốt.",
+"17:林老师教我们阅读和听力": "Thầy/cô Lâm dạy chúng tôi đọc hiểu và nghe.",
+"17:我爸爸给我一本词典": "Bố tôi cho tôi một quyển từ điển.",
+"17:老师常常问我们问题": "Thầy/cô thường hỏi chúng tôi câu hỏi.",
+"17:我常常回答我老师的问题": "Tôi thường trả lời câu hỏi của thầy/cô tôi.",
+"17:我借一本图书馆的中文书": "Tôi mượn một quyển sách tiếng Trung của thư viện.",
+"17:他正想去书店买汉英词典呢": "Anh ấy đang định đi hiệu sách mua \"Từ điển Hán Anh\".",
+"17:今天下午我们一起去书店好吗": "Chiều nay chúng ta cùng đi hiệu sách, được không?",
+"17:我常去书店看书": "Tôi thường đến hiệu sách đọc sách.",
+"17:坐车太挤了": "Đi xe buýt chật quá.",
+"17:我们骑车去吧": "Chúng ta đi xe đạp đi.",
+"17:我每天在网上跟我朋友练习口语": "Mỗi ngày tôi luyện khẩu ngữ với bạn tôi trên mạng.",
+"17:今天我没有文化课": "Hôm nay tôi không có giờ văn hóa.",
+"17:我在听课文录音": "Tôi đang nghe ghi âm bài khóa.",
+"17:我去的时候他正在看电视呢": "Lúc tôi đến, anh ấy đang xem tivi.",
+"17:今天下雨我打的去上班": "Hôm nay trời mưa, tôi đi taxi đi làm.",
+"18:我替我妈妈去超市买东西": "Tôi đi siêu thị mua đồ thay mẹ tôi.",
+"18:我给你拿钱": "Tôi lấy tiền cho bạn.",
+"18:明天不用上课我很高兴": "Ngày mai không phải đi học, tôi rất vui.",
+"18:他是我们公司的代表": "Anh ấy là đại diện của công ty chúng tôi.",
+"18:他当我们公司的代表": "Anh ấy làm đại diện của công ty chúng tôi.",
+"18:我们公司的代表团明天去上海": "Đoàn đại biểu của công ty chúng tôi ngày mai đi Thượng Hải.",
+"18:请帮我翻译一下": "Hãy giúp tôi phiên dịch một chút.",
+"18:请帮我浇一下花": "Hãy giúp tôi tưới hoa một chút.",
+"18:明天我想去上海旅行": "Ngày mai tôi muốn đi Thượng Hải du lịch.",
+"18:老师我有一个问题": "Thưa cô, em có một câu hỏi.",
+"18:他骑车去寄包裹": "Anh ấy đạp xe đi gửi bưu kiện.",
+"18:我们用汉语聊天": "Chúng tôi trò chuyện bằng tiếng Hán.",
+"18:外贸代表团明天去上海参观": "Đoàn đại biểu ngoại thương ngày mai đi Thượng Hải tham quan.",
+"18:下午我跟朋友一起去商店买东西": "Buổi chiều tôi cùng bạn đi cửa hàng mua đồ.",
+"18:代表团明天坐飞机去上海参观": "Đoàn đại biểu ngày mai đi máy bay đến Thượng Hải tham quan.",
+"18:她给代表团当翻译": "Cô ấy làm phiên dịch cho đoàn đại biểu.",
+"18:我去上海看一个朋友": "Tôi đi Thượng Hải thăm một người bạn.",
+"19:这件羽绒服很好看": "Chiếc áo lông vũ này rất đẹp.",
+"19:这件羽绒服太贵了": "Chiếc áo lông vũ này đắt quá!",
+"19:我想看看别的": "Tôi muốn xem cái khác.",
+"19:这件有一点儿长": "Chiếc này hơi dài một chút.",
+"19:有短一点儿的吗": "Có cái nào ngắn hơn một chút không?",
+"19:我试试可以吗": "Tôi thử được không?",
+"19:当然可以": "Tất nhiên là được.",
+"19:这件太肥了": "Chiếc này rộng quá.",
+"19:有没有瘦一点儿的": "Có cái nào chật hơn một chút không?",
+"19:这件不大不小正合适": "Chiếc này không to không nhỏ, vừa khéo.",
+"19:便宜一点儿吧": "Rẻ một chút đi.",
+"19:可以打八折": "Có thể giảm còn 80%.",
+"19:这家商店的衣服又好又便宜": "Quần áo của cửa hàng này vừa đẹp vừa rẻ.",
+"19:这家商店今天打折": "Cửa hàng này hôm nay giảm giá.",
+"19:今天打八折只要八十块": "Hôm nay giảm còn 80%, chỉ cần 80 đồng.",
+"19:这件太肥了请给我拿一件小一点儿的": "Chiếc này rộng quá, lấy giúp tôi một chiếc nhỏ hơn một chút.",
+"20:他属老虎": "Anh ấy tuổi Hổ.",
+"20:今年是二零二六年": "Năm nay là năm 2026.",
+"20:我的生日是十二月十八号": "Sinh nhật của tôi là ngày 18 tháng 12.",
+"20:他的生日正好是星期六": "Sinh nhật của anh ấy đúng vào thứ bảy.",
+"20:你有什么打算": "Bạn có dự định gì?",
+"21:我今天晚上七点半上汉语课": "Tối nay bảy rưỡi tôi học tiếng Hán.",
+"21:我们十点一刻出发": "Chúng tôi xuất phát lúc 10 giờ 15.",
+"21:我们下午三点在操场集合": "Ba giờ chiều chúng tôi tập trung ở sân vận động.",
+"21:我每天八点半去教室": "Mỗi ngày tám rưỡi tôi đến lớp học.",
+"21:我每天都准时上班": "Mỗi ngày tôi đều đi làm đúng giờ.",
+"21:我去朋友那儿聊天儿": "Tôi đến chỗ bạn tôi trò chuyện."
+},
+"say": {
+"不去我回学校": "不去，我回学校。",
+"请进请坐": "请进，请坐！",
+"王老师您好": "王老师，您好！",
+"日语很难对吗": "日语很难，对吗？",
+"太贵了两块五吧": "太贵了，两块五吧。",
+"他很忙但是每天都学习汉语": "他很忙，但是每天都学习汉语。",
+"我很喜欢中国菜但是我不会做": "我很喜欢中国菜，但是我不会做。",
+"王老师好久不见了": "王老师，好久不见了。",
+"我饿了我要吃饭": "我饿了，我要吃饭。",
+"这件不大不小正合适": "这件不大不小，正合适。",
+"今天打八折只要八十块": "今天打八折，只要八十块。",
+"这件太肥了请给我拿一件小一点儿的": "这件太肥了，请给我拿一件小一点儿的。",
+"今天要下雨记得带伞": "今天要下雨，记得带伞。",
+"你想去哪儿我带你去": "你想去哪儿？我带你去。",
+"不回来要带午饭": "不回来，要带午饭。"
+},
+"alt": {
+"葡萄一斤多少钱": [
+"葡萄多少钱一斤"
+],
+"苹果多少钱一斤": [
+"苹果一斤多少钱"
+],
+"香蕉一斤三块五": [
+"香蕉三块五一斤"
+],
+"西瓜一斤两块": [
+"西瓜两块一斤"
+],
+"我觉得听和说比较容易": [
+"我觉得说和听比较容易"
+],
+"读和写很难": [
+"写和读很难"
+],
+"你喝奶茶还是喝水果汁": [
+"你喝水果汁还是喝奶茶"
+],
+"你的自行车是新的还是旧的": [
+"你的自行车是旧的还是新的"
+],
+"你买苹果还是买橘子": [
+"你买橘子还是买苹果"
+],
+"你今天去还是明天去": [
+"你明天去还是今天去"
+],
+"你喜欢深颜色的还是浅颜色的": [
+"你喜欢浅颜色的还是深颜色的"
+],
+"你六点半起床还是七点起床": [
+"你七点起床还是六点半起床"
+],
+"林老师教我们阅读和听力": [
+"林老师教我们听力和阅读"
+],
+"我试试可以吗": [
+"我可以试试吗"
+],
+"你可以试试这件衣服": [
+"这件衣服你可以试试"
+],
+"这家商店的衣服又好又便宜": [
+"这家商店的衣服又便宜又好"
+],
+"这家商店今天打折": [
+"今天这家商店打折"
+],
+"我们公司的代表团明天去上海": [
+"明天我们公司的代表团去上海"
+],
+"外贸代表团明天去上海参观": [
+"明天外贸代表团去上海参观"
+],
+"我来中国以前就喜欢书法": [
+"来中国以前我就喜欢书法"
+],
+"我下课以后常常打网球": [
+"下课以后我常常打网球"
+],
+"我希望以后能唱京剧": [
+"以后我希望能唱京剧"
+],
+"你业余时间常常做什么": [
+"业余时间你常常做什么"
+],
+"我常给爸爸妈妈打电话": [
+"我常给妈妈爸爸打电话"
+],
+"现在差十分七点": [
+"现在七点差十分"
+]
+},
+"hide": {
+"19:听说今天的冬天很冷": "Câu gốc ghi 今天的冬天, nhiều khả năng là 今年的冬天. Chờ cô sửa."
+},
+"add": [
+{
+"b": 2,
+"w": "我/不/忙。",
+"vi": "Tôi không bận."
+},
+{
+"b": 2,
+"w": "我/不/太/忙。",
+"vi": "Tôi không bận lắm."
+},
+{
+"b": 2,
+"w": "爸爸/很/忙。",
+"vi": "Bố rất bận."
+},
+{
+"b": 2,
+"w": "妈妈/忙/吗？",
+"vi": "Mẹ có bận không?"
+},
+{
+"b": 2,
+"w": "汉语/不/难。",
+"vi": "Tiếng Hán không khó."
+},
+{
+"b": 2,
+"w": "哥哥/不/太/忙。",
+"vi": "Anh trai không bận lắm."
+},
+{
+"b": 8,
+"w": "我/买/两斤/葡萄。",
+"vi": "Tôi mua hai cân nho."
+},
+{
+"b": 8,
+"w": "苹果/太/贵/了！",
+"vi": "Táo đắt quá!"
+},
+{
+"b": 8,
+"w": "你/要/买/什么/水果？",
+"vi": "Bạn muốn mua hoa quả gì?"
+},
+{
+"b": 10,
+"w": "王老师/住/哪儿？",
+"vi": "Thầy/cô Vương sống ở đâu?"
+},
+{
+"b": 10,
+"w": "你/知道/他/住/哪儿/吗？",
+"vi": "Bạn có biết anh ấy sống ở đâu không?"
+},
+{
+"b": 10,
+"w": "他/不/在/办公室。",
+"vi": "Anh ấy không có ở văn phòng."
+},
+{
+"b": 10,
+"w": "我/不/知道/他的/电话/号码。",
+"vi": "Tôi không biết số điện thoại của anh ấy."
+},
+{
+"b": 10,
+"w": "我/在/家/呢。",
+"vi": "Tôi đang ở nhà."
+},
+{
+"b": 10,
+"w": "王老师/在/办公室/吗？",
+"vi": "Thầy/cô Vương có ở văn phòng không?"
+},
+{
+"b": 10,
+"w": "你的/房间号/是/多少？",
+"vi": "Số phòng của bạn là bao nhiêu?"
+},
+{
+"b": 10,
+"w": "我/找/王老师。",
+"vi": "Tôi tìm thầy/cô Vương."
+},
+{
+"b": 16,
+"w": "我/常/去/图书馆/看书。",
+"vi": "Tôi thường đến thư viện đọc sách."
+},
+{
+"b": 16,
+"w": "我/总是/去/图书馆/借书。",
+"vi": "Tôi luôn đến thư viện mượn sách."
+},
+{
+"b": 16,
+"w": "我/有时候/去/图书馆/还书。",
+"vi": "Thỉnh thoảng tôi đến thư viện trả sách."
+},
+{
+"b": 16,
+"w": "我/上网/买/东西。",
+"vi": "Tôi lên mạng mua đồ."
+},
+{
+"b": 16,
+"w": "我/在/网上/跟/朋友/聊天儿。",
+"vi": "Tôi trò chuyện với bạn trên mạng."
+},
+{
+"b": 16,
+"w": "我/在/网上/查/资料。",
+"vi": "Tôi tra tài liệu trên mạng."
+},
+{
+"b": 16,
+"w": "宿舍/很/安静。",
+"vi": "Ký túc xá rất yên tĩnh."
+},
+{
+"b": 16,
+"w": "我/常/在/宿舍/复习/课文。",
+"vi": "Tôi thường ôn bài khóa ở ký túc xá."
+},
+{
+"b": 16,
+"w": "我/每天/练习/说/中文。",
+"vi": "Mỗi ngày tôi luyện nói tiếng Trung."
+},
+{
+"b": 16,
+"w": "今天/晚上/我/要/在/家/看/电视剧。",
+"vi": "Tối nay tôi sẽ ở nhà xem phim truyền hình."
+},
+{
+"b": 16,
+"w": "你/常/去/图书馆/吗？",
+"vi": "Bạn có thường đến thư viện không?"
+},
+{
+"b": 16,
+"w": "星期天/我/常常/去/公园。",
+"vi": "Chủ nhật tôi thường đi công viên."
+},
+{
+"b": 16,
+"w": "我/有时候/看/电影。",
+"vi": "Thỉnh thoảng tôi xem phim."
+},
+{
+"b": 16,
+"w": "晚上/我/在/宿舍/复习/生词。",
+"vi": "Buổi tối tôi ôn từ mới ở ký túc xá."
+},
+{
+"b": 16,
+"w": "我/现在/去/超市/买/东西。",
+"vi": "Bây giờ tôi đi siêu thị mua đồ."
+},
+{
+"b": 16,
+"w": "今天/晚上/我/要/发/邮件。",
+"vi": "Tối nay tôi sẽ gửi email."
+},
+{
+"b": 16,
+"w": "你/喜欢/看/电影/吗？",
+"vi": "Bạn có thích xem phim không?"
+},
+{
+"b": 16,
+"w": "我们/去/电影院/吧。",
+"vi": "Chúng ta đi rạp chiếu phim đi."
+},
+{
+"b": 16,
+"w": "他/总是/在/宿舍/休息。",
+"vi": "Anh ấy luôn nghỉ ngơi ở ký túc xá."
+},
+{
+"b": 16,
+"w": "现在/你/去/哪儿？",
+"vi": "Bây giờ bạn đi đâu?"
+},
+{
+"b": 17,
+"w": "他/在/做/什么/呢？",
+"vi": "Anh ấy đang làm gì vậy?"
+},
+{
+"b": 17,
+"w": "我/正在/听/录音/呢。",
+"vi": "Tôi đang nghe ghi âm."
+},
+{
+"b": 17,
+"w": "你/常/去/书店/吗？",
+"vi": "Bạn có thường đi hiệu sách không?"
+}
+]
+}

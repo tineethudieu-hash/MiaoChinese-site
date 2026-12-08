@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   if (/^\/(lessons|games)\//.test(location.pathname)) { var ma = document.createElement('script'); ma.src = '/assets/miao-audio.js'; document.head.appendChild(ma); }
+  if (/^\/lessons\/bai\d+\.html/.test(location.pathname)) { var gl = document.createElement('script'); gl.src = '/assets/games-link.js'; document.head.appendChild(gl); }
   var ua = navigator.userAgent || '';
   var DISMISS_KEY = 'mc_install_dismissed_v1';
   var SNOOZE_DAYS = 14;

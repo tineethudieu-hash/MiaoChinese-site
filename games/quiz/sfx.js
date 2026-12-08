@@ -95,6 +95,7 @@ var api={
     this.applauseAt(t+1.5)},
   applauseAt:function(t){for(var i=0;i<60;i++){noise(sg,t+Math.random()*2.2,0.06,0.4,1200+Math.random()*2200,0.9,'bandpass')}},
   set:function(o){S=Object.assign(S,o);save();apply();return S},
+  duck:function(on){if(ctx)mg.gain.setTargetAtTime(S.music?(on?0.08:0.5):0,ctx.currentTime,0.12)},   /* nhỏ nhạc nền khi đọc tiếng Trung */
   get:function(){return Object.assign({},S)}
 };
 g.MiaoSfx=api;

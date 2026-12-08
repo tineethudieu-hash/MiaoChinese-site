@@ -1,0 +1,4 @@
+// node tools/float-test.js — kiểm tra ngân hàng MIAO FLOAT sau khi thêm hoặc sửa bài: pinyin, nghĩa, thẻ khớp câu, đáp án khác
+const { bank, han } = require('../api/_float.js'), B = bank({}), Q = B.q.filter(q => q.st !== 'off'), bad = []; const bag = s => [...han(s)].sort().join('');
+for (const q of Q) { q.w.forEach((w, i) => { if (!q.p[i]) bad.push('Thiếu pinyin: ' + w + ' (Bài ' + q.b + ') → thêm vào py của games/float-data.json'); }); if (!q.vi) bad.push('Thiếu nghĩa: Bài ' + q.b + ' ' + q.s); for (const a of q.alt) if (bag(a) !== bag(q.s)) bad.push('Đáp án khác sai thẻ: ' + a); }
+const n = {}; B.lessons.forEach(l => n[l.b] = 0); Q.forEach(q => n[q.b]++); console.log('Số câu từng bài:', Object.entries(n).map(x => x.join(':')).join(' ')); if (bad.length) { console.log([...new Set(bad)].join('\n')); process.exit(1); } console.log(Q.length + ' câu đạt, ' + Q.filter(q => q.st === 'pending').length + ' chờ duyệt');

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIAO FLOAT – 连词成句 · MiaoChinese</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/brand.css">
+<style>
+:root{--tnr:'Times New Roman',Times,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#111;background:#FFF8E8;font-family:var(--tnr)!important}
+h1,h2,h3,button,input,select,label,p,td,th{font-family:var(--tnr)!important}
+.zh{font-family:var(--font-han)!important}
+button{cursor:pointer;color:#111}button:disabled{opacity:.4;cursor:not-allowed}
+.hide{display:none!important}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;border-bottom:3px solid #F4C542}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.5rem;line-height:1}.logo img{height:44px}.logo i{font-style:normal;display:inline-block;background:#F4C542;border:2px solid #111;border-radius:8px;padding:2px 7px;margin-left:2px}.logo i:nth-of-type(odd){transform:rotate(-5deg) translateY(-2px)}.logo i:nth-of-type(even){transform:rotate(5deg) translateY(3px);background:#fff}
+.back{margin-left:auto}
+.btn,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border:2px solid #111;border-radius:12px;background:#fff;color:#111;font-size:1.05rem;font-weight:700;text-decoration:none}
+.btn.y{background:#F4C542}.btn.k{background:#111;color:#FFF8E8}.btn.big{font-size:1.35rem;padding:12px 34px}
+.wrap{max-width:1040px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1.5px solid #E6D9AE;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:1.3rem}
+.row{margin-bottom:12px}.row>label,.lab{display:block;font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1.5px solid #cdbb80;background:#fff;border-radius:999px;padding:8px 14px;font-size:1rem;font-weight:700;min-height:42px}.chip.on{background:#F4C542;border-color:#111}
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.les button{text-align:left;border-radius:12px}.les small{font-weight:400}
+.in{border:2px solid #cdbb80;border-radius:10px;padding:8px 10px;font-size:1rem;min-height:42px;background:#fff;max-width:100%}
+.note{font-size:.95rem;color:#4A4435;line-height:1.45}.warn{color:#B3261E;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:4px 22px}
+/* sân chơi */
+#play{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFFDF6;overflow:hidden;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.hud{display:flex;align-items:stretch;gap:10px;padding:8px 14px;border-bottom:3px solid #F4C542;background:#FFF8E8}
+.hud .cat{height:56px;align-self:center}
+.qn{display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:1.1rem;white-space:nowrap;line-height:1.2}
+#board{display:flex;gap:8px;flex:1;min-width:0}
+.tc{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:3px solid var(--c);border-radius:14px;background:#fff;padding:3px 12px;text-align:left}
+.tc .e{font-size:1.9rem}.tc span{flex:1;min-width:0}.tc span b,.tc span em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}.tc span b{font-size:1.05rem}.tc span em{font-size:1.3rem;font-weight:700;color:var(--c)}
+.tc>strong{font-size:2.1rem;line-height:1}.tc.act{background:var(--c);color:#fff}.tc.act em{color:#fff!important}.tc.out{opacity:.45}.tc.pop>strong{animation:pop .7s}@keyframes pop{40%{transform:scale(1.6)}}
+#clock{min-width:112px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#111;color:#fff;font-size:2.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+#clock.red{background:#C62828}#clock.stop{background:#8A826A}
+#arena{position:relative;flex:1;min-height:0;overflow:hidden}
+#conf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.w{position:absolute;left:0;top:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:.12em .34em .16em;border:3px solid rgba(0,0,0,.55);border-radius:.28em;background:var(--bg);color:#111;box-shadow:0 5px 0 rgba(0,0,0,.18);white-space:nowrap;line-height:1.12;will-change:transform;font-family:var(--font-han)!important;font-weight:700}
+.w small{font-family:var(--tnr)!important;font-size:.46em;font-weight:700;line-height:1.15;margin-top:.08em}
+.nopy .w small{display:none}
+.w.fly{transition:transform .55s cubic-bezier(.3,1.25,.5,1),opacity .35s}.w.gone{opacity:0}
+button.w{cursor:pointer}
+.pn{position:absolute;left:0;top:0;font-family:var(--font-han)!important;font-weight:700;opacity:0;transition:opacity .3s;line-height:1.12}.pn.on{opacity:1}
+#tray{position:absolute;left:2%;right:2%;bottom:8px;height:34%;border:3px dashed #B9A765;border-radius:18px;background:#FFF8E8}
+#hint{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:clamp(1.2rem,2.4vw,2rem);font-weight:700;pointer-events:none;z-index:5}
+#hint span{background:rgba(255,248,232,.94);border-radius:10px;padding:2px 16px}
+#msg{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;min-height:64px;padding:4px 12px;text-align:center;font-size:clamp(1.2rem,2.3vw,2rem);font-weight:700;line-height:1.2}
+#msg .b{background:#fff;border:3px solid #111;border-radius:16px;padding:3px 20px}#msg .btn.big{font-size:1.25rem;padding:6px 26px}.clean #msg{padding-right:120px;padding-left:120px}#msg .good{background:#DDF3DF;border-color:#1B7A33}#msg .bad{background:#FFE3DE;border-color:#B3261E}
+#call{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;background:#FFFDF6;text-align:center;padding:10px}
+#call h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.8rem)}.vs{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}.vs div{border:5px solid var(--c);border-radius:22px;background:#fff;padding:1vh 2.4vw;min-width:17vw}.vs div b{display:block;font-size:clamp(1.8rem,4.6vw,4.2rem);line-height:1.15}.vs div span{font-size:clamp(1.1rem,2vw,1.7rem);font-weight:700;color:var(--c)}
+#ctl{display:flex;flex-wrap:wrap;gap:6px;padding:7px 12px;border-top:2px solid #E6D9AE;background:#FFF8E8;justify-content:center}
+#ctl .btn{min-height:44px;padding:5px 12px;font-size:1rem;border-radius:10px}#ctl .btn.on{background:#111;color:#fff}#ctl select{min-height:44px;width:138px}@media(min-width:1170px){#ctl{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;gap:5px}#ctl .btn{padding:5px 10px;white-space:nowrap;flex:none;font-size:.96rem}}
+.clean #ctl{display:none}#show{position:absolute;right:10px;bottom:10px;z-index:20;opacity:.55;min-height:44px}
+#pts{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}#pts .card{max-width:640px;max-height:94%;overflow:auto;margin:0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #E6D9AE;vertical-align:top;font-size:1.05rem}td.zh{font-size:1.35rem}
+.rk{display:flex;align-items:center;gap:14px;border:3px solid var(--c);border-radius:14px;padding:8px 16px;margin-bottom:8px;font-size:1.3rem;font-weight:700;background:#fff}.rk b{margin-left:auto;font-size:1.8rem}.rk.win{background:#FFF1BD}
+.bq{border:1.5px solid #E6D9AE;border-radius:12px;padding:8px 12px;margin-bottom:8px}.bq .zh{font-size:1.35rem;font-weight:700}.bq.pending{border-color:#B9850B;background:#FFF9E6}.bq.off{opacity:.6}
+@media(max-width:760px){.hud{flex-wrap:wrap;gap:6px;padding:6px}.hud .cat{height:36px}#board{order:9;flex-basis:100%}.tc{padding:2px 8px;gap:5px}.tc .e{font-size:1.2rem}.tc>strong{font-size:1.4rem}.tc span b{font-size:.85rem}.tc span em{font-size:1rem}#clock{font-size:1.7rem;min-width:74px;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.w.fly{transition-duration:.2s}}
+</style>
+<!-- PWA:BEGIN (tools/pwa_head.py) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="MiaoChinese">
+<meta name="apple-mobile-web-app-title" content="MiaoChinese">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF8E8">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-1488x2266.png">
+<link rel="stylesheet" href="/assets/pwa.css">
+<script src="/assets/pwa.js" defer></script>
+<!-- PWA:END -->
+</head>
+<body>
+<div class="top"><div class="logo"><img src="/assets/brand/miao-icon.png" alt="MiaoChinese">MIAO<i>F</i><i>L</i><i>O</i><i>A</i><i>T</i></div><b class="zh" style="font-size:1.3rem">连词成句</b><a class="btn back" href="../index.html#game">Về Mini Games</a></div>
+<div id="app" class="wrap"></div>
+<div id="play" class="hide">
+ <div class="hud"><img class="cat" src="/assets/brand/miao-icon.png" alt=""><div class="qn" id="qn"></div><div id="board"></div><div id="clock"></div></div>
+ <div id="arena"><div id="hint"></div><div id="cards"></div><div id="call" class="hide"></div><canvas id="conf"></canvas></div>
+ <div id="msg" aria-live="polite"></div>
+ <div id="ctl"></div><button class="btn hide" id="show" data-c="clean">Hiện nút</button><div id="pts" class="hide"></div>
+</div>
+<script src="quiz/sfx.js"></script>
+<script src="team-mode.js"></script>
+<script src="float.js"></script>
+</body>
+</html>
