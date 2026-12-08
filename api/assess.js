@@ -189,14 +189,14 @@ function diff(a, b) {                                                           
   return { changed: Object.keys(B).filter(k => A[k] && sig(A[k].q, A[k].g) !== sig(B[k].q, B[k].g)), added: Object.keys(B).filter(k => !A[k]), removed: Object.keys(A).filter(k => !B[k]) };
 }
 // Giữ trạng thái duyệt của câu không đổi; giữ câu cô đã tự sửa nếu bản mới không sửa câu đó; chỉ câu đổi/mới quay về chờ duyệt.
-function merge(old, x, force) {
+function merge(old, x, force, patch) {
   const O = {}, kept = []; if (old) qsOf(old).forEach(e => { O[e.q.id] = e; });
   for (const { q, g } of qsOf(x)) {
     const s = sig(q, g), o = O[q.id];
     if (o && sig(o.q, o.g) === s) q.st = o.q.st;
     else if (o && !force && o.q.src === s) { for (const k of Object.keys(q)) delete q[k]; Object.assign(q, o.q); kept.push(q.id); }
     else if (q.st !== 'pending' && q.st !== 'off') q.st = 'draft';
-    q.src = s;
+    q.src = patch && o && sig(o.q, o.g) === s ? o.q.src : s;
   }
   return kept;
 }
@@ -268,8 +268,12 @@ async function syncDrop(list) {
       const [k] = await R(['GET', 'as:dropkey']), key = J(k); if (!key || kidOf(key.x) !== m.kid) { out.push({ error: 'key_mismatch' }); continue; }
       const c = crypto.createDecipheriv('aes-256-gcm', kdf(crypto.createPrivateKey({ key, format: 'jwk' }), pubKey(m.e)), Buffer.from(m.iv, 'base64')); c.setAuthTag(Buffer.from(m.tag, 'base64'));
       const items = J(require('zlib').gunzipSync(Buffer.concat([c.update(Buffer.from(m.d, 'base64')), c.final()])).toString()), res = [];
+      for (const i of items) if (i.patch) {                                          // chỉ gửi các câu cần sửa: ghép vào bản đang dùng
+        const [cur] = await R(['GET', 'as:exam:' + i.id]); if (!cur) throw new Error('Không có đề ' + i.id); i.exam = J(cur); delete i.exam.rev; if (i.imgs) i.exam.imgs = i.imgs;
+        for (const n of i.patch) { const e = qsOf(i.exam).find(e => e.q.id === n.id); if (!e) throw new Error('Không có câu ' + n.id); const { st, src, ...c } = n; Object.assign(e.q, c); }
+      }
       items.forEach(i => syncPy(checkExam(i.exam), true));                          // sai một đề thì không nạp gì
-      for (const i of items) res.push(await T._import(i.exam, { by: 'Claude', note: i.note, archive: i.archive }));
+      for (const i of items) res.push(await T._import(i.exam, { by: 'Claude', note: i.note, archive: i.archive, patch: !!i.patch }));
       const r = { t: Date.now(), res }; await R(['HSET', 'as:dropdone', id, JSON.stringify(r)], ['DEL', 'as:dropkey']); out.push(r);
     } catch (e) { out.push({ error: String(e.message).slice(0, 200) }); }
     finally { await R(['DEL', 'as:droplock']); }
@@ -296,13 +300,13 @@ const T = {
     return { ok: true, ...(await T._import(b.exam, { by: 'Cô (nạp tệp)' })) };
   },
   // archive: chỉ cất vào lịch sử, không đụng bản đang dùng
-  async _import(x, { by, note, archive }) {
+  async _import(x, { by, note, archive, patch }) {
     const im = x.imgs || {}; delete x.imgs; const rev = Number(x.rev) || 0, [o] = await R(['GET', 'as:exam:' + x.id]), old = J(o), now = Date.now();
     const ks = Object.keys(im).filter(k => /^i[0-9a-f]{12}$/.test(k) && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(im[k]));
     for (let i = 0; i < ks.length; i += 10) await R(['HSET', 'as:img', ...ks.slice(i, i + 10).flatMap(k => [k, im[k]])]);
     if (archive) { merge(null, x, true); x.ver = rev; x.created = x.updated = now; const [n] = await R(['HSETNX', 'as:ver:' + x.id, String(rev), JSON.stringify(x)]); if (n) await hist(x.id, by, rev, note || 'Lưu vào lịch sử phiên bản'); return { id: x.id, archived: rev }; }
     if (old) await moveAud(old);
-    const kept = merge(old, x), d = old ? diff(old, x) : { changed: [], added: qsOf(x).map(e => e.q.id), removed: [] }, same = old && !d.changed.length && !d.added.length && !d.removed.length;
+    const kept = merge(old, x, false, patch), d = old ? diff(old, x) : { changed: [], added: qsOf(x).map(e => e.q.id), removed: [] }, same = old && !d.changed.length && !d.added.length && !d.removed.length;
     x.ver = same && old.ver >= rev ? old.ver : Math.max(old ? old.ver + 1 : 1, rev); x.created = (old && old.created) || now; x.updated = now;
     if (old) await R(['HSETNX', 'as:ver:' + x.id, String(old.ver), o]);
     await R(['HSET', 'as:ver:' + x.id, String(x.ver), JSON.stringify(x)]); await T._put(x);

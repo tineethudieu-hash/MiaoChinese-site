@@ -48,6 +48,7 @@ await is('Nạp tự động: mã hoá, chờ duyệt, huỷ khoá, không nạp
   const pid=(await T('home')).roster[0].pid,c=await T('create',{id:'auto-1',pids:[pid]});
   r=await api.syncDrop([(await send([{exam:mk(q=>{q.r1.a=1})}]))[0]]);assert.deepEqual([r[0].res[0].changed,r[0].res[0].kept],[1,1]);q=await st();assert(q.r1.st==='draft'&&q.l1.st==='ok'&&q.m1.st==='ok'&&q.m2.st==='ok'&&q.m2.p==='cô sửa');
   assert.equal((await T('backup',{sid:c.id})).exam.sections[1].groups[0].qs[0].a,0);
+  r=await api.syncDrop([(await send([{id:'auto-1',patch:[{id:'m1',ok:['我去','去我']}]}]))[0]]);assert.equal(r[0].res[0].changed,1);q=await st();assert(q.m1.st==='draft'&&q.m1.ok.length===2&&q.m2.p==='cô sửa'&&q.m2.st==='ok');r=await api.syncDrop([(await send([{exam:mk(q=>{q.r1.a=1})}]))[0]]);q=await st();assert(q.m2.p==='cô sửa'&&q.m1.ok.length===1);
   const cm=await T('compare',{id:'auto-1',ver:4});assert.deepEqual(cm.changed.sort(),['m2','r1']);await T('restore',{id:'auto-1',ver:4});q=await st();assert(q.r1.a===0&&q.r1.st==='draft'&&q.l1.st==='ok'&&q.m2.p==='dịch');
   assert((await api.syncDrop([{...m,d:m.d.slice(4)}]))[0].error);assert((await api.syncDrop([(await send([{exam:{...mk(),sections:[]}},{exam:{format:'x'}}]))[0]]))[0].error);
   assert(!/BIMAT|MAUKIN/.test(JSON.stringify(await get('sync'))))});
