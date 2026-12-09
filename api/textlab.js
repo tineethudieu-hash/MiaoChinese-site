@@ -121,6 +121,16 @@ const T = {
     const all = items(await lessons()), out = { n: 0 }; for (const id of (b.ids || []).slice(0, 300)) { const it = all.find(i => i.id === id), [av] = await R(['HGET', 'tl:a', id]), a = J(av); if (!it || !a || !a.new || a.new.t !== it.t) continue;
       const old = a.prev; a.prev = a.cur; a.cur = a.new; delete a.new; const junk = [a.cur.wav, a.cur.base].filter(f => f && f !== a.cur.f); delete a.cur.wav; delete a.cur.base; await R(['HSET', 'tl:a', id, JSON.stringify(a)], ['HSET', 'tl:pub', a.cur.f, 1]); for (const f of junk) await delBlob(f); await drop(old); out.n++; } return out;
   },
+  // Duyệt tất cả audio đang chờ trên toàn website, không theo bộ lọc. Chỉ bản đã tạo xong, có tệp hợp lệ, và chưa có bản đã duyệt (bản đã duyệt giữ nguyên).
+  // Không gọi API tạo audio. Làm theo lô trong ~20 giây; trả left > 0 thì gọi tiếp.
+  async approveAll(b) {
+    const all = items(await lessons()), A = HJ((await R(['HGETALL', 'tl:a']))[0]), ok = [], keep = [], bad = [];
+    for (const it of all) { const a = A[it.id]; if (!a || !a.new || a.new.t !== it.t) continue; if (a.cur) { keep.push(it.id); continue; } (a.new.f ? ok : bad).push(it.id); }
+    if (ok.length) { const ex = await R(...ok.map(id => ['HEXISTS', 'tl:blob', A[id].new.f])); for (let i = ok.length - 1; i >= 0; i--) if (!+ex[i]) bad.push(ok.splice(i, 1)[0]); }
+    if (b.dry) return { n: ok.length, keep: keep.length, bad: bad.length };
+    const end = Date.now() + 20000; let n = 0; for (let k = 0; k < ok.length && Date.now() < end; k += 50) n += (await T.approve({ ids: ok.slice(k, k + 50) })).n;
+    return { n, left: Math.max(0, ok.length - n), keep: keep.length, bad: bad.length };
+  },
   async reject(b) { const [av] = await R(['HGET', 'tl:a', String(b.id)]), a = J(av); if (a && a.new) { const n = a.new; delete a.new; const it = items(await lessons()).find(i => i.id === b.id), [o] = await R(['HGET', 'tl:o', String(b.id)]); if (it) await AU.tries.hold(tryKey(it, conf(it, J(o)))); await R(['HSET', 'tl:a', b.id, JSON.stringify(a)]); await drop(n); } return { ok: true }; },
   // Chỉnh tốc độ giữ cao độ từ bản gốc, không gọi API. Bản mới chờ duyệt. Gọi lại tới khi left = 0
   async tune(b) {

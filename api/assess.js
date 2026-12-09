@@ -26,6 +26,7 @@ function mem(c) {
     case 'RPUSH': return g([]).push(a[0]);
     case 'LRANGE': return (MEM.get(k) || []).slice();
     case 'SADD': { const st = MEM.get(k) || new Set(); let n = 0; for (const x of a) if (!st.has(String(x))) { st.add(String(x)); n++; } MEM.set(k, st); return n; }
+    case 'HEXISTS': return (MEM.get(k) || new Map()).has(String(a[0])) ? 1 : 0;
     case 'SCARD': return (MEM.get(k) || new Set()).size;
     case 'SISMEMBER': return (MEM.get(k) || new Set()).has(String(a[0])) ? 1 : 0;
     case 'SMEMBERS': return [...(MEM.get(k) || new Set())];
