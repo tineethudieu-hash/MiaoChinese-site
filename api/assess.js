@@ -25,6 +25,10 @@ function mem(c) {
     case 'HGETALL': return MEM.has(k) ? [...MEM.get(k)].flat() : [];
     case 'RPUSH': return g([]).push(a[0]);
     case 'LRANGE': return (MEM.get(k) || []).slice();
+    case 'SADD': { const st = MEM.get(k) || new Set(); let n = 0; for (const x of a) if (!st.has(String(x))) { st.add(String(x)); n++; } MEM.set(k, st); return n; }
+    case 'SCARD': return (MEM.get(k) || new Set()).size;
+    case 'SISMEMBER': return (MEM.get(k) || new Set()).has(String(a[0])) ? 1 : 0;
+    case 'SMEMBERS': return [...(MEM.get(k) || new Set())];
     default: throw new Error('lệnh ' + op);
   }
 }
@@ -166,7 +170,7 @@ async function teacherLogin(b, ip) {
   const j = await r.json().catch(() => null);
   if (!j) throw new E(502, 'Không đọc được danh sách học viên từ Google Sheet.');
   if (!j.ok) { await R(['INCR', fk], ['EXPIRE', fk, 900]); throw new E(403, 'Mã PIN không đúng.'); }
-  const roster = (j.students || []).filter(s => s.inRoster !== false && !/^(nghỉ|nghi)$/i.test(norm(s.status))).map(s => ({ name: s.student, cls: s.cls }));
+  const roster = (j.students || []).filter(s => s.inRoster !== false && !/^(nghỉ|nghi)$/i.test(norm(s.status))).map(s => ({ name: s.student, cls: s.cls, group: s.group || '' }));
   const tk = rnd(24); await R(['SET', 'as:tk:' + tk, sealPin(String(b.pin || '')), 'EX', 43200], ['SET', 'as:roster', JSON.stringify(roster)]);
   return { token: tk };
 }
@@ -679,6 +683,14 @@ Object.assign(T, {
   async sdup(b) { const S = await loadS(b.sid), [pf] = await R(['HGETALL', K(S.id, 'p')]); return { exam: S.exam, title: S.title.replace(/( \(bản sao\))*$/, '') + ' (bản sao)', listen: S.listen, mins: S.mins, test: !!S.test, lt: S.lt || null, pids: Object.keys(H(pf)) }; }
 });
 
+// kết quả kiểm tra thực tế của một học viên qua mọi kỳ thi (dùng cho hành trình học tập của MIAO REFLECTION; tách riêng với điểm tự đánh giá)
+async function resultsOf(pid, onlyPub) {
+  const [sv] = await R(['HGETALL', 'as:sessions']), L = Object.values(HJ(sv)).filter(x => x && !x.del); if (!L.length) return [];
+  const ps = await R(...L.map(x => ['HGET', K(x.id, 'p'), pid])), out = [];
+  for (let i = 0; i < L.length; i++) { const p = J(ps[i]); if (!p) continue; try { const S = await loadS(L[i].id), [a, gv] = await R(['HGETALL', K(S.id, 'a:' + pid)], ['HGET', K(S.id, 'g'), pid]), g = J(gv) || {}; if (onlyPub && !g.pub) continue; const an = HJ(a); if (!Object.keys(an).length) continue;
+    const r = report(S, p, await loadExam(S), an, g, await loadAtt(S.id, pid)); out.push({ sid: S.id, title: S.title, date: r.date, test: !!S.test, bench: r.bench, mastery: r.mastery, speak: r.speak, acc: r.cnt.acc, level: g.level || '', comment: g.comment || '', pub: g.pub || null }); } catch (e) {} }
+  return out.sort((a, b) => a.date - b.date);
+}
 /* ---------- tài khoản MIAOCHINESE của học viên: xem mọi kết quả đã công bố, không cần mã kỳ thi ---------- */
 async function mtok(k) { if (!/^[0-9a-f]{32}$/.test(k || '')) throw new E(401, 'Em đăng nhập lại nhé.'); const [v] = await R(['GET', 'as:mt:' + k]); if (!v) throw new E(401, 'Em đăng nhập lại nhé.'); return J(v); }
 Object.assign(U, {
@@ -717,4 +729,4 @@ module.exports = async (req, res) => {
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
 
-Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } });
+Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample, pidOf, resultsOf } });

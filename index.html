@@ -398,6 +398,7 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
     <button class="hm" data-view="game"><span class="hi">🎮</span><span><b>Mini Games</b><small>Vừa chơi vừa ôn từ vựng</small></span></button>
     <a class="hm" href="/textlab/"><span class="hi">🎧</span><span><b>MIAO TEXT LAB</b><small>Luyện tập bài khóa · 课文精练</small></span></a>
     <a class="hm hm-as" href="/assessment/"><span class="hi">📝</span><span><b>MIAO ASSESSMENT</b><small>Kiểm tra &amp; Đánh giá · 中文水平测评</small></span></a>
+    <a class="hm hm-rf" href="/reflection/"><span class="hi">🌱</span><span><b>MIAO REFLECTION</b><small>Đánh giá khóa học · 课程反馈<span id="rfNew"></span></small></span></a>
   </div>
   <a class="mc-install-banner" href="/cai-dat.html">
     <img src="/assets/brand/miao-icon.png" alt="">
@@ -406,6 +407,24 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
   </a>
 </div>
 
+<section id="miaoStories" class="ms" hidden aria-labelledby="msT">
+  <h2 id="msT">MIAO STORIES – Hành trình cùng MIAOCHINESE</h2>
+  <p class="ms-sub">Những chia sẻ thật của học viên, được đăng khi các em đồng ý.</p>
+  <div class="ms-track" id="msTrack"></div>
+</section>
+<style>
+.ms{max-width:1100px;margin:22px auto 6px;padding:0 16px}.ms h2{font-family:'Times New Roman',Tinos,serif;font-size:26px;margin:0 0 4px;text-align:center}.ms-sub{text-align:center;color:#5B5547;margin:0 0 14px;font-family:'Times New Roman',Tinos,serif}
+.ms-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}.ms-track>article{scroll-snap-align:start}
+.ms .story{background:#fff;border:1px solid #EADFC0;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;font-family:'Times New Roman',Tinos,'SimSun','Noto Serif SC',serif;box-shadow:0 6px 18px rgba(17,17,17,.05)}
+.ms .story .st{color:#E9A81B;font-size:20px;letter-spacing:2px;min-height:1em}.ms .story q{font-size:18px;line-height:1.5;flex:1}.ms .story .who{display:flex;gap:10px;align-items:center}.ms .story .who img{width:48px;height:48px;border-radius:50%;background:#FFF3D6;object-fit:contain;padding:4px}.ms .story .mut{color:#5B5547;font-size:15px}.ms .zh{font-family:'SimSun','宋体','Noto Serif SC',serif}
+</style>
+<script>
+/* MIAO STORIES: chỉ hiện review cô đã chọn công bố và học viên đồng ý; chưa có thì ẩn cả mục */
+(function(){var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})},zh=function(s){return esc(s).replace(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g,function(m){return'<span class="zh">'+m+'</span>'})};
+  fetch('/api/reflect?a=stories',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.stories||!j.stories.length)return;var t=document.getElementById('msTrack');
+    t.innerHTML=j.stories.map(function(s){return'<article class="story"><div class="st" aria-label="'+(s.stars?s.stars+' trên 5 sao':'')+'">'+(s.stars?'★'.repeat(s.stars)+'<span style="color:#E4DAC2">'+'★'.repeat(5-s.stars)+'</span>':'')+'</div><q>'+zh(s.text)+'</q><div class="who"><img src="/assets/brand/miao-icon.png" alt=""><div><b>'+esc(s.name)+'</b>'+(s.label?'<br><span class="mut">'+esc(s.label)+'</span>':'')+'</div></div></article>'}).join('');
+    document.getElementById('miaoStories').hidden=false}).catch(function(){})})();
+</script>
 <div id="viewOn">
 <div class="login-wrap" id="loginBox"></div>
 <div class="login-wrap" id="resumeBox"></div>
@@ -605,9 +624,9 @@ async function syncMe(force){
 }
 
 /* thông báo kết quả kiểm tra mới (MIAO ASSESSMENT), mỗi lần mở trang hỏi một lần */
-let rsN=null,rsBusy=0;async function checkResults(){if(!student||rsBusy)return;rsBusy=1;try{const pq=b=>fetch('/api/assess',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r.status));let k=null;try{k=sessionStorage.getItem('as_mt')}catch(e){}
-  let r=k?await pq({a:'mine',k}).catch(()=>null):null;if(!r){const l=await pq({a:'mlogin',s:student.s,c:student.c});try{sessionStorage.setItem('as_mt',l.k)}catch(e){}r=await pq({a:'mine',k:l.k})}rsN=r.list.filter(x=>x.fresh).length;showRs()}catch(e){}rsBusy=0}
-function showRs(){const e=document.getElementById('rsNew');if(e)e.innerHTML=rsN?' <b style="background:#C0392B;color:#fff;border-radius:9px;padding:0 7px">'+rsN+' mới</b>':''}
+let rsN=null,rfN=0,rsBusy=0;async function checkResults(){if(!student||rsBusy)return;rsBusy=1;try{const pq=b=>fetch('/api/assess',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r.status));let k=null;try{k=sessionStorage.getItem('as_mt')}catch(e){}
+  let r=k?await pq({a:'mine',k}).catch(()=>null):null;if(!r){const l=await pq({a:'mlogin',s:student.s,c:student.c});try{sessionStorage.setItem('as_mt',l.k)}catch(e){}r=await pq({a:'mine',k:l.k})}rsN=r.list.filter(x=>x.fresh).length;showRs();const f=await fetch('/api/reflect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'mine',k:sessionStorage.getItem('as_mt')})}).then(r=>r.ok?r.json():null).catch(()=>null);rfN=f?f.open.filter(o=>!o.done).length:0;showRs()}catch(e){}rsBusy=0}
+function showRs(){const e=document.getElementById('rsNew');if(e)e.innerHTML=rsN?' <b style="background:#C0392B;color:#fff;border-radius:9px;padding:0 7px">'+rsN+' mới</b>':'';const f=document.getElementById('rfNew');if(f)f.innerHTML=rfN?' <b style="background:#2E7D4F;color:#fff;border-radius:9px;padding:0 7px">'+rfN+' đợt chờ em</b>':'';const b=document.getElementById('rfBan');if(rfN&&!b){const box=document.getElementById('loginBox');if(box){const d=document.createElement('a');d.id='rfBan';d.href='/reflection/';d.style.cssText='display:block;margin:10px 0;padding:12px 16px;border-radius:14px;background:#EAF4EC;border:1px solid #CFE3C9;color:#1F4D2E;text-decoration:none;font-weight:700';d.textContent='🌱 Cô Diệu mở đợt đánh giá mới (MIAO REFLECTION). Em bấm vào đây để chia sẻ nhé!';box.after(d)}}else if(!rfN&&b)b.remove()}
 /* ---------------- đăng nhập học viên ---------------- */
 async function doLogin(){
   const s = document.getElementById('inName').value.trim();
