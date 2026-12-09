@@ -2,7 +2,7 @@
 // Học viên đăng nhập bằng tài khoản MIAOCHINESE (họ tên + lớp, phiên as:mt dùng chung với trang Kết quả kiểm tra). Cô dùng phiên as:tk của trang giáo viên.
 // Không tự công bố review; chỉ công bố khi học viên đồng ý và cô chọn. Không sửa nội dung review; bản rút gọn phải được học viên xác nhận.
 const { R, E, J, H, HJ, rnd, norm, SCRIPT_URL, pidOf, resultsOf } = require('./assess.js').lib;
-const DAY = 864e5, MAXPUB = 6;
+const DAY = 864e5, MAXPUB = 6, SITE = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app');
 const SK = ['听力 – Nghe', '口语 – Nói', '阅读 – Đọc', '写作 – Viết', '发音 – Phát âm', '词汇 – Từ vựng', '语法 – Ngữ pháp', 'Tự tin giao tiếp'];
 const q = (id, t, x, o) => ({ id, t, x, req: false, on: true, ...o });
 // Mẫu câu hỏi mặc định. Mã câu cố định để tổng hợp và so sánh giữa các khóa.
@@ -23,7 +23,14 @@ const cleanSecs = L => (L || []).slice(0, 12).map(s => ({ k: String(s.k).slice(0
 const active = c => c.secs.filter(s => s.on).map(s => ({ ...s, qs: s.qs.filter(x => x.on) })).filter(s => s.qs.length);
 const live = (c, now) => c.st === 'open' && !c.del && !(c.due && now > c.due);
 
-async function loadC(id) { const [v] = await R(['HGET', 'rf:camps', String(id || '')]); const c = J(v); if (!c) throw new E(404, 'Không tìm thấy đợt đánh giá.'); return c; }
+async function loadC(id) { id = String(id || ''); const [v] = await R(['HGET', 'rf:camps', id]); let c = J(v); if (!c && /^[a-z0-9-]{3,40}$/.test(id)) c = (await allC()).find(x => x.slug === id && !x.del); if (!c) throw new E(404, 'Không tìm thấy đợt đánh giá. Em kiểm tra lại link cô gửi nhé.'); return c; }
+const SLUG1622 = 'cuoi-khoa-16-22', CLS1622 = ['m26.02', 'm26.03'];
+// đợt cuối khóa Bài 16–22: link dễ đọc và học viên lớp M26.02, M26.03 (thêm một lần, không bỏ ai đã có)
+async function fix1622() {
+  const c = (await allC()).find(x => x.seed && !x.del); if (!c) return; let ch = false; if (!c.slug && !(await allC()).some(x => x.slug === SLUG1622)) { c.slug = SLUG1622; ch = true; }
+  const [done] = await R(['GET', 'rf:seed:1622b']); if (!done) { const ro = await roster(), add = ro.filter(r => CLS1622.includes(norm(r.cls))).map(r => pidOf(r.name, r.cls)); if (add.length) { c.pids = [...new Set([...(c.pids || []), ...add])]; c.cls = [...new Set(ro.filter(r => c.pids.includes(pidOf(r.name, r.cls))).map(r => r.cls))]; ch = true; await R(['SET', 'rf:seed:1622b', Date.now()]); } }
+  if (ch) await saveC(c);
+}
 const saveC = c => R(['HSET', 'rf:camps', c.id, JSON.stringify(c)]);
 async function allC() { const [v] = await R(['HGETALL', 'rf:camps']); return Object.values(HJ(v)).filter(Boolean).sort((a, b) => b.created - a.created); }
 const roster = async () => J((await R(['GET', 'as:roster']))[0]) || [];
@@ -97,9 +104,11 @@ const U = {
     return { s: m.s, c: m.c, open, hist: h.map(({ secs, ...x }) => x), goal: goalOf(h), reviews: R2.map(r => ({ rid: r.rid, title: r.title, text: r.text, consent: r.consent, adult: !!r.adult, st: r.st, short: r.short && !r.shortOk && !r.shortNo ? r.short : null })), tests: await resultsOf(m.pid, true) };
   },
   async form(b) {
-    const m = await stud(b.k), c = await loadC(b.id); if (!(c.pids || []).includes(m.pid) || c.st === 'draft' || c.del) throw new E(403, 'Đợt đánh giá này không dành cho em.');
+    const m = await stud(b.k); await fix1622(); const c = await loadC(b.id), now = Date.now();
+    if (c.del) throw new E(404, 'Đợt đánh giá này không còn.', { state: 'gone' }); if (!(c.pids || []).includes(m.pid)) throw new E(403, 'Đợt đánh giá này không dành cho lớp của em. Nếu em nghĩ là nhầm, em báo cô nhé.', { state: 'other', title: c.title });
+    if (c.st === 'draft') throw new E(409, 'Cô chưa mở đợt đánh giá này. Em quay lại sau nhé.', { state: 'draft', title: c.title });
     const [r, d] = await R(['HGET', 'rf:r:' + c.id, m.pid], ['SISMEMBER', 'rf:d:' + c.id, m.pid]), x = J(r), h = await history(m.pid);
-    return { id: c.id, title: c.title, kind: c.kind, kindName: KINDS[c.kind][0], mode: c.mode, due: c.due, level: c.level, range: c.range, cls: m.c, name: m.s, open: live(c, Date.now()), secs: active(c), draft: c.mode === 'named' && x ? x.ans : null, done: c.mode === 'anon' ? !!+d : !!(x && x.done), goal: goalOf(h) };
+    return { id: c.id, title: c.title, kind: c.kind, kindName: KINDS[c.kind][0], mode: c.mode, due: c.due, level: c.level, range: c.range, cls: m.c, name: m.s, open: live(c, now), state: c.st === 'closed' ? 'closed' : c.due && now > c.due ? 'expired' : 'open', secs: active(c), draft: c.mode === 'named' && x ? x.ans : null, done: c.mode === 'anon' ? !!+d : !!(x && x.done), goal: goalOf(h) };
   },
   async save(b) {                                                                   // bản nháp: chỉ với đợt có tên; đợt ẩn danh chỉ lưu nháp trên máy học viên
     const m = await stud(b.k), c = await loadC(b.id); if (c.mode === 'anon') throw new E(409, 'Đợt ẩn danh chỉ lưu nháp trên máy của em.'); if (!(c.pids || []).includes(m.pid) || !live(c, Date.now())) throw new E(409, 'Đợt đánh giá đã đóng.');
@@ -127,6 +136,7 @@ const U = {
     await setConsent(r, md, md === 'name' ? true : undefined); return { ok: true, st: r.st };
   },
   async short(b) { const m = await stud(b.k), r = (await revs()).find(x => x.rid === b.rid && x.pid === m.pid); if (!r || !r.short) throw new E(404, 'Không có đề xuất.'); if (b.ok) { r.shortOk = true; delete r.shortNo; } else { r.shortNo = true; delete r.shortOk; } await putRev(r); return { ok: true }; },
+  async peek(b) { await fix1622(); let c; try { c = await loadC(b.f); } catch (e) { return { ok: false }; } if (c.del) return { ok: false }; return { ok: true, title: c.title, level: c.level, range: c.range, due: c.due, mode: c.mode }; },
   async anonRev(b) { const L = await revs(), w = new Set((b.wks || []).slice(0, 50).map(String)); return { reviews: L.filter(r => r.wk && w.has(r.wk)).map(r => ({ rid: r.rid, wk: r.wk, title: r.title, text: r.text, consent: r.consent, st: r.st })) }; }
 };
 
@@ -139,7 +149,7 @@ async function seed() {                                                         
 }
 async function rows(c) { if (c.mode === 'anon') { const [a] = await R(['HGETALL', 'rf:a:' + c.id]); return Object.values(HJ(a)).filter(Boolean).sort((x, y) => (x.day < y.day ? -1 : 1)); } const [a] = await R(['HGETALL', 'rf:r:' + c.id]); return Object.values(HJ(a)).filter(x => x && x.done).sort((x, y) => x.at - y.at); }
 const T = {
-  async list() { await seed(); const C = await allC(), out = []; for (const c of C) { const [n] = await R(['SCARD', 'rf:d:' + c.id]); out.push({ id: c.id, title: c.title, kind: c.kind, kindName: (KINDS[c.kind] || [])[0], level: c.level, range: c.range, cls: c.cls, mode: c.mode, st: c.st, due: c.due, test: !!c.test, arch: c.arch || 0, del: c.del || 0, created: c.created, total: (c.pids || []).length, done: +n || 0, expired: c.st === 'open' && c.due && Date.now() > c.due }); } return { list: out, kinds: Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, v[0]])), roster: (await roster()).map(r => ({ ...r, pid: pidOf(r.name, r.cls) })), pending: (await revs()).filter(r => r.st === 'eligible').length }; },
+  async list() { await seed(); await fix1622(); const C = await allC(), out = []; for (const c of C) { const [n] = await R(['SCARD', 'rf:d:' + c.id]); out.push({ id: c.id, title: c.title, kind: c.kind, kindName: (KINDS[c.kind] || [])[0], level: c.level, range: c.range, cls: c.cls, mode: c.mode, st: c.st, due: c.due, test: !!c.test, arch: c.arch || 0, del: c.del || 0, created: c.created, total: (c.pids || []).length, done: +n || 0, expired: c.st === 'open' && c.due && Date.now() > c.due }); } return { list: out, kinds: Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, v[0]])), roster: (await roster()).map(r => ({ ...r, pid: pidOf(r.name, r.cls) })), pending: (await revs()).filter(r => r.st === 'eligible').length }; },
   async tpl(b) { return { secs: tpl(b.kind) }; },
   get: async b => ({ camp: await loadC(b.id) }),
   async save(b) {
@@ -159,7 +169,8 @@ const T = {
     else if (d === 'restore') delete c.del; else if (d === 'test') c.test = !c.test; else throw new E(400, 'Lệnh không hợp lệ.');
     await saveC(c); return { ok: true, st: c.st };
   },
-  async dup(b) { const c = await loadC(b.id), n = { ...c, id: rnd(6), title: c.title.replace(/( \(bản sao\))*$/, '') + ' (bản sao)', st: 'draft', created: Date.now() }; delete n.opened; delete n.closed; delete n.arch; delete n.del; delete n.seed; await saveC(n); return { id: n.id }; },
+  async share(b) { const c = await loadC(b.id); return { url: SITE + '/reflection/?f=' + (c.slug || c.id), title: c.title, due: c.due, st: c.st, cls: c.cls || [], total: (c.pids || []).length }; },
+  async dup(b) { const c = await loadC(b.id), n = { ...c, id: rnd(6), title: c.title.replace(/( \(bản sao\))*$/, '') + ' (bản sao)', st: 'draft', created: Date.now() }; delete n.slug; delete n.opened; delete n.closed; delete n.arch; delete n.del; delete n.seed; await saveC(n); return { id: n.id }; },
   async responses(b) { const c = await loadC(b.id), L = await rows(c); let who = null; if (c.mode === 'named') who = null; const [d] = await R(['SMEMBERS', 'rf:d:' + c.id]), ro = await roster(), nm = p => { const r = ro.find(r => pidOf(r.name, r.cls) === p); return r ? r.name : p; }; who = { done: d.map(nm).sort(), wait: (c.pids || []).filter(p => !d.includes(p)).map(nm).sort() }; return { camp: c, rows: L, who }; },
   async summary(b) { const c = await loadC(b.id), L = await rows(c); return { camp: c, sum: summary(c, L, (c.pids || []).length) }; },
   async student(b) {                                                               // hành trình qua các khóa: tự đánh giá và kết quả kiểm tra thực tế tách riêng

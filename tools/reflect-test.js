@@ -54,5 +54,15 @@ await is('Đóng, mở lại, hết hạn; đã có bài nộp thì không đổ
   const d=(await T('dup',{id:cid})).id;const dc=(await T('get',{id:d})).camp;assert(dc.st==='draft'&&/bản sao/.test(dc.title)&&dc.secs.find(s=>s.k==='F').qs.some(q=>q.id==='x1'));
   assert.equal((await T('status',{id:cid,do:'del'})).s,409);await T('status',{id:cid,do:'arch'});assert((await T('list')).list.find(c=>c.id===cid).arch);await T('status',{id:d,do:'del'});await T('status',{id:d,do:'restore'});assert(!(await T('list')).list.find(c=>c.id===d).del);
   assert.equal((await T('rev',{rid:'x'})).s,404);assert.equal((await run(rf,{a:'t.list',tk:'0'.repeat(48)})).s,401);assert.equal((await U('_x',{})).s,400)});
+await is('Chia sẻ link: link riêng mỗi đợt, đăng nhập rồi mở đúng form; đúng lớp mới mở được; nháp, đã nộp, đóng, hết hạn đều báo rõ; đợt 16–22 có lớp M26.02, M26.03',async()=>{
+  const ro=JSON.parse(global.__asMem.get('as:roster'));ro.push({name:'Mai',cls:'M26.02'},{name:'Nam',cls:'M26.03'});await R(['SET','as:roster',JSON.stringify(ro)]);global.fetch=(f=>async u=>String(u).includes('action=login')&&/Mai|Nam/.test(decodeURIComponent(String(u)))?{json:async()=>({ok:true,student:/Mai/.test(decodeURIComponent(String(u)))?'Mai':'Nam',cls:/Mai/.test(decodeURIComponent(String(u)))?'M26.02':'M26.03'})}:f(u))(global.fetch);
+  const L=(await T('list')).list,c=L.find(x=>/16–22/.test(x.title)&&!/bản sao/.test(x.title));let g=(await T('get',{id:c.id})).camp;assert(g.slug==='cuoi-khoa-16-22'&&g.pids.includes(as.lib.pidOf('Mai','M26.02'))&&g.pids.includes(as.lib.pidOf('An','T1'))&&g.cls.includes('M26.03'));
+  let sh=await T('share',{id:c.id});assert.equal(sh.url,'https://miaochinese-site.vercel.app/reflection/?f=cuoi-khoa-16-22');assert((await U('peek',{f:'cuoi-khoa-16-22'})).title===g.title);assert.equal((await U('peek',{f:'khong-co'})).ok,false);
+  await login('Mai');await login('Chi');let r=await U('form',{k:K.Mai,id:'cuoi-khoa-16-22'});assert(r.s===409&&r.state==='draft');
+  await T('save',{camp:{...g,due:now+3*DAY}});await T('status',{id:c.id,do:'open'});r=await U('form',{k:K.Mai,id:'cuoi-khoa-16-22'});assert(r.id===c.id&&r.state==='open'&&r.cls==='M26.02'&&r.name==='Mai'&&r.level==='MIAO Level 2');
+  r=await U('form',{k:K.Chi,id:'cuoi-khoa-16-22'});assert(r.s===403&&r.state==='other');assert.equal((await U('form',{k:'x',id:'cuoi-khoa-16-22'})).s,401);
+  await U('submit',{k:K.Mai,id:'cuoi-khoa-16-22',ans:full({g2:{m:'private'}})});r=await U('form',{k:K.Mai,id:'cuoi-khoa-16-22'});assert(r.done);assert.equal((await U('submit',{k:K.Mai,id:'cuoi-khoa-16-22',ans:full()})).s,409);
+  await login('Nam');now+=4*DAY;r=await U('form',{k:K.Nam,id:'cuoi-khoa-16-22'});assert(!r.open&&r.state==='expired');await T('status',{id:c.id,do:'close'});r=await U('form',{k:K.Nam,id:c.id});assert(r.state==='closed');
+  const d=(await T('dup',{id:c.id})).id;assert(!(await T('get',{id:d})).camp.slug);assert((await T('share',{id:d})).url.endsWith('?f='+d),'đợt mới tự có link riêng')});
 console.log(n+' nhóm kiểm thử đạt');
 })().catch(e=>{console.error(e);process.exit(1)});
