@@ -604,6 +604,10 @@ async function syncMe(force){
   renderLevels();
 }
 
+/* thông báo kết quả kiểm tra mới (MIAO ASSESSMENT), mỗi lần mở trang hỏi một lần */
+let rsN=null,rsBusy=0;async function checkResults(){if(!student||rsBusy)return;rsBusy=1;try{const pq=b=>fetch('/api/assess',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r.status));let k=null;try{k=sessionStorage.getItem('as_mt')}catch(e){}
+  let r=k?await pq({a:'mine',k}).catch(()=>null):null;if(!r){const l=await pq({a:'mlogin',s:student.s,c:student.c});try{sessionStorage.setItem('as_mt',l.k)}catch(e){}r=await pq({a:'mine',k:l.k})}rsN=r.list.filter(x=>x.fresh).length;showRs()}catch(e){}rsBusy=0}
+function showRs(){const e=document.getElementById('rsNew');if(e)e.innerHTML=rsN?' <b style="background:#C0392B;color:#fff;border-radius:9px;padding:0 7px">'+rsN+' mới</b>':''}
 /* ---------------- đăng nhập học viên ---------------- */
 async function doLogin(){
   const s = document.getElementById('inName').value.trim();
@@ -617,7 +621,7 @@ async function doLogin(){
     student = {s: res.student, c: res.cls}; allowed = res.allowed; loginMsg = '';
     lsSet(STUDENT_KEY, JSON.stringify(student));
     post({type:'login', lesson:0});
-    renderLogin(); syncMe(true);
+    renderLogin(); syncMe(true); checkResults();
   }catch(e){ err.textContent = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; }
 }
 function resetSession(){
@@ -638,8 +642,8 @@ function renderLogin(){
       <div class="who"><span class="avatar">${esc(student.s.trim().charAt(0).toUpperCase())}</span>
         <div><b>${esc(student.s)}</b><span class="cls">${esc(student.c)}</span></div></div>
       <div class="sync">${st}</div>
-      <div class="login-actions"><button class="btn-ghost" onclick="syncMe(true)">↻ Cập nhật</button><button class="btn-ghost" onclick="logout()">Đổi học viên</button></div>
-    </div>`;
+      <div class="login-actions"><a class="btn-ghost" href="/assessment/ketqua.html" style="text-decoration:none">Kết quả kiểm tra<span id="rsNew"></span></a><button class="btn-ghost" onclick="syncMe(true)">↻ Cập nhật</button><button class="btn-ghost" onclick="logout()">Đổi học viên</button></div>
+    </div>`; setTimeout(showRs);
   } else {
     box.innerHTML = `<div class="login-card out">
       <div class="lc-title">Chào bạn! Nhập tên để bắt đầu 👋</div>
@@ -903,7 +907,7 @@ function onTeacherToggle(){
 }
 renderLogin();
 renderLevels();
-if(SERVER_MODE && student){ post({type:'login', lesson:0}); syncMe(true); }
+if(SERVER_MODE && student){ post({type:'login', lesson:0}); syncMe(true); checkResults(); }
 addEventListener('focus', ()=>{ syncMe(false); });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncMe(false); });
 </script>

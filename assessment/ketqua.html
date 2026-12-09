@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="assess.css"><title>MIAO ASSESSMENT · Kết quả của em</title></head><body>
+<div class="top noprint"><a href="/"><img src="/assets/brand/miao-wordmark.png" alt="MiaoChinese"></a><b>Kết quả kiểm tra <span class="zh">测评结果</span></b><span class="sp"></span><a class="btn sm" href="/">Trang chính</a></div>
+<main class="wrap" id="app"><p>Đang tải…</p></main>
+<script src="common.js"></script><script>
+/* Kết quả trong tài khoản MIAOCHINESE: đăng nhập bằng họ tên và lớp như trang chính, chỉ thấy kết quả của mình đã được cô công bố. */
+const app=$('#app'),HUB='miaochinese_hub_student_v1';let K=null;try{K=sessionStorage.getItem('as_mt')}catch(e){}
+const hub=()=>{try{return JSON.parse(localStorage.getItem(HUB)||'null')}catch(e){return null}};
+async function login(s,c){const r=await post({a:'mlogin',s,c});K=r.k;try{sessionStorage.setItem('as_mt',K);localStorage.setItem(HUB,JSON.stringify({s:r.s,c:r.c}))}catch(e){}return r}
+function form(msg){const h=hub()||{};app.innerHTML=`<form class="card" id="f"><h1>Xem kết quả kiểm tra</h1><p>Em đăng nhập bằng họ tên và lớp như khi vào web ôn tập.</p><label>Họ và tên<br><input id="n" value="${esc(h.s||'')}" required autocomplete="name"></label><label>Lớp<br><input id="c" value="${esc(h.c||'')}" required></label><button class="pri">Xem kết quả</button><p class="err">${esc(msg||'')}</p></form>`;
+  $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button');b.disabled=true;try{await login($('#n').value.trim(),$('#c').value.trim());list()}catch(x){$('.err').textContent=x.message;b.disabled=false}}}
+async function list(){let r;try{r=await post({a:'mine',k:K})}catch(x){if(x.s===401){const h=hub();if(h&&h.s){try{await login(h.s,h.c);return list()}catch(y){return form(y.message)}}return form()}return form(x.message)}
+  app.innerHTML=`<div class="card"><h1>Kết quả của ${esc(r.s)}</h1><p class="mut">Lớp ${esc(r.c)} · <button class="sm" id="out">Không phải em?</button></p></div><div class="card">${r.list.length?r.list.map(x=>`<div class="q row"><button class="${x.fresh?'pri':''}" data-sid="${x.sid}">${zh(x.title)}</button><span class="mut">${when(x.date)}</span>${x.fresh?`<span class="tag r">${x.upd?'Kết quả đã cập nhật':'Kết quả mới'}</span>`:''}${x.pub==='partial'?'<span class="tag">Chưa hoàn chỉnh</span>':''}</div>`).join(''):'<p>Chưa có kết quả nào được cô công bố.</p>'}</div>`;
+  $('#out').onclick=()=>{try{sessionStorage.removeItem('as_mt')}catch(e){}K=null;form()};app.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>show(b.dataset.sid))}
+async function show(sid){try{const r=await post({a:'mrep',k:K,sid});app.innerHTML=`<div class="row noprint"><button id="bk">Về danh sách</button><button class="pri" onclick="print()">In / Lưu PDF</button></div><br>`+reportHTML(r);$('#bk').onclick=list;scrollTo(0,0)}catch(x){alert(x.message);list()}}
+K?list():hub()&&hub().s?login(hub().s,hub().c).then(list,x=>form(x.message)):form();
+</script></body></html>

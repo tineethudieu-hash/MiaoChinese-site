@@ -155,6 +155,10 @@ function score(ex, ans, g) {
 const speakPart = g => { const s = g && g.speak && g.speak.s; return s && s.every(x => x != null) ? { phatam: Math.round(s[0] / 25 * 100), khaungu: Math.round((s[3] + s[4]) / 35 * 100) } : {}; };
 
 /* ---------- cô giáo ---------- */
+// PIN của cô chỉ giữ ở máy chủ, mã hoá, hết hạn cùng phiên đăng nhập (12 giờ); dùng để Apps Script gửi email kết quả
+const sk = () => crypto.createHash('sha256').update('miao-mail|' + (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || 'dev')).digest();
+const sealPin = t => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', sk(), iv), x = Buffer.concat([c.update(t, 'utf8'), c.final()]); return 'p1.' + Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); };
+const unsealPin = v => { try { if (!/^p1\./.test(v || '')) return null; const b = Buffer.from(v.slice(3), 'base64'), d = crypto.createDecipheriv('aes-256-gcm', sk(), b.slice(0, 12)); d.setAuthTag(b.slice(12, 28)); return Buffer.concat([d.update(b.slice(28)), d.final()]).toString('utf8'); } catch (e) { return null; } };
 async function teacherLogin(b, ip) {
   const fk = 'as:fail:' + ip, [f] = await R(['GET', fk]);
   if (+f >= 10) throw new E(429, 'Nhập sai quá nhiều lần. Cô thử lại sau 15 phút.');
@@ -163,7 +167,7 @@ async function teacherLogin(b, ip) {
   if (!j) throw new E(502, 'Không đọc được danh sách học viên từ Google Sheet.');
   if (!j.ok) { await R(['INCR', fk], ['EXPIRE', fk, 900]); throw new E(403, 'Mã PIN không đúng.'); }
   const roster = (j.students || []).filter(s => s.inRoster !== false && !/^(nghỉ|nghi)$/i.test(norm(s.status))).map(s => ({ name: s.student, cls: s.cls }));
-  const tk = rnd(24); await R(['SET', 'as:tk:' + tk, '1', 'EX', 43200], ['SET', 'as:roster', JSON.stringify(roster)]);
+  const tk = rnd(24); await R(['SET', 'as:tk:' + tk, sealPin(String(b.pin || '')), 'EX', 43200], ['SET', 'as:roster', JSON.stringify(roster)]);
   return { token: tk };
 }
 function checkExam(x) {
@@ -288,6 +292,12 @@ async function syncDrop(list) {
   }
   return out;
 }
+// danh sách kỳ thi kèm mốc bắt đầu / kết thúc để lọc (Sắp diễn ra, Đang diễn ra, Đã kết thúc)
+async function sesList(Sx, Ex) {
+  const L = Object.values(Sx).filter(Boolean).sort((a, b) => b.created - a.created); if (!L.length) return [];
+  const M = (await R(...L.map(x => ['GET', K(x.id, 'meta')]))).map(J);
+  return L.map((x, i) => { const S = M[i] || {}, e = Ex[S.exam] || {}; return { ...x, start: S.start || 0, ended: S.ended || 0, test: !!S.test, arch: S.arch || 0, del: S.del || 0, level: x.level || e.level || '', hsk: x.hsk || (S.hsk || {}).level || '', exam: S.exam }; });
+}
 const G = {                                                                       // GET công khai: không có nội dung đề, đáp án hay dữ liệu học viên
   async key() { const k = await dropKey(); return { pub: k.x, kid: kidOf(k.x) }; },
   async sync() {
@@ -300,7 +310,7 @@ const T = {
   async home() {
     await syncDrop();
     const [e, s, r, au] = await R(['HGETALL', 'as:exams'], ['HGETALL', 'as:sessions'], ['GET', 'as:roster'], ['HGETALL', 'as:au']), A = HJ(au);
-    return { exams: Object.values(HJ(e)).map(x => ({ ...x, audio: (x.lis || []).filter(k => good(A[k])).length, pend: (x.lis || []).filter(k => pendOf(A, k)).length, lis: (x.lis || []).length })), tts: !!process.env.GEMINI_API_KEY, sessions: Object.values(HJ(s)).sort((a, b) => b.created - a.created), roster: J(r) || [] };
+    return { exams: Object.values(HJ(e)).map(x => ({ ...x, audio: (x.lis || []).filter(k => good(A[k])).length, pend: (x.lis || []).filter(k => pendOf(A, k)).length, lis: (x.lis || []).length })), tts: !!process.env.GEMINI_API_KEY, sessions: await sesList(HJ(s), HJ(e)), roster: J(r) || [] };
   },
   async import(b) {
     syncPy(checkExam(b.exam), true); const [old] = await R(['GET', 'as:exam:' + b.exam.id]);
@@ -401,8 +411,8 @@ const T = {
     if (!ps.length) throw new E(400, 'Chưa chọn học viên.');
     const id = rnd(6); let room; for (let i = 0; i < 9 && !room; i++) { const c = code(); if ((await R(['SET', 'as:room:' + c, id, 'NX', 'EX', 172800]))[0]) room = c; }
     if (!room) throw new E(500, 'Không tạo được mã phòng, cô thử lại.');
-    const S = { id, room, title: String(b.title || ex.title).slice(0, 120), exam: ex.id, ver: ex.ver, form: ex.form, range: ex.range, hsk: ex.hsk, machine: !!miss, cls: [...new Set(ps.map(p => p.cls))].join(', '), listen, mins: keep.map((k, i) => num((b.mins || [])[k] || orig[k].min, 1, 240)), kinds: ex.sections.map(s => s.kind), names: ex.sections.map(s => s.name), created: Date.now(), start: 0, ended: 0 };
-    const cmds = [['SET', K(id, 'meta'), JSON.stringify(S)], ['SET', K(id, 'exam'), JSON.stringify(ex)], ['HSET', 'as:sessions', id, JSON.stringify({ id, title: S.title, cls: S.cls, created: S.created, n: ps.length })]];
+    const S = { id, room, title: String(b.title || ex.title).slice(0, 120), exam: ex.id, ver: ex.ver, form: ex.form, range: ex.range, hsk: ex.hsk, machine: !!miss, cls: [...new Set(ps.map(p => p.cls))].join(', '), listen, mins: keep.map((k, i) => num((b.mins || [])[k] || orig[k].min, 1, 240)), kinds: ex.sections.map(s => s.kind), names: ex.sections.map(s => s.name), created: Date.now(), start: 0, ended: 0, test: !!b.test, ...(b.lt ? { lt: ltSan(b.lt) } : {}) };
+    const cmds = [['SET', K(id, 'meta'), JSON.stringify(S)], ['SET', K(id, 'exam'), JSON.stringify(ex)], ['HSET', 'as:sessions', id, JSON.stringify({ id, title: S.title, cls: S.cls, created: S.created, n: ps.length, test: S.test, exam: ex.id, level: ex.level || '', hsk: (ex.hsk || {}).level })]];
     for (const p of ps) { const pid = pidOf(p.name, p.cls), key = rnd(12); cmds.push(['HSET', K(id, 'p'), pid, JSON.stringify({ pid, name: p.name, cls: p.cls, key, mode: 'live' })], ['SET', 'as:k:' + key, id + '|' + pid]); }
     await R(...cmds); await T._log(id, 'Tạo kỳ thi, ' + ps.length + ' học viên'); return { id };
   },
@@ -415,12 +425,11 @@ const T = {
     P.forEach((p, i) => {
       const h = H(ar[i * 2]), att = { start: +h.start || 0, sub: +h.sub || 0, adv: {} }; for (const k in h) if (/^adv\d+$/.test(k)) att.adv[k.slice(3)] = +h[k];
       p.claimed = !!C[p.pid]; const c = clock(S, p, att, now), row = { ...p, clock: c, seen: +h.seen || 0, ready: !!h.ready, ev: +h.ev || 0, late: h.late ? Object.keys(J(h.late)).length : 0, n: b.full ? 0 : ar[i * 2 + 1].length, g: G[p.pid] || {} };
-      if (b.full) { const an = HJ(ar[i * 2 + 1]); row.n = Object.keys(an).length; row.res = c.phase === 'done' && row.n ? score(ex, an, G[p.pid]) : null; row.used = c.end ? c.end - (p.mode === 'live' ? S.start : att.start) : 0; }
+      if (b.full) { const an = HJ(ar[i * 2 + 1]); row.n = Object.keys(an).length; row.res = c.phase === 'done' && row.n ? score(ex, an, G[p.pid]) : null; row.st = rowSt(ex, row); row.need = row.res ? needOf(ex, row.res, row.g) : []; row.used = c.end ? c.end - (p.mode === 'live' ? S.start : att.start) : 0; }
       rows.push(row);
     });
     return { S, now, rows, log: lg.map(J), total: ex ? qsOf(ex).length : undefined };
   },
-  async listening(b) { const S = await loadS(b.sid), ex = await loadExam(S), k = await audIds(ex); return { machine: S.machine !== false, secs: ex.sections.map((s, i) => ({ i, name: s.name, kind: s.kind, qs: s.kind === 'listen' ? s.groups.flatMap(g => g.qs.map(q => ({ id: q.id, title: g.title, tr: q.tr, aud: k.includes(q.id) }))) : [] })), exam: S.exam }; },
   async control(b) {
     const S = await loadS(b.sid), now = Date.now(), i = Number(b.i) || 0; let m;
     if (b.do === 'start') { if (S.start) return { ok: true }; S.start = now; m = 'Bắt đầu thi'; }
@@ -477,6 +486,7 @@ const T = {
     if (g.marks) { o.marks = {}; for (const k in g.marks) if (by[k] && g.marks[k] !== '' && g.marks[k] != null) o.marks[k] = num(g.marks[k], 0, by[k].pts); }
     if (g.speak) o.speak = { set: String(g.speak.set || ''), s: [25, 20, 20, 20, 15].map((m, i) => (g.speak.s || [])[i] === '' || (g.speak.s || [])[i] == null ? null : num(g.speak.s[i], 0, m)), err: (g.speak.err || []).slice(0, 4).map(x => String(x).slice(0, 600)) };
     for (const k of ['level', 'comment', 'strong', 'weak', 'next', 'place']) if (typeof g[k] === 'string') o[k] = g[k].slice(0, 1500);
+    if (o.pub) o.upd = Date.now();                                             // sửa sau khi công bố: học viên thấy thông báo kết quả đã cập nhật
     await R(['HSET', K(S.id, 'g'), p.pid, JSON.stringify(o)]); return { ok: true };
   },
   async publish(b) {
@@ -484,9 +494,9 @@ const T = {
     if (b.on) {
       p.claimed = !!cl; if (clock(S, p, await loadAtt(S.id, p.pid), Date.now()).phase !== 'done') throw new E(409, 'Học viên chưa nộp bài.');
       if (!Object.keys(an).length) throw new E(409, 'Bài không có câu trả lời nào. Có thể do lỗi kỹ thuật, cô kiểm tra trước; hệ thống không tự chấm 0.');
-      const r = score(ex, an, o), miss = []; if (r.pending) miss.push(r.pending + ' câu chờ chấm'); if (r.speak == null) miss.push('chưa có điểm nói'); if (!o.level) miss.push('chưa xác nhận trình độ');
+      const r = score(ex, an, o), miss = needOf(ex, r, o);
       if (miss.length && !b.partial) throw new E(409, 'Chưa đủ: ' + miss.join(', ') + '.', { partial: true });
-      o.pub = miss.length ? 'partial' : 'full'; o.pubAt = Date.now();
+      if (o.pub) o.upd = Date.now(); else o.pubAt = Date.now(); o.pub = miss.length ? 'partial' : 'full';
     } else delete o.pub;
     await R(['HSET', K(S.id, 'g'), p.pid, JSON.stringify(o)]); await T._log(S.id, (b.on ? 'Công bố kết quả: ' : 'Thu hồi kết quả: ') + p.name); return { ok: true, pub: o.pub || null };
   },
@@ -501,7 +511,7 @@ const T = {
 async function me(k) {
   if (!/^[0-9a-f]{24}$/.test(k || '')) throw new E(401, 'Link không hợp lệ.');
   const [v] = await R(['GET', 'as:k:' + k]); if (!v) throw new E(401, 'Phiên này đã được chuyển sang thiết bị khác hoặc không còn hiệu lực.');
-  const [sid, pid] = v.split('|'), S = await loadS(sid), [pv, cl] = await R(['HGET', K(sid, 'p'), pid], ['HGET', K(sid, 'claim'), pid]), p = J(pv); p.claimed = !!cl;
+  const [sid, pid] = v.split('|'), S = await loadS(sid); if (S.del) throw new E(410, 'Kỳ thi này đã được giáo viên xoá.'); const [pv, cl] = await R(['HGET', K(sid, 'p'), pid], ['HGET', K(sid, 'claim'), pid]), p = J(pv); p.claimed = !!cl;
   return { S, p, att: await loadAtt(sid, pid) };
 }
 const U = {
@@ -525,6 +535,7 @@ const U = {
     if (p.mode === 'live' && c.phase === 'wait' && S.ended) out.absent = true;
     if (c.phase === 'run' && b.have !== c.i) { const ex = await loadExam(S); out.paper = await paper(ex, c.i); const [a, ph] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HKEYS', K(S.id, 'ph:' + p.pid)]); out.ans = HJ(a); out.photos = ph; }
     if (c.phase === 'done') { const [g] = await R(['HGET', K(S.id, 'g'), p.pid]); out.pub = (J(g) || {}).pub || null; }
+    if (p.mode === 'live' && S.listen === 'class' && S.kinds[c.i] === 'listen' && (c.phase === 'run' || c.phase === 'paused')) { const [v] = await R(['GET', K(S.id, 'lq')]), q = J(v); if (q && q.i === c.i) out.lq = { no: q.no, of: q.of, ph: q.ph, left: q.left ? Math.max(0, q.left - (now - q.at)) : 0 }; }
     return out;
   },
   async begin(b) {
@@ -561,13 +572,132 @@ const U = {
   },
   async result(b) {
     const { S, p, att } = await me(b.k), [a, gv] = await R(['HGETALL', K(S.id, 'a:' + p.pid)], ['HGET', K(S.id, 'g'), p.pid]), g = J(gv) || {}; if (!g.pub) throw new E(403, 'Cô chưa công bố kết quả.');
-    return report(S, p, await loadExam(S), HJ(a), g, att);
+    return report(S, p, await loadExam(S), HJ(a), g, att, S.show);
   }
 };
-function report(S, p, ex, an, g, att) {
-  const r = score(ex, an, g); return { title: S.title, name: p.name, cls: p.cls, code: p.pid, date: (p.mode === 'live' ? S.start : att.start) || S.created, range: S.range, mode: p.mode, hsk: S.hsk, bench: r.bench, mastery: r.mastery, pending: r.pending, speak: r.speak, sk: r.sk, sp: speakPart(g), les: r.les, gram: r.gram, pub: g.pub, level: g.level, comment: g.comment, strong: g.strong, weak: g.weak, next: g.next, place: g.place, err: (g.speak || {}).err };
+function report(S, p, ex, an, g, att, show) {
+  const r = score(ex, an, g); return { cnt: tally(ex, r), wrong: show ? wrongOf(ex, an, r) : undefined, show: !!show, upd: g.upd || 0, title: S.title, name: p.name, cls: p.cls, code: p.pid, date: (p.mode === 'live' ? S.start : att.start) || S.created, range: S.range, mode: p.mode, hsk: S.hsk, bench: r.bench, mastery: r.mastery, pending: r.pending, speak: r.speak, sk: r.sk, sp: speakPart(g), les: r.les, gram: r.gram, pub: g.pub, level: g.level, comment: g.comment, strong: g.strong, weak: g.weak, next: g.next, place: g.place, err: (g.speak || {}).err };
 }
-T.report = async b => { const w = await T.work(b); return report(w.S, w.p, w.exam, w.ans, w.g, await loadAtt(b.sid, b.pid)); };
+T.report = async b => { const w = await T.work(b); return report(w.S, w.p, w.exam, w.ans, w.g, await loadAtt(b.sid, b.pid), w.S.show); };
+
+/* ---------- kết quả: trạng thái chấm, số câu đúng sai, câu sai kèm giải thích ---------- */
+function needOf(ex, r, g) { const m = []; if (r.pending) m.push(r.pending + ' câu chờ chấm'); if (ex.speaking && r.speak == null) m.push('chưa có điểm nói'); if (!(g || {}).level) m.push('chưa xác nhận trình độ'); return m; }
+// wait: chưa làm · run: đang làm · empty: nộp trống · todo: chưa chấm · grading: đang chấm · ready: đã chấm, chờ công bố · pub: đã công bố
+function rowSt(ex, r) {
+  const c = r.clock; if (c.phase !== 'done') return c.phase === 'wait' ? 'wait' : 'run'; if (!r.n) return 'empty'; const g = r.g || {}; if (g.pub) return 'pub';
+  if (r.res && !needOf(ex, r.res, g).length) return 'ready'; return (g.marks && Object.keys(g.marks).length) || g.speak || g.level || g.comment ? 'grading' : 'todo';
+}
+function tally(ex, r) { const o = { ok: 0, wrong: 0, blank: 0, wait: 0, total: 0 }; for (const { q } of qsOf(ex)) { const it = r.items[q.id]; o.total++; if (it.st === 'review') o.wait++; else if (it.st === 'blank') o.blank++; else if (it.got >= q.pts) o.ok++; else o.wrong++; } o.acc = o.total ? Math.round(o.ok / o.total * 100) : 0; return o; }
+const unpy = t => plain(String(t || ''));
+const optT = (q, g, i) => { const o = (q.o || g.bank || [])[i]; return o == null ? '' : 'ABCDEFGH'[i] + (o.t ? '. ' + unpy(o.t) : ' (hình)'); };
+function wrongOf(ex, an, r) {
+  const out = []; ex.sections.forEach(s => { let n = 0; s.groups.forEach(g => g.qs.forEach(q => { n++; const it = r.items[q.id], a = an[q.id]; if (!it || it.st === 'review' || it.got >= q.pts) return;
+    const ans = a == null || a === '' ? '' : q.t === 'mc' ? optT(q, g, +a) : q.t === 'order' ? (Array.isArray(a) ? a.map(k => q.w[k]).join('') : '') : String(a);
+    out.push({ sec: s.name, no: n, q: unpy(q.r) || q.p || '', tr: s.kind === 'listen' && q.tr ? q.tr.map(t => t[1]).join(' ') : undefined, ans, key: q.t === 'mc' ? optT(q, g, q.a) : unpy((q.ok || [q.model])[0]), ex: q.ex || '' }); })); });
+  return out;
+}
+
+/* ---------- phát nghe tự động trên lớp ----------
+   Máy cô phát toàn bộ: lời mở đầu, số câu, mỗi câu N lần, thời gian trả lời, chuyển câu, chuyển phần, lời kết thúc.
+   Thời gian mặc định (giây) theo đề cuối khoá 16–22, cô chỉnh trước khi bắt đầu; 1,2 giây trước 问 nằm sẵn trong audio câu hỏi. */
+const LT0 = { num: 0.5, rep: 1, ans: 8, sec: 4, part: 1, plays: 2 };
+const ltSan = x => { x = x || {}; const o = {}, r = { num: [0, 5], rep: [0, 10], ans: [0, 60], sec: [0, 20], part: [0, 10], plays: [1, 3] }; for (const k in r) if (x[k] != null && x[k] !== '') o[k] = Math.round(num(x[k], r[k][0], r[k][1]) * 10) / 10; if (o.plays) o.plays = Math.round(o.plays); return o; };
+const ltOf = S => ({ ...LT0, ...(S.lt || {}) });
+const ANN = require('./_ann.js'), SITE = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'miaochinese-site.vercel.app');
+Object.assign(T, {
+  async listening(b) {
+    const S = await loadS(b.sid), ex = await loadExam(S), k = await audIds(ex), lt = ltOf(S), L = ex.sections.map((s, i) => i).filter(i => ex.sections[i].kind === 'listen'), [lq] = await R(['GET', K(S.id, 'lq')]);
+    const secs = ex.sections.map((s, i) => ({ i, name: s.name, kind: s.kind, qs: s.kind === 'listen' ? s.groups.flatMap(g => g.qs.map(q => ({ id: q.id, title: g.title, tr: q.tr, aud: k.includes(q.id) }))) : [], ...(s.kind === 'listen' ? { steps: ANN.steps(s, { first: L[0] === i, last: L[L.length - 1] === i, plays: lt.plays }) } : {}) }));
+    return { machine: S.machine !== false, secs, exam: S.exam, lt, def: LT0, lq: J(lq), ann: await ANN.lookup(R, secs.flatMap(x => (x.steps || []).map(s => s.t))) };
+  },
+  async lt(b) { const S = await loadS(b.sid); S.lt = b.reset ? {} : { ...(S.lt || {}), ...ltSan(b.lt) }; await saveS(S); await T._log(S.id, 'Cài đặt phát nghe: ' + JSON.stringify(ltOf(S))); return { lt: ltOf(S) }; },
+  // máy cô báo vị trí đang phát để màn hình học viên hiện số câu và đồng hồ trả lời
+  async lq(b) { const S = await loadS(b.sid); if (b.off) { await R(['DEL', K(S.id, 'lq')]); return { ok: true }; } const v = { i: num(b.i, 0, 99), no: num(b.no || 0, 0, 999), of: num(b.of || 0, 0, 999), ph: String(b.ph || '').slice(0, 10), left: Math.round(num(b.left || 0, 0, 600000)), at: Date.now() }; await R(['SET', K(S.id, 'lq'), JSON.stringify(v), 'EX', 86400]); return { ok: true }; },
+  async anns() { return { items: Object.entries(await ANN.lookup(R, ANN.all())).map(([t, x]) => ({ t, ...x })) }; },
+
+  /* ---------- công bố hàng loạt: tài khoản MIAOCHINESE, email hoặc cả hai ---------- */
+  async pubMany(b) {
+    const S = await loadS(b.sid), ex = await loadExam(S), d = await T.session({ sid: S.id, full: 1 }), want = b.all ? null : new Set(b.pids || []), ok = [], skip = [], now = Date.now(), cmds = [];
+    if (b.show != null && !!b.show !== !!S.show) { S.show = !!b.show; await saveS(S); await T._log(S.id, S.show ? 'Cho học viên xem đáp án và giải thích câu sai' : 'Không cho học viên xem đáp án'); }
+    const why = r => ({ wait: 'chưa làm bài', run: 'đang làm bài', empty: 'bài trống, cô kiểm tra trước (không tự chấm 0)', todo: 'chưa chấm (' + r.need.join(', ') + ')', grading: 'chưa đủ: ' + r.need.join(', ') }[r.st]);
+    for (const r of d.rows) {
+      if (want && !want.has(r.pid)) continue;
+      if (r.st === 'pub') { if (want) { const g = { ...r.g, upd: now }; cmds.push(['HSET', K(S.id, 'g'), r.pid, JSON.stringify(g)]); ok.push({ pid: r.pid, name: r.name, again: 1 }); } continue; }
+      if (r.st !== 'ready') { if (want || !['wait'].includes(r.st)) skip.push({ pid: r.pid, name: r.name, why: why(r) }); continue; }
+      cmds.push(['HSET', K(S.id, 'g'), r.pid, JSON.stringify({ ...r.g, pub: 'full', pubAt: now })]); ok.push({ pid: r.pid, name: r.name });
+    }
+    if (cmds.length) { await R(...cmds); await T._log(S.id, 'Công bố ' + ok.length + ' kết quả' + (b.via && b.via !== 'acc' ? ' (kèm email)' : '')); }
+    const mail = ok.length && (b.via === 'mail' || b.via === 'both') ? await T._mail(S, ok.map(x => x.pid), b.tk) : null;
+    return { ok, skip, mail };
+  },
+  async mails(b) {                                                                  // email học viên / phụ huynh, lưu để dùng lại
+    const ok = e => !e || /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(e);
+    if (b.set) { const c = []; for (const x of b.set.slice(0, 300)) { const st = String(x.st || '').trim().toLowerCase(), par = String(x.par || '').trim().toLowerCase(); if (!ok(st) || !ok(par)) throw new E(400, 'Email chưa đúng: ' + (ok(st) ? par : st)); c.push(st || par ? ['HSET', 'as:mail', String(x.pid), JSON.stringify({ st, par })] : ['HDEL', 'as:mail', String(x.pid)]); } if (c.length) await R(...c); }
+    const [m] = await R(['HGETALL', 'as:mail']), M = HJ(m), out = {}; let lg = {}; if (b.sid) lg = HJ((await R(['HGETALL', K(b.sid, 'mail')]))[0]);
+    for (const pid of b.pids || Object.keys(M)) out[pid] = { ...(M[pid] || { st: '', par: '' }), log: lg[pid] || null }; return { mails: out };
+  },
+  async mailRetry(b) { const S = await loadS(b.sid), [lg, gf] = await R(['HGETALL', K(S.id, 'mail')], ['HGETALL', K(S.id, 'g')]), L = HJ(lg), G = HJ(gf), pids = (b.pids || Object.keys(L).filter(p => L[p] && !L[p].ok)).filter(p => (G[p] || {}).pub); if (!pids.length) throw new E(409, 'Không có email lỗi cần gửi lại.'); return { mail: await T._mail(S, pids, b.tk, L) }; },
+  async _mail(S, pids, tk, only) {                                                  // only: nhật ký lần trước, khi gửi lại chỉ gửi các địa chỉ bị lỗi
+    const [tv, mv, pf, gf] = await R(['GET', 'as:tk:' + tk], ['HGETALL', 'as:mail'], ['HGETALL', K(S.id, 'p')], ['HGETALL', K(S.id, 'g')]), pin = unsealPin(tv), M = HJ(mv), P = HJ(pf), G = HJ(gf), ex = await loadExam(S), sent = [], fail = [], log = [];
+    for (const pid of pids) {
+      const p = P[pid], g = G[pid] || {}, all = [...new Set([(M[pid] || {}).st, (M[pid] || {}).par].filter(Boolean))], prev = only && only[pid], done0 = prev && prev.sent ? prev.sent.filter(a => all.includes(a)) : [], to = all.filter(a => !done0.includes(a)); if (!p) continue; const bad = [];
+      let err = !all.length ? 'chưa có email' : !to.length ? null : !pin ? 'cô đăng xuất rồi đăng nhập lại để bật gửi email' : !g.pub ? 'chưa công bố' : null;
+      if (!err) {
+        const [a] = await R(['HGETALL', K(S.id, 'a:' + pid)]), r = report(S, p, ex, HJ(a), g, await loadAtt(S.id, pid)), e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const html = `<div style="font-family:'Times New Roman',serif;font-size:16px;color:#222"><p><b>MIAOCHINESE</b> · ${g.upd ? 'Kết quả đã được cập nhật' : 'Kết quả kiểm tra'}</p><p>Học viên: <b>${e(p.name)}</b> · Lớp ${e(p.cls)}<br>${e(S.title)}</p><p>HSK Benchmark: <b>${r.bench ? r.bench.total + '/' + r.bench.max : '—'}</b>${r.bench ? ' (Nghe ' + r.bench.nghe + ', Đọc ' + r.bench.doc + ')' : ''}<br>MIAO Mastery: <b>${r.mastery == null ? '—' : r.mastery + '/100'}</b><br>Speaking: <b>${r.speak == null ? 'chờ thi nói' : r.speak + '/100'}</b><br>Đúng ${r.cnt.ok}/${r.cnt.total} câu (${r.cnt.acc}%)</p>${g.level ? `<p>Trình độ tham chiếu: ${e(g.level)}</p>` : ''}${g.comment ? `<p>Nhận xét: ${e(g.comment)}</p>` : ''}${g.weak ? `<p>Cần cải thiện: ${e(g.weak)}</p>` : ''}<p><a href="${SITE}/assessment/?k=${p.key}">Xem báo cáo đầy đủ</a> (link riêng của học viên, vui lòng không chia sẻ).</p><p style="color:#666;font-size:13px">Kết quả đánh giá nội bộ của MIAOCHINESE, tham chiếu khung HSK 3.0, không thay thế chứng chỉ HSK chính thức.</p></div>`;
+        for (const a of to) { let e2 = null; try { const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'mail', pin, to: a, subject: 'MIAOCHINESE · ' + (g.upd ? 'Cập nhật kết quả: ' : 'Kết quả: ') + S.title + ' · ' + p.name, html }), redirect: 'follow', signal: AbortSignal.timeout(20000) }), t = await res.text(), j = J(t);
+            if (!j) e2 = /denied/.test(t) ? 'Apps Script chưa có chức năng gửi email: cô cập nhật mã Apps Script theo hướng dẫn' : 'Apps Script không trả lời đúng'; else if (!j.ok) e2 = String(j.error || 'gửi không được').slice(0, 200);
+          } catch (x) { e2 = 'không kết nối được Google, thử lại sau'; } if (e2) { bad.push(a); err = a + ': ' + e2; } else done0.push(a); }
+      } else bad.push(...to);
+      const rec = { at: Date.now(), to: all, sent: done0, bad, ok: !err, err: err || undefined }; log.push(['HSET', K(S.id, 'mail'), pid, JSON.stringify(rec)]); (err ? fail : sent).push({ pid, name: p.name, to: err ? bad : done0, err: err || undefined });
+    }
+    if (log.length) await R(...log); if (sent.length || fail.length) await T._log(S.id, 'Email kết quả: gửi được ' + sent.length + ', lỗi ' + fail.length); return { sent, fail };
+  },
+
+  /* ---------- quản lý kỳ thi: lưu trữ, thùng rác, sửa, nhân bản ---------- */
+  async sstat(b) {                                                                  // số liệu từng kỳ thi cho bộ lọc
+    const out = {}; for (const sid of (b.ids || []).slice(0, 60)) { try { const S = await loadS(sid), ex = await loadExam(S), d = await T.session({ sid, full: 1 }), c = { n: 0, sub: 0, wait: 0, run: 0, empty: 0, todo: 0, grading: 0, ready: 0, pub: 0 }; for (const r of d.rows) { c.n++; c[r.st]++; if (r.clock.phase === 'done') c.sub++; } out[sid] = c; void ex; } catch (e) { out[sid] = null; } } return { stat: out };
+  },
+  async sman(b) {
+    const ids = (b.ids || []).slice(0, 100), todo = b.do, done = [], refuse = [], now = Date.now(); if (!['arch', 'unarch', 'del', 'restore', 'test', 'untest'].includes(todo)) throw new E(400, 'Lệnh không hợp lệ.');
+    for (const sid of ids) {
+      let S; try { S = await loadS(sid); } catch (e) { continue; }
+      if (todo === 'del') { const d = await T.session({ sid }), run = d.rows.filter(r => r.clock.phase === 'run' || r.clock.phase === 'paused'); if ((S.start && !S.ended) || run.length) { refuse.push({ id: sid, title: S.title, why: 'đang diễn ra' + (run.length ? ' (' + run.length + ' học viên đang làm bài)' : '') + ', cô kết thúc kỳ thi trước' }); continue; } S.del = now; }
+      else if (todo === 'restore') delete S.del; else if (todo === 'arch') S.arch = now; else if (todo === 'unarch') delete S.arch; else S.test = todo === 'test';
+      const [ev] = await R(['HGET', 'as:sessions', sid]), e = { ...(J(ev) || { id: sid, title: S.title, cls: S.cls, created: S.created }), arch: S.arch || 0, del: S.del || 0, test: !!S.test };
+      await saveS(S); await R(['HSET', 'as:sessions', sid, JSON.stringify(e)]); await T._log(sid, { arch: 'Lưu trữ kỳ thi', unarch: 'Bỏ lưu trữ', del: 'Chuyển vào thùng rác (dữ liệu vẫn giữ)', restore: 'Khôi phục từ thùng rác', test: 'Đánh dấu kỳ thi thử', untest: 'Bỏ đánh dấu kỳ thi thử' }[todo]); done.push(sid);
+    }
+    return { done, refuse };
+  },
+  async sedit(b) {
+    const S = await loadS(b.sid), [ev] = await R(['HGET', 'as:sessions', S.id]), e = J(ev) || {};
+    if (b.title != null) { const t = String(b.title).trim().slice(0, 120); if (!t) throw new E(400, 'Tên kỳ thi trống.'); S.title = e.title = t; }
+    if (b.test != null) S.test = e.test = !!b.test;
+    if (b.mins) { if (S.start) throw new E(409, 'Kỳ thi đã bắt đầu, không đổi thời lượng được. Cô dùng Gia hạn trong phòng thi.'); S.mins = S.mins.map((m, i) => num(b.mins[i] || m, 1, 240)); }
+    await saveS(S); await R(['HSET', 'as:sessions', S.id, JSON.stringify(e)]); await T._log(S.id, 'Sửa thông tin kỳ thi'); return { ok: true };
+  },
+  async sdup(b) { const S = await loadS(b.sid), [pf] = await R(['HGETALL', K(S.id, 'p')]); return { exam: S.exam, title: S.title.replace(/( \(bản sao\))*$/, '') + ' (bản sao)', listen: S.listen, mins: S.mins, test: !!S.test, lt: S.lt || null, pids: Object.keys(H(pf)) }; }
+});
+
+/* ---------- tài khoản MIAOCHINESE của học viên: xem mọi kết quả đã công bố, không cần mã kỳ thi ---------- */
+async function mtok(k) { if (!/^[0-9a-f]{32}$/.test(k || '')) throw new E(401, 'Em đăng nhập lại nhé.'); const [v] = await R(['GET', 'as:mt:' + k]); if (!v) throw new E(401, 'Em đăng nhập lại nhé.'); return J(v); }
+Object.assign(U, {
+  async mlogin(b) {
+    const j = await (await fetch(SCRIPT_URL + '?' + new URLSearchParams({ action: 'login', student: String(b.s || ''), cls: String(b.c || '') }))).json().catch(() => null); if (!j) throw new E(502, 'Chưa kết nối được danh sách lớp, em thử lại.'); if (!j.ok) throw new E(403, j.error || 'Không thấy tên này.');
+    const k = rnd(16); await R(['SET', 'as:mt:' + k, JSON.stringify({ s: j.student, c: j.cls, pid: pidOf(j.student, j.cls) }), 'EX', 43200]); return { k, s: j.student, c: j.cls };
+  },
+  async mine(b) {
+    const m = await mtok(b.k), [sv] = await R(['HGETALL', 'as:sessions']), L = Object.values(HJ(sv)).filter(x => x && !x.del); if (!L.length) return { list: [], s: m.s, c: m.c };
+    const r = await R(...L.flatMap(x => [['HGET', K(x.id, 'p'), m.pid], ['HGET', K(x.id, 'g'), m.pid], ['HGET', K(x.id, 'seen'), m.pid]]));
+    const list = L.map((x, i) => ({ x, p: J(r[i * 3]), g: J(r[i * 3 + 1]) || {}, seen: +r[i * 3 + 2] || 0 })).filter(o => o.p && o.g.pub).map(o => ({ sid: o.x.id, title: o.x.title, date: o.x.created, pub: o.g.pub, at: o.g.pubAt || 0, upd: o.g.upd || 0, fresh: o.seen < Math.max(o.g.pubAt || 0, o.g.upd || 0) })).sort((a, b) => b.date - a.date);
+    return { list, s: m.s, c: m.c };
+  },
+  async mrep(b) {
+    const m = await mtok(b.k), S = await loadS(String(b.sid || '')); if (S.del) throw new E(404, 'Không có kết quả này.'); const [pv, gv, a] = await R(['HGET', K(S.id, 'p'), m.pid], ['HGET', K(S.id, 'g'), m.pid], ['HGETALL', K(S.id, 'a:' + m.pid)]), p = J(pv), g = J(gv) || {};
+    if (!p || !g.pub) throw new E(404, 'Cô chưa công bố kết quả này.'); await R(['HSET', K(S.id, 'seen'), m.pid, Date.now()]); return report(S, p, await loadExam(S), HJ(a), g, await loadAtt(S.id, m.pid), S.show);
+  }
+});
+
 
 module.exports = async (req, res) => {
   const send = (s, o) => { res.statusCode = s; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };

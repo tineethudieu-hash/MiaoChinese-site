@@ -1,12 +1,13 @@
 // MIAO AUDIO MANAGER + MIAO TEXT LAB. Khoá Redis "tl:" (tách hẳn kho đề thi "as:"). Học viên chỉ nhận bài đã công bố và audio đã duyệt; không gọi AI khi học viên nghe.
 const { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample } = require('./assess.js').lib, V = require('./_voice.js'), DATA = require('../textlab/lessons.json');
-const TU = require('./_tune.js'), FL = require('./_float.js'), { site, key: vkey } = require('./_site.js'), CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22];
+const TU = require('./_tune.js'), FL = require('./_float.js'), ANN = require('./_ann.js'), { site, key: vkey } = require('./_site.js'), CH = 700000, MAXUP = 4000000, ACTS = ['listen', 'shadow', 'role', 'dict1', 'dict2', 'dict3', 'read', 'retell'], PILOT = [16, 22];
 const GATE = 'final-16-22-A', GRANT_USD = 800000;                                // GATE: audio bài học chỉ chạy sau khi cô duyệt đủ audio đề này. GRANT_USD: mức tiền tối đa (micro-USD) cho 1.285 audio bài học cô đã đồng ý ngày 08/12/2026, khoảng 21.600 đồng
 async function lessons() {                                                        // dữ liệu Text Lab + bài khóa cô tự nhập + mọi từ, câu mà trang bài học cần đọc (tự rà lessons/bai*.html)
   const [t, fo] = await R(['HGETALL', 'tl:text'], ['HGETALL', 'fl:o']), L = JSON.parse(JSON.stringify(DATA)), at = (b, x) => L[b] = L[b] || { level: b <= 15 ? 1 : b <= 30 ? 2 : 3, title: 'Bài ' + b, words: [], ex: [], texts: [], ...x };
   for (const x of Object.values(HJ(t))) at(x.b).texts.push(x);
   const have = new Set(), S = site(); for (const b in L) { [...L[b].words, ...L[b].ex].forEach(x => have.add(vkey(x.t))); L[b].texts.forEach(x => x.lines.forEach(n => have.add(vkey(n.t)))); }
   for (const b in S) { const l = at(+b, { title: S[b].title }); l.site = S[b].items.filter(x => { const k = vkey(x.t); return have.has(k) ? false : have.add(k); }); }
+  if (process.env.AU_ANN !== '0') at(0, { level: 0, title: 'Lời dẫn phần nghe đề thi (dùng chung)', site: ANN.all().map(t => ({ type: 'x', t })) });             // số câu 第N题 và lời mở đầu, kết thúc phần nghe
   for (const q of FL.extra(HJ(fo))) { const k = vkey(q.s), l = at(q.b); if (!have.has(k)) { have.add(k); (l.site = l.site || []).push({ type: 'e', t: q.s }); } }                  // câu MIAO FLOAT cô đã duyệt
   return L;
 }
@@ -62,7 +63,7 @@ async function plan() {
   let grp = {}; const own = rep.set.paid && !rep.set.once, gr = rep.set.paid && rep.set.once && (+ls || 0) < GRANT_USD, flush = k => { const L = grp[k]; delete grp[k]; if (!L) return; const { p, lane } = L[0], e = L.reduce((s, x) => ({ sec: s.sec + x.e.sec, usd: s.usd + x.e.usd }), { sec: 0, usd: 0 }); Q.push({ p, n: L.length, e, lane, lab: 1, gr: lane === 'paid' && !own, b: L[0].i.b, go: async ms => L.length === 1 ? (await make(L[0].i, O[L[0].i.id], ms, lane), 1) : makeBatch(L.map(x => x.i), ms, lane) }); };
   for (const i of items(Ls)) {
     const l = Ls[i.b], x = A[i.id] || {}, c = conf(i, O[i.id]), s = status(i, x, O[i.id]), gk = 'b' + i.b, t = +tr[tryKey(i, c)] || 0, G1 = G[gk] = G[gk] || g('Bài ' + i.b, { b: i.b, level: l.level, title: l.title, usd: +LC[i.b] || 0 }); put(G1, !!x.new && x.new.t === i.t, !!x.cur && x.cur.t === i.t, s === 'none' && F[i.id]);
-    if (s === 'ok' || s === 'pending') continue; if (t >= 2) { G1.hold++; continue; } if (!PILOT.includes(i.b) && !rep.set.expand) continue;
+    if (s === 'ok' || s === 'pending') continue; if (t >= 2) { G1.hold++; continue; } if (i.b === 0) { Q.push({ p: 0.2, n: 1, e: AU.est([[i.w, i.t]], c.style), lane: 'paid', b: 0, go: async ms => (await make(i, O[i.id], ms, 'paid'), 1) }); continue; }   // lời dẫn đề thi: ưu tiên như audio đề thi if (!PILOT.includes(i.b) && !rep.set.expand) continue;
     const lane = own || gr ? 'paid' : 'free', j = { i, lane, p: rank(i.b) + (t ? 0.5 : 0), e: AU.est([[i.w, i.t]], c.style) }, solo = t || SO[i.id] || (lane === 'paid' && i.type !== 'w' && inner(i.t)) || c.cs || c.voice !== V.VOICE[i.w] || !BATCH[i.type] || +ns >= 3 || process.env.AU_BATCH === '0', k = solo ? i.id : [i.b, i.type, i.w, lane, i.type !== 'w' && inner(i.t)].join(); (grp[k] = grp[k] || []).push(j); if (solo || grp[k].length >= BATCH[i.type]) flush(k);
   }
   Object.keys(grp).forEach(flush); return { jobs: Q.sort((x, y) => x.p - y.p || (x.b || 0) - (y.b || 0)), G, rep, gate: ex.some(x => x.ex === GATE && !x.ok) };
