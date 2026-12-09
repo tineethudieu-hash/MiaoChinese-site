@@ -375,10 +375,8 @@ footer{max-width:1180px; margin:0 auto; padding:0 20px 36px; text-align:center; 
   <a class="logo-link" href="/" aria-label="MiaoChinese – Học vui, nhớ lâu"><img src="/assets/brand/miao-wordmark.png" alt="MiaoChinese – Học vui · Nhớ lâu"></a>
   <div class="spacer"></div>
   <a class="mc-nav-install" href="/cai-dat.html" aria-label="Cài đặt ứng dụng MiaoChinese">📲<span class="lbl">Cài đặt ứng dụng</span></a>
-  <label class="teacher-toggle">
-    <input type="checkbox" id="teacherMode" onchange="onTeacherToggle()">
-    👩‍🏫 Giáo viên · Báo cáo
-  </label>
+  <a class="teacher-toggle" href="/teacher/" id="hubLink" style="text-decoration:none">👩‍🏫 Giáo viên<input type="checkbox" id="teacherMode" hidden></a>
+  <script>try{var h=JSON.parse(localStorage.getItem('mc_hub')||'null');if(h&&h.exp>Date.now())document.getElementById('hubLink').firstChild.textContent='👩‍🏫 MIAO TEACHER HUB'}catch(e){}</script>
 </div>
 
 <div class="intro-hero">
@@ -673,6 +671,7 @@ function renderLogin(){
         <button class="btn-primary" onclick="doLogin()">Vào học</button>
       </div>
       <div class="lc-err" id="loginErr">${esc(loginMsg)}</div>
+      <div style="margin-top:6px;font-size:.85rem"><a href="/teacher/" style="color:#7A5A06;font-weight:700">👩‍🏫 Giáo viên đăng nhập MIAO TEACHER HUB →</a></div>
     </div>`;
     const go = e=>{ if(e.key==='Enter') doLogin(); };
     document.getElementById('inName').addEventListener('keydown',go);

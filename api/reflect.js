@@ -188,7 +188,7 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET') { const a = new URL(req.url, 'http://x').searchParams.get('a'); if (a === 'stories') return send(200, { stories: await stories() }, 'public, max-age=0, s-maxage=60'); return send(400, { error: 'Lệnh không hợp lệ.' }); }
     let b = req.body; if (typeof b === 'string') b = J(b); b = b || {}; const a = String(b.a || ''), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-    if (a.startsWith('t.')) { const tk = String(b.tk || ''); if (!/^[0-9a-f]{48}$/.test(tk) || !(await R(['GET', 'as:tk:' + tk]))[0]) return send(401, { error: 'Cô đăng nhập lại nhé.' }); if (!own(T, a.slice(2))) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[a.slice(2)](b)); }
+    if (a.startsWith('t.')) { try { await require('./_auth.js').gate(R, b.tk, ['reviews', 'rev'].includes(a.slice(2)) ? 'stories' : ['list'].includes(a.slice(2)) ? ['reflect', 'stories'] : 'reflect'); } catch (x) { return send(x.s || 401, { error: x.message }); } if (!own(T, a.slice(2))) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[a.slice(2)](b)); }
     if (own(U, a)) return send(200, await U[a](b)); send(400, { error: 'Lệnh không hợp lệ.' });
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };

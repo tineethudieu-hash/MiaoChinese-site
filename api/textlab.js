@@ -172,7 +172,7 @@ const main = async (req, res) => {
       return send(200, q.get('a') === 'index' ? await U.index() : { key: !!process.env.GEMINI_API_KEY, encoder: await V.encode({ s: Int16Array.from({ length: 24000 }, (_, i) => 8000 * Math.sin(i / 20)), sr: 24000 }).then(e => e.type + ' ' + e.buf.length + ' ' + e.buf.slice(0, 2).toString('hex')), model: V.MODEL, items: items(DATA).length });
     }
     let b = req.body; if (typeof b === 'string') b = J(b); b = b || {}; const a = String(b.a || ''), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-    if (a.startsWith('t.')) { const tk = String(b.tk || ''); if (!/^[0-9a-f]{48}$/.test(tk) || !(await R(['GET', 'as:tk:' + tk]))[0]) return send(401, { error: 'Cô đăng nhập lại nhé.' }); if (!own(T, a.slice(2))) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[a.slice(2)](b)); }
+    if (a.startsWith('t.')) { try { await require('./_auth.js').gate(R, b.tk, ['audio', 'textlab']); } catch (x) { return send(x.s || 401, { error: x.message }); } if (!own(T, a.slice(2))) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[a.slice(2)](b)); }
     if (own(U, a)) return send(200, await U[a](b)); send(400, { error: 'Lệnh không hợp lệ.' });
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };

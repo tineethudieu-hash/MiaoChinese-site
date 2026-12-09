@@ -99,7 +99,7 @@
   <input type="range" id="aVol" min="0" max="100" step="5" aria-label="Âm lượng">
   <button id="aUnlock" class="hide">🔈 Chạm để bật âm thanh</button>
 </div>
-<script src="qr.js"></script>
+<script src="/assets/teacher-shell.js"></script><script src="qr.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},esc=QR.esc;
@@ -143,11 +143,11 @@ $('copyLink').onclick=function(){
 };
 api('config').then(function(c){
   if(!c.configured){$('err').textContent='Game chưa được cấu hình lưu phòng (thiếu Redis). Xem hướng dẫn cài đặt.';$('create').disabled=true}
-  if(c.pin)$('pinrow').classList.remove('hide')
+  if(c.pin&&!(window.MiaoHub&&MiaoHub.tk))$('pinrow').classList.remove('hide')
 });
 $('create').onclick=function(){
   $('err').textContent='';
-  api('create',{},{a:'create',b:selB,lv:selLv,pin:$('pin').value}).then(function(j){
+  api('create',{},{a:'create',b:selB,lv:selLv,pin:$('pin').value,tk:window.MiaoHub&&MiaoHub.tk}).then(function(j){
     if(j.error){$('err').textContent=j.error==='bad_pin'?'PIN chưa đúng':j.error==='no_questions'?'Bài này chưa có câu hỏi ở Level đã chọn':'Không tạo được phòng ('+j.error+')';return}
     H={room:j.room,host:j.host,b:selB};try{localStorage.setItem('quiz_host',JSON.stringify(H))}catch(e){}openRoom()
   }).catch(function(){$('err').textContent='Mất kết nối'});

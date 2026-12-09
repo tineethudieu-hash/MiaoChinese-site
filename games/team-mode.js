@@ -181,16 +181,16 @@ function create(host){
   }
   function load(force){
     if(S.loading)return;if(S.students&&!force)return;
-    var pin=S.pin||(host.getPin&&host.getPin())||'';if(!pin)return;
+    var pin=S.pin||(host.getPin&&host.getPin())||(window.MiaoHub&&MiaoHub.tk?'sso':'');if(!pin)return;
     S.pin=pin;S.loading=true;S.err='';render();
-    host.api({action:'report',pin:pin}).then(function(res){
+    (pin==='sso'&&window.MiaoHub?MiaoHub.report():host.api({action:'report',pin:pin})).then(function(res){
       S.loading=false;
       if(res&&res.ok){
         S.students=res.students||[];S.classes=buildRoster(S.students);S.all=flatten(S.classes);S.byId={};S.all.forEach(function(m){S.byId[m.id]=m});
         var before=S.sel.length;S.sel=S.sel.filter(function(id){return S.byId[id]});if(S.sel.length!==before)invalidate();
         if(host.onTeacher)host.onTeacher(pin);
         var names=Object.keys(S.classes).sort(),mine=host.myClass&&host.myClass();
-        if(!S.classes[S.lessonCls]){var c=S.classes[mine]?mine:names[0];if(c)setLessonCls(c)}
+        var uc=(/[?&]cls=([^&]+)/.exec(location.search)||[])[1];uc=uc&&decodeURIComponent(uc.replace(/\+/g,' '));if(uc&&S.classes[uc]&&!S.urlC){S.urlC=1;setLessonCls(uc)}else if(!S.classes[S.lessonCls]){var c=S.classes[mine]?mine:names[0];if(c)setLessonCls(c)}
       }else{S.pin='';S.err=(res&&res.error)||'PIN chưa đúng.'}
       render();if(host.refresh)host.refresh();
     },function(){S.loading=false;S.err='Không kết nối được máy chủ để lấy danh sách học viên. Kiểm tra mạng rồi thử lại.';render();if(host.refresh)host.refresh()});
@@ -298,7 +298,7 @@ function create(host){
       });
       el.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='tmPin'){var b=el.querySelector('[data-tm="pin"]');if(b)b.click()}});
     }
-    if(!S.students&&!S.loading&&(S.pin||(host.getPin&&host.getPin())))load(false);
+    if(!S.students&&!S.loading&&(S.pin||(host.getPin&&host.getPin())||(window.MiaoHub&&MiaoHub.tk)))load(false);
   };
 
   /* ----- MIAO SLICE: tiến độ lượt tiếp sức của đội hiện tại (giữ nguyên khi đổi người) ----- */

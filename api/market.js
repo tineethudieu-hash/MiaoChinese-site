@@ -214,7 +214,7 @@ async function handle(req, res) {
   const now = Date.now();
 
   if (a === 'create') {
-    if (process.env.QUIZ_TEACHER_PIN && String(body.pin || '') !== String(process.env.QUIZ_TEACHER_PIN)) return send(res, 403, { error: 'bad_pin' });
+    if (process.env.QUIZ_TEACHER_PIN && String(body.pin || '') !== String(process.env.QUIZ_TEACHER_PIN) && !(await hubOk(body.tk))) return send(res, 403, { error: 'bad_pin' });
     const budget = Math.round(Math.min(10000, Math.max(10, Number(body.budget) || 100)));
     const minutes = Math.min(30, Math.max(1, Math.round(Number(body.minutes) || 5)));
     const step = Number(body.step) === 0.5 ? 1 : 2, mode = body.mode === 'teams' ? 'teams' : 'solo', nTeams = Math.min(4, Math.max(2, parseInt(body.nTeams, 10) || 2));
@@ -328,3 +328,5 @@ module.exports = async (req, res) => {
   catch (e) { send(res, 500, { error: 'server', detail: String(e && e.message || e).slice(0, 200) }); }
 };
 module.exports._scoreAll = scoreAll; module.exports._makeMissions = makeMissions; module.exports.FRUITS = FRUITS;
+
+async function hubOk(tk) { try { await require('./_auth.js').gate(require('./assess.js').lib.R, tk, 'games'); return true; } catch (e) { return false; } }   // phiên MIAO TEACHER HUB thay cho PIN

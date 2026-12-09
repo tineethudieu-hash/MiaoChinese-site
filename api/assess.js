@@ -164,6 +164,7 @@ const sk = () => crypto.createHash('sha256').update('miao-mail|' + (process.env.
 const sealPin = t => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', sk(), iv), x = Buffer.concat([c.update(t, 'utf8'), c.final()]); return 'p1.' + Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); };
 const unsealPin = v => { try { if (!/^p1\./.test(v || '')) return null; const b = Buffer.from(v.slice(3), 'base64'), d = crypto.createDecipheriv('aes-256-gcm', sk(), b.slice(0, 12)); d.setAuthTag(b.slice(12, 28)); return Buffer.concat([d.update(b.slice(28)), d.final()]).toString('utf8'); } catch (e) { return null; } };
 async function teacherLogin(b, ip) {
+  if ((J((await R(['GET', 'ac:cfg']))[0]) || {}).owner) throw new E(410, 'MIAOCHINESE đã chuyển sang tài khoản giáo viên chung. Cô đăng nhập ở MIAO TEACHER HUB (/teacher/).', { hub: '/teacher/' });
   const fk = 'as:fail:' + ip, [f] = await R(['GET', fk]);
   if (+f >= 10) throw new E(429, 'Nhập sai quá nhiều lần. Cô thử lại sau 15 phút.');
   const r = await fetch(SCRIPT_URL + '?' + new URLSearchParams({ action: 'report', pin: String(b.pin || '') }));
@@ -720,7 +721,7 @@ module.exports = async (req, res) => {
     const a = String(b.a || ''), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) && k[0] !== '_';
     if (a === 'tlogin') return send(200, await teacherLogin(b, String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'x').split(',')[0].trim()));
     if (a[0] === 't' && a[1] === '.') {
-      const tk = String(b.tk || ''); if (!/^[0-9a-f]{48}$/.test(tk) || !(await R(['GET', 'as:tk:' + tk]))[0]) return send(401, { error: 'Cô đăng nhập lại nhé.' });
+      try { await AUTH.gate(R, b.tk, 'assess'); } catch (x) { return send(x.s || 401, { error: x.message }); }
       const f = a.slice(2); if (!own(T, f)) return send(400, { error: 'Lệnh không hợp lệ.' });
       const out = await T[f](b); if (f === 'home') out.roster = out.roster.map(r => ({ ...r, pid: pidOf(r.name, r.cls) })); return send(200, out);
     }
@@ -729,4 +730,5 @@ module.exports = async (req, res) => {
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message, ...(e.x || {}) }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi, thử lại sau ít giây.' }); }
 };
 
-Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample, pidOf, resultsOf } });
+const AUTH = require('./_auth.js');
+Object.assign(module.exports, { seal, kidOf, syncDrop, check: x => syncPy(checkExam(x), true), lib: { R, E, J, H, HJ, sha, rnd, norm, SCRIPT_URL, AU, audState, makeAud, sample, pidOf, resultsOf, sealPin, unsealPin } });

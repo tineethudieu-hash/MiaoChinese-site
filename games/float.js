@@ -14,7 +14,7 @@ function han(s){return String(s||'').replace(/[^一-鿿0-9A-Za-z]/g,'')}
 function vn(n){return Number(n).toLocaleString('vi-VN')}
 
 /* ---------- dữ liệu, quyền ---------- */
-var BANK={q:[],lessons:[]},auth={st:'load',teacher:false,pin:'',student:null,allowed:0},tk='',ADM=null,err='';
+var SSO=!!(window.MiaoHub&&MiaoHub.tk&&MiaoHub.can('games')),BANK={q:[],lessons:[]},auth={st:'load',teacher:SSO,pin:SSO?'sso':'',student:null,allowed:0},tk='',ADM=null,err='';
 var C=Object.assign({mode:'team',count:15,time:30,score:'std',diff:'all',speed:2,py:'auto',hint:false,extra:0,freezeClock:false,order:'rand',per:1,names:['','','','']},ls(CFG_KEY)||{}),sel={},topic='',only=null;
 var url=/[?&]lesson=(\d+)/.exec(location.search),urlL=url?+url[1]:0;
 function api(p){return fetch(SCRIPT_URL+'?'+new URLSearchParams(p)).then(function(r){return r.json()})}
@@ -214,7 +214,7 @@ var last_bad=[];
 
 /* ---------- ngân hàng câu (giáo viên) ---------- */
 function adm(b){return fetch('/api/float',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({tk:tk},b))}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);ADM=j;return j})})}
-function bankOpen(){app.innerHTML='<div class="card">Đang tải…</div>';fetch('/api/assess',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'tlogin',pin:auth.pin})}).then(function(r){return r.json()}).then(function(j){if(!j.token)throw new Error(j.error||'Chưa đăng nhập được.');tk=j.token;return adm({a:'list'})}).then(function(){bl=+Object.keys(sel)[0]||1;bankDraw()}).catch(function(e){app.innerHTML='<div class="card warn">'+esc(e.message)+'</div><button class="btn" data-a="new">Quay lại</button>'})}
+function bankOpen(){if(!(window.MiaoHub&&MiaoHub.tk)){location.href='/teacher/?next='+encodeURIComponent(location.pathname+location.search);return}tk=MiaoHub.tk;app.innerHTML='<div class="card">Đang tải…</div>';adm({a:'list'}).then(function(){bl=+Object.keys(sel)[0]||1;bankDraw()}).catch(function(e){app.innerHTML='<div class="card warn">'+esc(e.message)+'</div>'})}
 var bl=1,ed=null;
 function bankDraw(m){
   var Q=ADM.q.filter(function(x){return x.b===bl}),pd={};ADM.q.forEach(function(x){if(x.st==='pending')pd[x.b]=(pd[x.b]||0)+1});var np=pd[bl]||0;

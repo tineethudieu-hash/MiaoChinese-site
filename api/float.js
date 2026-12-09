@@ -19,6 +19,6 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET') { let B; try { B = await all(); } catch (e) { B = bank({}); } return send(200, { lessons: B.lessons, q: B.q.filter(q => q.st === 'ok').map(({ st, src, note, ...q }) => q) }); }
     let b = req.body; if (b == null) { const c = []; for await (const x of req) c.push(x); b = Buffer.concat(c).toString(); } if (typeof b === 'string') b = J(b) || {}; const tk = String(b.tk || '');
-    if (!/^[0-9a-f]{48}$/.test(tk) || !(await R(['GET', 'as:tk:' + tk]))[0]) return send(401, { error: 'Cô đăng nhập lại nhé.' }); if (!Object.prototype.hasOwnProperty.call(T, b.a)) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[b.a](b));
+    try { await require('./_auth.js').gate(R, tk, 'games'); } catch (x) { return send(x.s || 401, { error: x.message }); } if (!Object.prototype.hasOwnProperty.call(T, b.a)) return send(400, { error: 'Lệnh không hợp lệ.' }); return send(200, await T[b.a](b));
   } catch (e) { if (e instanceof E) return send(e.s, { error: e.message }); console.error(e); send(500, { error: 'Máy chủ gặp lỗi.' }); }
 };

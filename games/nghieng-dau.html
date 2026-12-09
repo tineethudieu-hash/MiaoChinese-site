@@ -203,7 +203,7 @@ th{font-size:.72rem;text-transform:uppercase;color:var(--gold-dark)}
 
 <script src="slice-bank.js"></script>
 <script src="pinyin-l1.js"></script>
-<script src="team-mode.js"></script>
+<script src="/assets/teacher-shell.js"></script><script src="team-mode.js"></script>
 <script>
 (function(){
 'use strict';
@@ -237,7 +237,7 @@ function lessonCount(n){return BANK.filter(function(q){return q.lesson===n}).len
 
 /* ----- quyền (cùng máy chủ + đăng nhập của trang chính) ----- */
 var authCache=null;
-var auth={status:'loading',student:null,allowed:0,teacher:false,msg:''};
+var auth={status:'loading',student:null,allowed:0,teacher:false,msg:''};if(window.MiaoHub&&MiaoHub.tk&&MiaoHub.can('games')){auth.teacher=true;auth.pin='sso'}   /* đã đăng nhập MIAO TEACHER HUB: không cần PIN */
 function readStudent(){try{var s=JSON.parse(lsGet(STUDENT_KEY)||'null');return s&&s.s&&s.c?s:null}catch(e){return null}}
 function api(params){
   var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},35000);

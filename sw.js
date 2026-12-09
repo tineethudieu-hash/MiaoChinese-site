@@ -5,7 +5,7 @@
    - Trang HTML, JS, CSS, JSON: lấy từ mạng trước (luôn có bài mới nhất), chỉ dùng bản lưu khi mất mạng.
    - Hình ảnh, font: dùng bản lưu cho nhanh và cập nhật ngầm.
    - Đổi CACHE_VERSION khi muốn xóa sạch bộ nhớ đệm cũ. */
-var CACHE_VERSION = 'mc-2026-12-05-1';
+var CACHE_VERSION = 'mc-2026-12-09-1';
 var PAGES = 'mc-pages-' + CACHE_VERSION;
 var STATIC = 'mc-static-' + CACHE_VERSION;
 var PRECACHE = ['/', '/offline.html', '/cai-dat.html', '/assets/brand.css', '/assets/fonts.css', '/assets/pwa.css', '/assets/pwa.js',

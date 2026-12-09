@@ -173,7 +173,7 @@ module.exports = async (req, res) => {
     const now = Date.now();
 
     if (a === 'create') {
-      if (process.env.QUIZ_TEACHER_PIN && String(body.pin || '') !== String(process.env.QUIZ_TEACHER_PIN)) return send(res, 403, { error: 'bad_pin' });
+      if (process.env.QUIZ_TEACHER_PIN && String(body.pin || '') !== String(process.env.QUIZ_TEACHER_PIN) && !(await hubOk(body.tk))) return send(res, 403, { error: 'bad_pin' });
       const b = parseInt(body.b, 10), lv = parseInt(body.lv, 10);
       if (!BANK[b]) return send(res, 404, { error: 'no_lesson' });
       const avail = (lv === BANK[b].level) ? BANK[b].qs.length : 0;      // câu của đúng bài + đúng Level
@@ -251,3 +251,5 @@ module.exports = async (req, res) => {
 };
 module.exports.points = points;
 module.exports._memCmd = memCmd;
+
+async function hubOk(tk) { try { await require('./_auth.js').gate(require('./assess.js').lib.R, tk, 'games'); return true; } catch (e) { return false; } }   // phiên MIAO TEACHER HUB thay cho PIN

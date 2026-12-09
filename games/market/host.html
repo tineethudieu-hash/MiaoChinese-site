@@ -4,7 +4,7 @@
 <title>MIAOMARKET · Trang cô giáo</title>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/brand.css"><link rel="stylesheet" href="market.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<script src="../quiz/qr.js"></script><script src="../quiz/sfx.js"></script><script src="market.js"></script>
+<script src="../quiz/qr.js"></script><script src="../quiz/sfx.js"></script><script src="market.js"></script><script src="/assets/teacher-shell.js"></script>
 </head><body>
 <div class="awning"></div>
 <div class="bar"><img class="mascot" src="/assets/brand/miao-icon.png" alt=""><span class="brand">MIAO<em>MARKET</em></span><span class="sp"></span>
@@ -76,9 +76,9 @@ function drawPrices(){$('prices').innerHTML=MM.FRUITS.map(function(f){return '<d
 drawPrices();$('prices').oninput=function(e){var f=e.target.dataset.f;if(f)prices[f]=Number(e.target.value)||prices[f]};
 $('rst').onclick=function(){MM.FRUITS.forEach(function(f){prices[f.id]=f.p});drawPrices()};
 $('modeSel').onchange=function(){$('ntWrap').classList.toggle('hide',this.value!=='teams')};
-MM.api('config').then(function(c){if(c.pin)$('pinWrap').classList.remove('hide');if(!c.configured)$('cerr').textContent='Máy chủ chưa cấu hình bộ nhớ (Redis) — trò chơi tạm chạy ở chế độ thử, không đồng bộ giữa nhiều thiết bị.'}).catch(function(){});
+MM.api('config').then(function(c){if(c.pin&&!(window.MiaoHub&&MiaoHub.tk))$('pinWrap').classList.remove('hide');if(!c.configured)$('cerr').textContent='Máy chủ chưa cấu hình bộ nhớ (Redis) — trò chơi tạm chạy ở chế độ thử, không đồng bộ giữa nhiều thiết bị.'}).catch(function(){});
 $('create').onclick=function(){A.unlock();$('cerr').textContent='';
-  MM.api('create',{budget:+$('budget').value,minutes:+$('minutes').value,step:+$('stepSel').value,mode:$('modeSel').value,nTeams:+$('nTeams').value,prices:prices,pin:$('pin').value}).then(function(r){
+  MM.api('create',{budget:+$('budget').value,minutes:+$('minutes').value,step:+$('stepSel').value,mode:$('modeSel').value,nTeams:+$('nTeams').value,prices:prices,pin:$('pin').value,tk:window.MiaoHub&&MiaoHub.tk}).then(function(r){
     if(r.error){$('cerr').textContent=r.error==='bad_pin'?'Sai mã PIN.':'Không tạo được phòng: '+r.error;return}
     S.room=r.room;S.host=r.host;try{localStorage.setItem('mm_host',JSON.stringify({room:r.room,host:r.host}))}catch(e){}enter()})};
 function enter(){var u=location.origin+'/games/market/index.html?r='+S.room;$('code').textContent=S.room;$('joinUrl').textContent=u.replace(/^https?:\/\//,'');$('qr').innerHTML=MiaoQR.svg(u,{px:240});$('copy').onclick=function(){try{navigator.clipboard.writeText(u);toast('Đã sao chép')}catch(e){toast(u)}};show('lobby');if(!S.timer)tick()}
